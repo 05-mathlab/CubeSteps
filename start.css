@@ -1,0 +1,64 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Yu Gothic", sans-serif;
+    background-color: #f5f5f5;
+    color: #334155;
+}
+
+/* ヘッダー */
+.site-header {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 24px 3px;
+    border-bottom: 3px solid #2684e8;
+    background-color: #eaf4ff;
+}
+
+.site-logo {
+    width: 160px;
+    height: auto;
+    display: block;
+}
+
+/* スタート画面 */
+.start-container {
+    width: min(700px, calc(100% - 40px));
+    margin: 80px auto;
+    padding: 50px 30px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    background-color: white;
+    text-align: center;
+}
+
+.start-container h1 {
+    margin-bottom: 10px;
+    color: #3b79ba;
+    font-size: 36px;
+}
+
+.start-container p {
+    line-height: 1.8;
+}
+
+/* 開始ボタン */
+.start-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 40px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    background-color: #eaf4ff;
+    color: #3b79ba;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.start-button:hover {
+    background-color: #dbeafe;
+}

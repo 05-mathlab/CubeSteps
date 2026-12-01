@@ -1,0 +1,1247 @@
+// 各問は「形の予想」1欄と「理由」で構成する。
+// 正誤判定には、表示する欄の id と answers のキーが完全に一致する必要がある。
+const proofText = text => ({ type: "text", text });
+const proofInput = id => ({ type: "input", id });
+const proofSelect = (id, options) => ({
+    type: "select",
+    id,
+    placeholder: "選択する",
+    options
+});
+const proofAnswerReference = sourceAnswerId => ({
+    type: "answerReference",
+    sourceAnswerId
+});
+const proofPoint = name => ({ type: "point", name });
+const proofEdge = (startName, endName) => ({
+    type: "edge",
+    startName,
+    endName
+});
+const proofFace = (...pointNames) => ({
+    type: "face",
+    pointNames
+});
+
+window.questionAppData = {
+    initialQuestionNumber: 1,
+    questions: [
+        {
+            number: 1,
+            status: "ready",
+            title: "問題1",
+            text: "この立方体を3点A、C、Fを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["A", "C", "F"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("立方体の面"),
+                        proofFace("A","B","C","D"),
+                        proofText("、"),
+                        proofFace("B","C","G","F"),
+                        proofText("、"),
+                        proofFace("A","B","F","E"),
+                        proofText("は"),
+                        proofSelect("blank2", [
+                            "合同な正方形",
+                            "大きさの異なる正方形",
+                            "相似な四角形"
+                        ]),
+                        proofText("であり、"),
+                        proofEdge("A", "C"),
+                        proofText("、"),
+                        proofEdge("C","F"),
+                        proofText("、"),
+                        proofEdge("F","A"),
+                        proofText("はいずれもそれぞれの面の"),
+                        proofSelect("blank3", [
+                            "対角線",
+                            "辺",
+                            "高さ"
+                        ]),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("「"),
+                        proofAnswerReference("blank2"),
+                        proofText("」の「"),
+                        proofAnswerReference("blank3"),
+                        proofText("」の長さは等しいので、"),
+                        proofEdge("A","C"),
+                        proofText("=C"),
+                        proofInput("blank4"),
+                        proofText("="),
+                        proofInput("blank5"),
+                        proofText("となる。")
+
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("切断面は"),
+                        proofFace("A", "C", "F"),
+                        proofText("であり、「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["正三角形"],
+                blank2: ["合同な正方形"],
+                blank3: ["対角線"],
+                blank4: ["F"],
+                blank5: ["FA", "AF"]
+            }
+        },
+        {
+            number: 2,
+            status: "ready",
+            title: "問題2",
+            text: "この立方体を3点I、J、Fを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["I", "J", "F"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("△IBFと△JBFにおいて、立方体の面は正方形だから、"),
+                        proofInput("blank2"),
+                        proofText("=90°である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofPoint("I"),
+                        proofText("、"),
+                        proofPoint("J"),
+                        proofText("はそれぞれ"),
+                        proofEdge("A","B"),
+                        proofText("、"),
+                        proofEdge("B","C"),
+                        proofText("の中点で"),
+                        proofEdge("A","B"),
+                        proofText("="),
+                        proofEdge("B","C"),
+                        proofText("だから"),
+                        proofInput("blank3"),
+                        proofText("。また、"),
+                        proofEdge("B","F"),
+                        proofText("は共通なので、"),
+                        proofSelect("theoremAnswer", [
+                            "3組の辺がそれぞれ等しい",
+                            "2組の辺とその間の角がそれぞれ等しい",
+                            "1組の辺とその両端の角がそれぞれ等しい"
+                        ]),
+                        proofText("ことから、"),
+                        proofInput("blank4"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("合同な図形において対応する辺の長さは等しいので、"),
+                        proofInput("blank5"),
+                        proofText("。切断面は△IJFで2辺が等しい。したがって、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["二等辺三角形"],
+                theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
+                blank2: ["∠IBF=∠JBF", "∠JBF=∠IBF"],
+                blank3: ["IB=JB", "JB=IB", "BI=BJ", "BJ=BI"],
+                blank4: ["△IBF≡△JBF", "△JBF≡△IBF"],
+                blank5: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI", "IF=FJ", "FJ=IF"]
+            }
+        },
+        {
+            number: 3,
+            status: "ready",
+            title: "問題3",
+            text: "この立方体を3点I、J、Sを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["I", "J", "S"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("辺"),
+                        proofEdge("B","A"),
+                        proofText("、"),
+                        proofEdge("B","C"),
+                        proofText("、"),
+                        proofEdge("B","F"),
+                        proofText("は互いに垂直で長さが等しく、I、J、Sはそれぞれの中点だから、"),
+                        proofInput("blank2"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("△IBJ、△JBS、△SBIはBを直角とする三角形で、"),
+                        proofSelect("theoremAnswer", [
+                            "3組の辺がそれぞれ等しい",
+                            "2組の辺とその間の角がそれぞれ等しい",
+                            "1組の辺とその両端の角がそれぞれ等しい"
+                        ]),
+                        proofText("ので、"),
+                        proofInput("blank3"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("合同な図形において対応する辺の長さは等しいから、"),
+                        proofInput("blank4"),
+                        proofText("。切断面は△IJSで3辺が等しい。したがって、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["正三角形"],
+                theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
+                blank2: ["BI=BJ=BS", "BI=BS=BJ", "BJ=BI=BS", "BJ=BS=BI", "BS=BI=BJ", "BS=BJ=BI", "IB=JB=SB"],
+                blank3: ["△IBJ≡△JBS≡△SBI", "△JBS≡△SBI≡△IBJ", "△SBI≡△IBJ≡△JBS"],
+                blank4: ["IJ=JS=SI", "JI=SJ=IS", "IJ=SI=JS", "JS=IJ=SI", "JS=SI=IJ", "SI=IJ=JS", "SI=JS=IJ"]
+            }
+        },
+        {
+            number: 4,
+            status: "ready",
+            title: "問題4",
+            text: "この立方体を3点E、L、Gを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["E", "L", "G"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("△ACDでL、Kはそれぞれ"),
+                        proofEdge("A","D"),
+                        proofText("、"),
+                        proofEdge("C","D"),
+                        proofText("の中点だから、"),
+                        proofSelect("theoremAnswer", [
+                            "中点連結定理",
+                            "円周角の定理",
+                            "三平方の定理"
+                        ]),
+                        proofText("より、"),
+                        proofInput("blank2"),
+                        proofText("…①")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("この立体は立方体であるから、"),
+                        proofEdge("A","E"),
+                        proofText("∥"),
+                        proofEdge("C","G"),
+                        proofText("、"),
+                        proofEdge("A","E"),
+                        proofText("="),
+                        proofEdge("C","G"),
+                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形AEGCは"),
+                        proofSelect("theoremAnswer2",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。よってAC"),
+                        proofInput("blank3"),
+                        proofText("EG…②")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("①②より"),
+                        proofInput("blank4"),
+                        proofText("となる。したがって、切断面の四角形LKGEは「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["台形"],
+                theoremAnswer: ["中点連結定理"],
+                blank2: ["LK∥AC", "AC∥LK"],
+                theoremAnswer2: ["平行四辺形"],
+                blank3: ["∥"],
+                blank4: ["LK∥EG","EG∥LK"]
+            }
+        },
+        {
+            number: 5,
+            status: "ready",
+            title: "問題5",
+            text: "この立方体を3点R、S、Tを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["R", "S", "T"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("点R,Sはそれぞれ辺"),
+                        proofEdge("A","E"),
+                        proofText("、"),
+                        proofEdge("B","F"),
+                        proofText("の中点であり、面"),
+                        proofFace("A","E","F","B"),
+                        proofText("は正方形であるから、"),
+                        proofEdge("A","R"),
+                        proofInput("blank2"),
+                        proofEdge("B","S"),
+                        proofEdge("A","R"),
+                        proofInput("blank3"),
+                        proofEdge("B","S")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("したがって、1組の対辺が平行で、その長さが等しいから、四角形ARSBは"),
+                        proofSelect("theoremAnswer",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。したがって、"),
+                        proofEdge("A","B"),
+                        proofInput("blank4"),
+                        proofEdge("R","S"),
+                        proofEdge("A","B"),
+                        proofInput("blank5"),
+                        proofEdge("R","S"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("ほかの3辺も同様にして、"),
+                        proofEdge("S","T"),
+                        proofText("="),
+                        proofEdge("B","C"),
+                        proofText("、"),
+                        proofEdge("T","U"),
+                        proofText("="),
+                        proofEdge("C","D"),
+                        proofText("、"),
+                        proofEdge("U","R"),
+                        proofText("="),
+                        proofEdge("D","A")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("さらに、"),
+                        proofEdge("R","S"),
+                        proofText("∥"),
+                        proofEdge("A","B"),
+                        proofText("、"),
+                        proofEdge("S","T"),
+                        proofText("∥"),
+                        proofEdge("B","C"),
+                        proofText("、"),
+                        proofEdge("T","U"),
+                        proofText("∥"),
+                        proofEdge("C","D"),
+                        proofText("、"),
+                        proofEdge("U","R"),
+                        proofText("∥"),
+                        proofEdge("D","A"),
+                        proofText("で、四角形"),
+                        proofFace("A","B","C","D"),
+                        proofText("のすべての角は直角だから、四角形RSTUのすべての角も"),
+                        proofInput("blank6"),
+                        proofText("である。したがって、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["正方形"],
+                theoremAnswer: ["平行四辺形"],
+                blank2: ["∥","="],
+                blank3: ["∥","="],
+                blank4: ["∥","="],
+                blank5: ["∥","="],
+                blank6: ["90°", "90度","直角"]
+            }
+        },
+        {
+            number: 6,
+            status: "ready",
+            title: "問題6",
+            text: "この立方体を3点D、M、Nを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["D", "M", "N"],
+            figureGuide: "証明中の点名V・W・P_③・P_④を押すと、補助点と必要な延長線を表示できます。",
+            auxiliaryPoints: [
+                {
+                    name: "V",
+                    onLine: ["H", "E"],
+                    fraction: 1.5,
+                    constructionSegments: [["N", "V"], ["H", "V"]]
+                },
+                {
+                    name: "W",
+                    onLine: ["H", "G"],
+                    fraction: 1.5,
+                    constructionSegments: [["M", "W"], ["H", "W"]]
+                },
+                {
+                    name: "V",
+                    onLine: ["A", "E"],
+                    fraction: 2 / 3,
+                    requires: ["V"],
+                    constructionSegments: [["D", "V"]]
+                },
+                {
+                    name: "W",
+                    onLine: ["C", "G"],
+                    fraction: 2 / 3,
+                    requires: ["W"],
+                    constructionSegments: [["D", "W"]]
+                }
+            ],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("M,Nは立方体の同じ面上にあるから線分で結び、"),
+                        proofEdge("M","N"),
+                        proofText("の延長線と"),
+                        proofEdge("H","E"),
+                        proofText("の延長線の交点を"),
+                        proofPoint("V"),
+                        proofText("、"),
+                        proofEdge("M","N"),
+                        proofText("の延長線と"),
+                        proofEdge("H","G"),
+                        proofText("の延長線の交点を"),
+                        proofPoint("W"),
+                        proofText("とする。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("△DVWは3点D,M,Nを含む面であるから、この△DVWと立方体の辺との交点を考える。")
+                 ]
+                },
+                {
+                    parts: [
+                        proofEdge("D","V"),
+                        proofText("と"),
+                        proofEdge("A","E"),
+                        proofText("の交点を"),
+                        proofPoint("V"),
+                        proofText("、"),
+                        proofEdge("D","W"),
+                        proofText("と"),
+                        proofInput("blank2"),
+                        proofText("の交点を"),
+                        proofPoint("W"),
+                        proofText("とする。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("DとV、VとM、NとW、WとDはそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
+                        proofEdge("D","V"),
+                        proofText("、"),
+                        proofInput("blank3"),
+                        proofText("、"),
+                        proofEdge("M","N"),
+                        proofText("、"),
+                        proofInput("blank4"),
+                        proofText("、"),
+                        proofInput("blank5"),
+                        proofText("で囲まれた「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」となる。")
+                    ]
+                        
+                }
+            ],
+            answers: {
+                blank1: ["五角形"],
+                blank2: ["CG","GC"],
+                blank3: ["VM","MV","NW","WN","WD","DW"],
+                blank4: ["VM","MV","NW","WN","WD","DW"],
+                blank5: ["VM","MV","NW","WN","WD","DW"]
+            }
+        },
+        {
+            number: 7,
+            status: "ready",
+            title: "問題7",
+            text: "この立方体を3点A、D、Fを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["A", "D", "F"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("上面"),
+                        proofFace("A","B","C","D"),
+                        proofText("と底面"),
+                        proofFace("E","F","G","H"),
+                        proofText("は平行で、切断面は上面と"),
+                        proofEdge("A","D"),
+                        proofText("で交わる。したがって"),
+                        proofSelect("theoremAnswer", [
+                            "平行な2平面を1つの平面で切ると交線は平行",
+                            "中点連結定理",
+                            "三平方の定理"
+                        ]),
+                        proofText("より、底面でFを通る交線は"),
+                        proofEdge("A","D"),
+                        proofText("に平行な"),
+                        proofInput("blank2"),
+                        proofText("である。したがって切り口は四角形ADGFである。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("四角形ADGFについて、"),
+                        proofEdge("A","D"),
+                        proofText("∥"),
+                        proofEdge("F","G"),
+                        proofText("、"),
+                        proofEdge("A","D"),
+                        proofText("="),
+                        proofEdge("F","G"),
+                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形ADGFは"),
+                        proofSelect("theoremAnswer2",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("また、"),
+                        proofEdge("A","D"),
+                        proofText("は面"),
+                        proofFace("A","B","F","E"),
+                        proofText("に垂直で、"),
+                        proofEdge("A","F"),
+                        proofText("はその面上にあるから、平面に垂直な直線と平面上の直線の関係より、"),
+                        proofInput("blank3"),
+                        proofText("。したがって1つの角が直角な平行四辺形であるから、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["長方形"],
+                theoremAnswer: ["平行な2平面を1つの平面で切ると交線は平行"],
+                blank2: ["FG", "線分FG"],
+                theoremAnswer2: ["平行四辺形"],
+                blank3: ["AD⊥AF", "AF⊥AD"]
+            }
+        },
+        {
+            number: 8,
+            status: "ready",
+            title: "問題8",
+            text: "この立方体を3点K、L、Qを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["K", "L", "Q"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("点L,Qはそれぞれ辺"),
+                        proofEdge("A","D"),
+                        proofText("、"),
+                        proofEdge("E","H"),
+                        proofText("の中点であり、面"),
+                        proofFace("A","D","H","E"),
+                        proofText("は正方形であるから、"),
+                        proofEdge("L","D"),
+                        proofInput("blank2"),
+                        proofEdge("Q","H"),
+                        proofText("、"),
+                        proofEdge("L","D"),
+                        proofInput("blank3"),
+                        proofEdge("Q","H")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("よって、1組の対辺が平行で、その長さが等しいから、四角形LDHQは"),
+                        proofSelect("theoremAnswer0",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。したがって、"),
+                        proofEdge("L","Q"),
+                        proofInput("blank4"),
+                        proofEdge("D","H"),
+                        proofText("、"),
+                        proofEdge("L","Q"),
+                        proofInput("blank5"),
+                        proofEdge("D","H"),
+                        proofText("である。…①")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("Kを通り"),
+                        proofEdge("L","Q"),
+                        proofText("に平行な直線が辺"),
+                        proofEdge("G","H"),
+                        proofText("と交わる点を考える。"),
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("さきほどと同様にして四角形DKPHは平行四辺形であるから、"),
+                        proofEdge("D","H"),
+                        proofText("∥"),
+                        proofInput("blank6"),
+                        proofText("、"),
+                        proofEdge("D","H"),
+                        proofText("="),
+                        proofInput("blank7"),
+                        proofText("である。…②")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("①②より、"),
+                        proofEdge("L","Q"),
+                        proofText("∥"),
+                        proofInput("blank8"),
+                        proofText("、"),
+                        proofEdge("L","Q"),
+                        proofText("="),
+                        proofInput("blank9"),
+                        proofText("であるから、切り口は四角形"),
+                        proofInput("blank10"),
+                        proofText("であり、１組の対辺が平行で、その長さが等しいから、"),
+                        proofSelect("theoremAnswer1",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ])
+                    ]
+                },
+                {
+                    parts: [
+                        proofEdge("L","K"),
+                        proofText("は上面上にあり、"),
+                        proofEdge("L","Q"),
+                        proofText("は上面に垂直なので、"),
+                        proofEdge("L","K"),
+                        proofInput("blank11"),
+                        proofEdge("L","Q"),
+                        proofText("より1角が直角な平行四辺形である。したがって、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["長方形"],
+                theoremAnswer0: ["平行四辺形"],
+                theoremAnswer1: ["平行四辺形"],
+                blank2: ["=","∥"],
+                blank3: ["=","∥"],
+                blank4: ["=","∥"],
+                blank5: ["=","∥"],
+                blank6: ["KP","PK"],
+                blank7: ["KP","PK"],
+                blank8: ["KP","PK"],
+                blank9: ["KP","PK"],
+                blank10: ["LKPQ"],
+                blank11: ["⊥"]
+            }
+        },
+        {
+            number: 9,
+            status: "ready",
+            title: "問題9",
+            text: "この立方体を3点E、S、Cを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["E", "S", "C"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("点E,S,Cを通る平面を考える。この平面と面"),
+                        proofFace("B","C","G","F"),
+                        proofText("との交線は、"),
+                        proofInput("blank2"),
+                        proofText("である。面"),
+                        proofFace("B","C","G","F"),
+                        proofText("と面"),
+                        proofFace("A","D","H","E"),
+                        proofText("は平行であるから、"),
+                        proofSelect("theoremAnswer",[
+                            "平行な2平面を1つの平面で切ると、その交線は平行",
+                            "中点連結定理",
+                            "三平方の定理"
+                        ]),
+                        proofText("より、切断面と面"),
+                        proofFace("A","D","H","E"),
+                        proofText("との交線は"),
+                        proofEdge("S","C"),
+                        proofText("に平行である。")
+                    ]
+                },
+                {
+                    parts:[
+                        proofText("点Eを通り、直線"),
+                        proofEdge("S","C"),
+                        proofText("に平行な直線を考える。"),
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("四角形SFTCについて、点S,Tはそれぞれ辺"),
+                        proofEdge("B","F"),
+                        proofText("、"),
+                        proofEdge("C","G"),
+                        proofText("の中点であり、"),
+                        proofEdge("B","F"),
+                        proofText("∥"),
+                        proofEdge("C","G"),
+                        proofText("、"),
+                        proofEdge("B","F"),
+                        proofText("="),
+                        proofEdge("C","G"),
+                        proofText("であるから、"),
+                        proofEdge("S","F"),
+                        proofInput("blank3"),
+                        proofEdge("T","C"),
+                        proofText("、"),
+                        proofEdge("S","F"),
+                        proofInput("blank4"),
+                        proofEdge("T","C"),
+                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形SFTCは"),
+                        proofSelect("theoremAnswer2",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。よって"),
+                        proofInput("blank5"),
+                        proofText("∥"),
+                        proofEdge("F","T"),
+                        proofText("…①")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("次に、四角形DUTCについて、点U,Tはそれぞれ辺"),
+                        proofEdge("D","H"),
+                        proofText("、"),
+                        proofEdge("C","G"),
+                        proofText("の中点であり、"),
+                        proofEdge("D","H"),
+                        proofText("∥"),
+                        proofEdge("C","G"),
+                        proofText("、"),
+                        proofEdge("D","H"),
+                        proofText("="),
+                        proofEdge("C","G"),
+                        proofText("であるから、"),
+                        proofEdge("D","U"),
+                        proofInput("blank6"),
+                        proofEdge("C","T"),
+                        proofText("、"),
+                        proofEdge("D","U"),
+                        proofInput("blank7"),
+                        proofEdge("C","T"),
+                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形DUTCは"),
+                        proofSelect("theoremAnswer3",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。よってDC∥"),
+                        proofInput("blank8"),
+                        proofText("、"),
+                        proofEdge("D","C"),
+                        proofText("="),
+                        proofInput("blank9"),
+                        proofText("…②")
+                    ]
+                },
+                {
+                    parts: [
+                        proofEdge("C","D"),
+                        proofText("∥"),
+                        proofEdge("E","F"),
+                        proofText("、"),
+                        proofEdge("C","D"),
+                        proofText("="),
+                        proofEdge("E","F"),
+                        proofText("であるから、②より"),
+                        proofEdge("U","T"),
+                        proofText("∥"),
+                        proofInput("blank10"),
+                        proofText("、"),
+                        proofEdge("U","T"),
+                        proofText("="),
+                        proofInput("blank11"),
+                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形UEFTは"),
+                        proofSelect("theoremAnswer6",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("であり、"),
+                        proofInput("blank12"),
+                        proofText("∥"),
+                        proofEdge("F","T"),
+                        proofText("…③")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("①③より"),
+                        proofInput("blank13"),
+                        proofText("∥"),
+                        proofInput("blank14"),
+                        proofText("となるから、Uは切断面上にある。同様に、CとUはどちらも面"),
+                        proofFace("C","D","H","G"),
+                        proofText("上の点である。したがって、切断面と面"),
+                        proofFace("C","D","H","G"),
+                        proofText("との交線は"),
+                        proofInput("blank15"),
+                        proofText("である。よって、切断面は四角形"),
+                        proofInput("blank16"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("次に辺の長さを比べる。△EFS、△SBC、△CDU、△UHEは、直角をはさむ辺がそれぞれ立方体の1辺とその半分である。よって、"),
+                        proofSelect("theoremAnswer4", [
+                            "3組の辺がそれぞれ等しい",
+                            "2組の辺とその間の角がそれぞれ等しい",
+                            "1組の辺とその両端の角がそれぞれ等しい"
+                        ]),
+                        proofText("ことから4つの三角形は合同で、"),
+                        proofEdge("E","S"),
+                        proofText("="),
+                        proofInput("blank17"),
+                        proofText("="),
+                        proofEdge("C","U"),
+                        proofText("="),
+                        proofInput("blank18"),
+                        proofText("である。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("したがって、4辺の長さがすべて等しい四角形は"),
+                        proofSelect("theoremAnswer5",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                       ]),
+                        proofText("であるから、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["ひし形", "菱形"],
+                theoremAnswer: ["平行な2平面を1つの平面で切ると、その交線は平行"],
+                theoremAnswer2: ["平行四辺形"],
+                theoremAnswer3: ["平行四辺形"],
+                theoremAnswer4: ["2組の辺とその間の角がそれぞれ等しい"],
+                theoremAnswer5: ["ひし形"],
+                theoremAnswer6: ["平行四辺形"],
+                blank2: ["SC"],
+                blank3: ["∥","="],
+                blank4: ["∥","="],
+                blank5: ["SC","CS"],
+                blank6: ["∥","="],
+                blank7: ["∥","="],
+                blank8: ["UT","TU"],
+                blank9: ["UT","TU"],
+                blank10: ["EF","FE"],
+                blank11: ["EF","FE"],
+                blank12: ["EU","UE"],
+                blank13: ["SC","CS"],
+                blank14: ["EU","UE"],
+                blank15: ["CU", "UC"],
+                blank16: ["ESCU"],
+                blank17: ["SC","CS","UE","EU"],
+                blank18: ["SC","CS","UE","EU"],
+            }
+        },
+        {
+            number: 10,
+            status: "ready",
+            title: "問題10",
+            text: "この立方体を3点L、M、Tを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
+            cuttingPoints: ["L", "M", "T"],
+            initialPoints: ["O"],
+            prediction: {
+                label: "切断面の形",
+                type: "input",
+                id: "blank1",
+                placeholder: "形を入力"
+            },
+            proofLines: [
+                {
+                    parts: [
+                        proofText("△ACDと△EFGで、"),
+                        proofSelect("theoremAnswer", [
+                            "中点連結定理",
+                            "円周角の定理",
+                            "平行四辺形の判定"
+                        ]),
+                        proofText("より"),
+                        proofEdge("L","K"),
+                        proofText("∥"),
+                        proofEdge("A","C"),
+                        proofText("、"),
+                        proofEdge("L","K"),
+                        proofText("="),
+                        proofEdge("A","C"),
+                        proofText("/2、"),
+                        proofEdge("M","N"),
+                        proofText("∥"),
+                        proofEdge("E","G"),
+                        proofText("、"),
+                        proofEdge("M","N"),
+                        proofText("="),
+                        proofEdge("E","G"),
+                        proofText("/2…①")
+                    ]
+                },
+                {
+                    parts: [
+                        proofEdge("A","C"),
+                        proofText("と"),
+                        proofEdge("E","G"),
+                        proofText("について、"),
+                        proofEdge("A","E"),
+                        proofInput("blank2"),
+                        proofEdge("C","G"),
+                        proofText("、"),
+                        proofEdge("A","E"),
+                        proofInput("blank3"),
+                        proofEdge("C","G"),
+                        proofText("であるから、1組の対辺が平行で、その長さが等しいので、四角形AEGCは"),
+                        proofSelect("theoremAnswer2",[
+                            "ひし形",
+                            "平行四辺形",
+                            "正方形"
+                        ]),
+                        proofText("である。よって"),
+                        proofEdge("A","C"),
+                        proofInput("blank4"),
+                        proofEdge("E","G"),
+                        proofText("、"),
+                        proofEdge("A","C"),
+                        proofInput("blank5"),
+                        proofEdge("E","G"),
+                        proofText("であるから、①より"),
+                        proofInput("blank6"),
+                        proofText("、かつ"),
+                        proofInput("blank7"),
+                        proofText("。よって1組の対辺が平行で、その長さが等しいので、四角形LKNMは平行四辺形で、L、M、K、Nは同じ平面上にある。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofEdge("M","F"),
+                        proofText("∥"),
+                        proofEdge("K","C"),
+                        proofText("かつ"),
+                        proofEdge("M","F"),
+                        proofText("="),
+                        proofEdge("K","C"),
+                        proofText("だから四角形MFCKも平行四辺形で、"),
+                        proofEdge("K","M"),
+                        proofText("∥"),
+                        proofEdge("F","C"),
+                        proofText("…②")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("△FGCと△ADEで中点連結定理より"),
+                        proofEdge("N","T"),
+                        proofText("∥"),
+                        proofEdge("F","C"),
+                        proofText("、"),
+                        proofEdge("L","R"),
+                        proofText("∥"),
+                        proofEdge("D","E"),
+                        proofText("…③")
+                    ]
+                },
+                {
+                    parts: [
+                        proofEdge("C","D"),
+                        proofText("∥"),
+                        proofEdge("E","F"),
+                        proofText("かつ"),
+                        proofEdge("C","D"),
+                        proofText("="),
+                        proofEdge("E","F"),
+                        proofText("より、四角形CDEFは平行四辺形で、"),
+                        proofEdge("D","E"),
+                        proofText("∥"),
+                        proofEdge("F","C"),
+                        proofText("…④")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("②,③,④より、"),
+                        proofInput("blank8"),
+                        proofText(" ∥ "),
+                        proofInput("blank21"),
+                        proofText(" ∥ "),
+                        proofInput("blank22")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("したがって、"),
+                        proofEdge("K","M"),
+                        proofText("のある平面LKNMには、Nを通る"),
+                        proofEdge("N","T"),
+                        proofText("とLを通る"),
+                        proofEdge("L","R"),
+                        proofText("も含まれ、T、Rも切断面上にある。隣り合う点を各面上で結ぶと、切り口は六角形LKTNMRである。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("立方体の中心をOとすると、Oは立方体の対角線の交点であるから、対角線"),
+                        proofEdge("A","G"),
+                        proofText("と"),
+                        proofEdge("D","F"),
+                        proofText("の交点は立方体の中心O…⑤")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("問題7より、四角形ADGFは長方形であり、対角線の交点はそれぞれの中点であり、長方形の中心であるから⑤より、対角線"),
+                        proofEdge("A","G"),
+                        proofText("と"),
+                        proofEdge("D","F"),
+                        proofText("の中点は点"),
+                        proofInput("blank9"),
+                        proofText("であり、Oは長方形ADGF上にある。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("線分"),
+                        proofEdge("L","N"),
+                        proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心Oを通る。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("点LとNは切断面上の点であり、線分"),
+                        proofEdge("L","N"),
+                        proofText("上にOがあるから、Oは切断面上にある。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("また、Oは線分"),
+                        proofEdge("L","N"),
+                        proofText("の中点だから、"),
+                        proofEdge("O","L"),
+                        proofText("="),
+                        proofEdge("O","N"),
+                        proofText("となり、同様にして、"),
+                        proofEdge("O","K"),
+                        proofText("="),
+                        proofInput("blank10"),
+                        proofText("、"),
+                        proofEdge("O","R"),
+                        proofText("="),
+                        proofInput("blank11"),
+                        proofText("…⑥")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("六角形LKTNMRの6辺は、"),
+                        proofSelect("theoremAnswer3",[
+                            "中点連結定理",
+                            "円周角の定理",
+                            "三平方の定理"
+                        ]),
+                        proofText("より、それぞれ合同な正方形の対角線の半分であるため、すべて等しい。…⑦")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("問題7より、四角形ADGF, BCHE, AEGCはすべて長方形であり、線分"),
+                        proofEdge("L","N"),
+                        proofText("、"),
+                        proofEdge("R","T"),
+                        proofText("、"),
+                        proofEdge("K","M"),
+                        proofText("はそれぞれの長方形の対辺の中点を結んだ線だから、 "),
+                        proofInput("blank12"),
+                        proofText("="),
+                        proofEdge("A","F"),
+                        proofText("、"),
+                        proofInput("blank13"),
+                        proofText("="),
+                        proofEdge("A","C"),
+                        proofText("、"),
+                        proofInput("blank14"),
+                        proofText("="),
+                        proofEdge("D","E"),
+                        proofText("…⑧")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("また、合同な正方形の対角線の長さは等しいから、"),
+                        proofEdge("A","F"),
+                        proofText("="),
+                        proofEdge("A","C"),
+                        proofText("="),
+                        proofEdge("D","E"),
+                        proofText("…⑨")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("⑧⑨より"),
+                        proofEdge("L","N"),
+                        proofText("="),
+                        proofInput("blank15"),
+                        proofText("="),
+                        proofInput("blank16"),
+                        proofText("だから、⑥より、"),
+                        proofEdge("O","L"),
+                        proofText("="),
+                        proofInput("blank17"),
+                        proofText("="),
+                        proofEdge("O","R"),
+                        proofText("="),
+                        proofInput("blank18"),
+                        proofText("="),
+                        proofInput("blank19"),
+                        proofText("="),
+                        proofEdge("O","M")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("また、これらは合同な正方形の対角線の半分であるから、⑦より、六角形LKTNMRの各辺とも長さが等しい。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("よって、Oと、隣り合う2頂点の3点を結ぶと"),
+                        proofSelect("theoremAnswer4",[
+                            "直角三角形",
+                            "二等辺三角形",
+                            "正三角形"
+                        ]),
+                        proofText("となり、六角形の内角の角度はすべて"),
+                        proofInput("blank20"),
+                        proofText("となる。")
+                    ]
+                },
+                {
+                    parts: [
+                        proofText("したがって、6本の辺の長さがすべて等しく、6つの角もすべて等しいので、切断面は「"),
+                        proofAnswerReference("blank1"),
+                        proofText("」である。")
+                    ]
+                }
+            ],
+            answers: {
+                blank1: ["正六角形"],
+                theoremAnswer: ["中点連結定理"],
+                blank2: ["∥","="],
+                blank3: ["∥","="],
+                blank4: ["∥","="],
+                blank5: ["∥","="],
+                theoremAnswer2: ["平行四辺形"], 
+                blank6: ["LK∥MN","KL∥MN","LK∥NM","KL∥NM","MN∥LK","MN∥KL","NM∥LK","NM∥KL","LK=MN","KL=MN","LK=NM","KL=NM","MN=LK","MN=KL","NM=LK","NM=KL"],
+                blank7: ["LK∥MN","KL∥MN","LK∥NM","KL∥NM","MN∥LK","MN∥KL","NM∥LK","NM∥KL","LK=MN","KL=MN","LK=NM","KL=NM","MN=LK","MN=KL","NM=LK","NM=KL"],
+                blank8: ["NT","TN","LR","RL","KM","MK"],
+                blank21:["NT","TN","LR","RL","KM","MK"],
+                blank22:["NT","TN","LR","RL","KM","MK"],
+                blank9: ["O"],
+                blank10:["OM","MO"],
+                blank11:["OT","TO"],
+                theoremAnswer3:["中点連結定理"],
+                blank12:["LN","NL"],
+                blank13:["RT","TR"],
+                blank14:["KM","MK"],
+                blank15:["RT","TR","KM","MK"],
+                blank16:["RT","TR","KM","MK"],
+                blank17:["ON","NO","OT","TO","OK","KO"],
+                blank18:["ON","NO","OT","TO","OK","KO"],
+                blank19:["ON","NO","OT","TO","OK","KO"],
+                theoremAnswer4:["正三角形"],
+                blank20:["120°","120度"]
+            }
+        }
+    ]
+};
