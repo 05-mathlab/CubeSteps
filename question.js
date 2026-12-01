@@ -117,7 +117,10 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("△IBFと△JBFにおいて、立方体の面は正方形だから、"),
+                        proofFace("I","B","F"),
+                        proofText("と"),
+                        proofFace("J","B","F"),
+                        proofText("において、立方体の面は正方形だから、"),
                         proofInput("blank2"),
                         proofText("=90°である。")
                     ]
@@ -154,7 +157,9 @@ window.questionAppData = {
                     parts: [
                         proofText("合同な図形において対応する辺の長さは等しいので、"),
                         proofInput("blank5"),
-                        proofText("。切断面は△IJFで2辺が等しい。したがって、切断面は「"),
+                        proofText("。切断面は"),
+                        proofFace("I","J","F"),
+                        proofText("で2辺が等しい。したがって、切断面は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -166,7 +171,7 @@ window.questionAppData = {
                 blank2: ["∠IBF=∠JBF", "∠JBF=∠IBF"],
                 blank3: ["IB=JB", "JB=IB", "BI=BJ", "BJ=BI"],
                 blank4: ["△IBF≡△JBF", "△JBF≡△IBF"],
-                blank5: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI", "IF=FJ", "FJ=IF"]
+                blank5: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI"]
             }
         },
         {
@@ -190,14 +195,25 @@ window.questionAppData = {
                         proofEdge("B","C"),
                         proofText("、"),
                         proofEdge("B","F"),
-                        proofText("は互いに垂直で長さが等しく、I、J、Sはそれぞれの中点だから、"),
+                        proofText("は互いに垂直で長さが等しく、"),
+                        proofPoint("I"),
+                        proofText("、"),
+                        proofPoint("J"),
+                        proofText("、"),
+                        proofPoint("S"),
+                        proofText("はそれぞれの中点だから、"),
                         proofInput("blank2"),
                         proofText("である。")
                     ]
                 },
                 {
                     parts: [
-                        proofText("△IBJ、△JBS、△SBIはBを直角とする三角形で、"),
+                        proofFace("I","B","J"),
+                        proofText("、"),
+                        proofFace("J","B","S"),
+                        proofText("、"),
+                        proofFace("S","B","I"),
+                        proofText("はBを直角とする三角形で、"),
                         proofSelect("theoremAnswer", [
                             "3組の辺がそれぞれ等しい",
                             "2組の辺とその間の角がそれぞれ等しい",
@@ -212,7 +228,9 @@ window.questionAppData = {
                     parts: [
                         proofText("合同な図形において対応する辺の長さは等しいから、"),
                         proofInput("blank4"),
-                        proofText("。切断面は△IJSで3辺が等しい。したがって、切断面は「"),
+                        proofText("。切断面は"),
+                        proofFace("I","J","S"),
+                        proofText("で3辺が等しい。したがって、切断面は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -241,7 +259,11 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("△ACDでL、Kはそれぞれ"),
+                        proofText("△ACDで"),
+                        proofPoint("L"),
+                        proofText("、"),
+                        proofPoint("K"),
+                        proofText("はそれぞれ"),
                         proofEdge("A","D"),
                         proofText("、"),
                         proofEdge("C","D"),
@@ -272,9 +294,11 @@ window.questionAppData = {
                             "平行四辺形",
                             "正方形"
                         ]),
-                        proofText("である。よってAC"),
+                        proofText("である。よって"),
+                        proofEdge("A","C"),
                         proofInput("blank3"),
-                        proofText("EG…②")
+                        proofEdge("E","G"),
+                        proofText("…②")
                     ]
                 },
                 {
@@ -311,7 +335,11 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("点R,Sはそれぞれ辺"),
+                        proofText("点"),
+                        proofPoint("R"),
+                        proofText("、"),
+                        proofPoint("S"),
+                        proofText("はそれぞれ辺"),
                         proofEdge("A","E"),
                         proofText("、"),
                         proofEdge("B","F"),
@@ -442,7 +470,10 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("M,Nは立方体の同じ面上にあるから線分で結び、"),
+                        proofPoint("M"),
+                        proofText("、"),
+                        proofPoint("N"),
+                        proofText("は立方体の同じ面上にあるから線分で結び、"),
                         proofEdge("M","N"),
                         proofText("の延長線と"),
                         proofEdge("H","E"),
@@ -480,7 +511,22 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("DとV、VとM、NとW、WとDはそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
+                        proofPoint("D"),
+                        proofText("と"),
+                        proofPoint("V"),
+                        proofText("、"),
+                        proofPoint("V"),
+                        proofText("と"),
+                        proofPoint("M"),
+                        proofText("、"),
+                        proofPoint("N"),
+                        proofText("と"),
+                        proofPoint("W"),
+                        proofText("、"),
+                        proofPoint("W"),
+                        proofText("と"),
+                        proofPoint("D"),
+                        proofText("はそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
                         proofEdge("D","V"),
                         proofText("、"),
                         proofInput("blank3"),
@@ -597,7 +643,11 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("点L,Qはそれぞれ辺"),
+                        proofText("点"),
+                        proofPoint("L"),
+                        proofText("、"),
+                        proofPoint("Q"),
+                        proofText("はそれぞれ辺"),
                         proofEdge("A","D"),
                         proofText("、"),
                         proofEdge("E","H"),
@@ -634,7 +684,8 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("Kを通り"),
+                        proofPoint("K"),
+                        proofText("を通り"),
                         proofEdge("L","Q"),
                         proofText("に平行な直線が辺"),
                         proofEdge("G","H"),
@@ -720,7 +771,13 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("点E,S,Cを通る平面を考える。この平面と面"),
+                        proofText("点"),
+                        proofPoint("E"),
+                        proofText("、"),
+                        proofPoint("S"),
+                        proofText("、"),
+                        proofPoint("C"),
+                        proofText("を通る平面を考える。この平面と面"),
                         proofFace("B","C","G","F"),
                         proofText("との交線は、"),
                         proofInput("blank2"),
@@ -743,14 +800,20 @@ window.questionAppData = {
                 },
                 {
                     parts:[
-                        proofText("点Eを通り、直線"),
+                        proofText("点"),
+                        proofPoint("E"),
+                        proofText("、直線"),
                         proofEdge("S","C"),
                         proofText("に平行な直線を考える。"),
                     ]
                 },
                 {
                     parts: [
-                        proofText("四角形SFTCについて、点S,Tはそれぞれ辺"),
+                        proofText("四角形SFTCについて、点"),
+                        proofPoint("S"),
+                        proofText("、"),
+                        proofPoint("T"),
+                        proofText("はそれぞれ辺"),
                         proofEdge("B","F"),
                         proofText("、"),
                         proofEdge("C","G"),
@@ -785,7 +848,11 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("次に、四角形DUTCについて、点U,Tはそれぞれ辺"),
+                        proofText("次に、四角形DUTCについて、点"),
+                        proofPoint("U"),
+                        proofText("、"),
+                        proofPoint("T"),
+                        proofText("はそれぞれ辺"),
                         proofEdge("D","H"),
                         proofText("、"),
                         proofEdge("C","G"),
@@ -811,7 +878,9 @@ window.questionAppData = {
                             "平行四辺形",
                             "正方形"
                         ]),
-                        proofText("である。よってDC∥"),
+                        proofText("である。よって"),
+                        proofEdge("D","C"),
+                        proofText("∥"),
                         proofInput("blank8"),
                         proofText("、"),
                         proofEdge("D","C"),
@@ -856,7 +925,13 @@ window.questionAppData = {
                         proofInput("blank13"),
                         proofText("∥"),
                         proofInput("blank14"),
-                        proofText("となるから、Uは切断面上にある。同様に、CとUはどちらも面"),
+                        proofText("となるから、"),
+                        proofPoint("U"),
+                        proofText("は切断面上にある。同様に、"),
+                        proofPoint("C"),
+                        proofText("と"),
+                        proofPoint("U"),
+                        proofText("はどちらも面"),
                         proofFace("C","D","H","G"),
                         proofText("上の点である。したがって、切断面と面"),
                         proofFace("C","D","H","G"),
@@ -1061,20 +1136,32 @@ window.questionAppData = {
                     parts: [
                         proofText("したがって、"),
                         proofEdge("K","M"),
-                        proofText("のある平面LKNMには、Nを通る"),
+                        proofText("のある平面LKNMには、"),
+                        proofPoint("N"),
+                        proofText("を通る"),
                         proofEdge("N","T"),
-                        proofText("とLを通る"),
+                        proofText("と"),
+                        proofPoint("L"),
+                        proofText("を通る"),
                         proofEdge("L","R"),
-                        proofText("も含まれ、T、Rも切断面上にある。隣り合う点を各面上で結ぶと、切り口は六角形LKTNMRである。")
+                        proofText("も含まれ、"),
+                        proofPoint("T"),
+                        proofText("、"),
+                        proofPoint("R"),
+                        proofText("も切断面上にある。隣り合う点を各面上で結ぶと、切り口は六角形LKTNMRである。")
                     ]
                 },
                 {
                     parts: [
-                        proofText("立方体の中心をOとすると、Oは立方体の対角線の交点であるから、対角線"),
+                        proofText("立方体の中心を"),
+                        proofPoint("O"),
+                        proofText("とすると、Oは立方体の対角線の交点であるから、対角線"),
                         proofEdge("A","G"),
                         proofText("と"),
                         proofEdge("D","F"),
-                        proofText("の交点は立方体の中心O…⑤")
+                        proofText("の交点は立方体の中心"),
+                        proofPoint("O"),
+                        proofText("…⑤")
                     ]
                 },
                 {
@@ -1085,26 +1172,40 @@ window.questionAppData = {
                         proofEdge("D","F"),
                         proofText("の中点は点"),
                         proofInput("blank9"),
-                        proofText("であり、Oは長方形ADGF上にある。")
+                        proofText("であり、"),
+                        proofPoint("O"),
+                        proofText("は長方形ADGF上にある。")
                     ]
                 },
                 {
                     parts: [
                         proofText("線分"),
                         proofEdge("L","N"),
-                        proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心Oを通る。")
+                        proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心"),
+                        proofPoint("O"),
+                        proofText("を通る。")
                     ]
                 },
                 {
                     parts: [
-                        proofText("点LとNは切断面上の点であり、線分"),
+                        proofText("点"),
+                        proofPoint("L"),
+                        proofText("と"),
+                        proofPoint("N"),
+                        proofText("は切断面上の点であり、線分"),
                         proofEdge("L","N"),
-                        proofText("上にOがあるから、Oは切断面上にある。")
+                        proofText("上に"),
+                        proofPoint("O"),
+                        proofText("があるから、"),
+                        proofPoint("O"),
+                        proofText("は切断面上にある。")
                     ]
                 },
                 {
                     parts: [
-                        proofText("また、Oは線分"),
+                        proofText("また、"),
+                        proofPoint("O"),
+                        proofText("は線分"),
                         proofEdge("L","N"),
                         proofText("の中点だから、"),
                         proofEdge("O","L"),
@@ -1195,7 +1296,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("よって、Oと、隣り合う2頂点の3点を結ぶと"),
+                        proofText("よって、"),
+                        proofPoint("O"),
+                        proofText("と、隣り合う2頂点の3点を結ぶと"),
                         proofSelect("theoremAnswer4",[
                             "直角三角形",
                             "二等辺三角形",

@@ -1,0 +1,28 @@
+
+/* アンケート画面 */
+.survey-container {
+    width: min(900px, calc(100% - 40px));
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+
+/* タイトル */
+.survey-container h1 {
+    margin-bottom: 10px;
+    text-align: center;
+    color: #333333;
+}
+
+/* 説明文 */
+.survey-description {
+    margin-bottom: 30px;
+    text-align: center;
+    color: #666666;
+}
+
+/* アンケート項目の配置領域 */
+.survey-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

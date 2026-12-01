@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アンケート | CubeSteps</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="survey.css">
+</head>
+<body>
+    <!-- サイトヘッダー -->
+    <header class="site-header">
+        <button
+            type="button"
+            id="menuToggleButton"
+            aria-label="メニューを開く"
+            aria-controls="sideMenu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <div class="site-brand">
+            <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
+        </div>
+    </header>
+
+    <!-- サイドメニュー -->
+    <button
+        type="button"
+        id="menuBackdrop"
+        class="menu-backdrop"
+        aria-label="メニューを閉じる"
+    ></button>
+
+    <aside id="sideMenu" class="side-menu" aria-hidden="true">
+        <h2>メニュー</h2>
+
+        <nav>
+            <button type="button" id="menuProblemButton">
+                <!-- index.htmlと同じ立方体のSVG -->
+                <span>問題を解く</span>
+            </button>
+
+            <button type="button" id="menuSurveyButton" class="is-active">
+                <!-- index.htmlと同じアンケートのSVG -->
+                <span>アンケート</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- アンケート画面 -->
+    <main class="survey-container">
+        <h1>アンケート</h1>
+
+        <p class="survey-description">
+            システムを利用した感想をお聞かせください。
+        </p>
+
+        <div class="survey-content">
+            <!-- ここにアンケート項目を追加 -->
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("backToProblemButton")
+            .addEventListener("click", () => {
+                window.location.href = "index.html";
+            });
+    </script>
+    <script src="menu.js"></script>
+</body>
+</html>

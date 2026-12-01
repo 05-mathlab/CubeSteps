@@ -11,6 +11,15 @@
 <body>
     <!-- サイトヘッダー -->
     <header class="site-header">
+        <button
+            type="button"
+            id="menuToggleButton"
+            aria-label="メニューを開く"
+            aria-controls="sideMenu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
         <div class="site-brand">
         <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
         </div>
@@ -19,6 +28,42 @@
         スタートページに戻る
         </button>
     </header>
+
+    <!-- サイドメニュー -->
+    <button
+        type="button"
+        id="menuBackdrop"
+        class="menu-backdrop"
+        aria-label="メニューを閉じる"
+    ></button>
+
+    <aside id="sideMenu" class="side-menu" aria-hidden="true">
+        <h2>メニュー</h2>
+
+        <nav>
+            <button type="button" id="menuProblemButton" class="is-active">
+                <svg viewBox="0 0 24 24" class="menu-icon"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2.8 21 7.5v9L12 21.2 3 16.5v-9z"/>
+                    <path d="M3 7.5 12 12l9-4.5M12 12v9.2"/>
+                </svg>
+                <span>問題を解く</span>
+            </button>
+
+            <button type="button" id="menuSurveyButton">
+                <svg viewBox="0 0 24 24" class="menu-icon"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M9 8h6M9 12h6M9 16h4"/>
+                </svg>
+                <span>アンケート</span>
+            </button>
+        </nav>
+    </aside>
 
     <main class="container">
         <!-- 左側 -->
@@ -260,10 +305,13 @@
     <script src="answerChecker.js"></script>
     <script src="renderer.js"></script>
     <script src="memo.js"></script>
+    <script src="menu.js"></script>
     <script>
     document.getElementById("backToStartButton").addEventListener("click", () => {
         window.location.href = "start.html";
     });
+
+
     </script>
 
     
