@@ -120,8 +120,10 @@ window.questionAppData = {
                         proofFace("I","B","F"),
                         proofText("と"),
                         proofFace("J","B","F"),
-                        proofText("において、立方体の面は正方形だから、"),
+                        proofText("において、立方体の面は正方形だから、∠I"),
                         proofInput("blank2"),
+                        proofText("="),
+                        proofInput("blank3"),
                         proofText("=90°である。")
                     ]
                 },
@@ -139,7 +141,7 @@ window.questionAppData = {
                         proofText("="),
                         proofEdge("B","C"),
                         proofText("だから"),
-                        proofInput("blank3"),
+                        proofInput("blank4"),
                         proofText("。また、"),
                         proofEdge("B","F"),
                         proofText("は共通なので、"),
@@ -149,14 +151,14 @@ window.questionAppData = {
                             "1組の辺とその両端の角がそれぞれ等しい"
                         ]),
                         proofText("ことから、"),
-                        proofInput("blank4"),
+                        proofInput("blank5"),
                         proofText("である。")
                     ]
                 },
                 {
                     parts: [
                         proofText("合同な図形において対応する辺の長さは等しいので、"),
-                        proofInput("blank5"),
+                        proofInput("blank6"),
                         proofText("。切断面は"),
                         proofFace("I","J","F"),
                         proofText("で2辺が等しい。したがって、切断面は「"),
@@ -168,10 +170,11 @@ window.questionAppData = {
             answers: {
                 blank1: ["二等辺三角形"],
                 theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
-                blank2: ["∠IBF=∠JBF", "∠JBF=∠IBF"],
-                blank3: ["IB=JB", "JB=IB", "BI=BJ", "BJ=BI"],
-                blank4: ["△IBF≡△JBF", "△JBF≡△IBF"],
-                blank5: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI"]
+                blank2: ["BF"],
+                blank3: ["∠JBF"],
+                blank4: ["IB=JB", "JB=IB", "BI=BJ", "BJ=BI"],
+                blank5: ["△IBF≡△JBF", "△JBF≡△IBF"],
+                blank6: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI"]
             }
         },
         {
@@ -259,7 +262,8 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("△ACDで"),
+                        proofFace("A","C","D"),
+                        proofText("で"),
                         proofPoint("L"),
                         proofText("、"),
                         proofPoint("K"),
@@ -490,7 +494,16 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("△DVWは3点D,M,Nを含む面であるから、この△DVWと立方体の辺との交点を考える。")
+                        proofFace("D","V","W"),
+                        proofText("は3点"),
+                        proofPoint("D"),
+                        proofText("、"),
+                        proofPoint("M"),
+                        proofText("、"),
+                        proofPoint("N"),
+                        proofText("を含む面であるから、この"),
+                        proofFace("D","V","W"),
+                        proofText("と立方体の辺との交点を考える。")
                  ]
                 },
                 {
@@ -1018,7 +1031,10 @@ window.questionAppData = {
             proofLines: [
                 {
                     parts: [
-                        proofText("△ACDと△EFGで、"),
+                        proofFace("A","C","D"),
+                        proofText("と"),
+                        proofFace("E","F","G"),
+                        proofText("で、"),
                         proofSelect("theoremAnswer", [
                             "中点連結定理",
                             "円周角の定理",
@@ -1095,7 +1111,10 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("△FGCと△ADEで中点連結定理より"),
+                        proofFace("F","G","C"),
+                        proofText("と"),
+                        proofFace("A","D","E"),
+                        proofText("で中点連結定理より"),
                         proofEdge("N","T"),
                         proofText("∥"),
                         proofEdge("F","C"),
