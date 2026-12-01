@@ -1,42 +1,132 @@
 const GAS_URL = "https://script.google.com/macros/s/AKfycbwTj0X-AsHw2ycIa6CDXY39Lxt8Pn9-xzlH4pBCl0i_kECF8dN8a1tiOTJDBIlphzFe/exec";
 
 const surveyForm = document.getElementById("surveyForm");
+// 質問を表示する領域
+const surveyQuestionList =
+    document.getElementById("surveyQuestionList");
 
+// 質問データ
+let questions = [];
+
+// 質問データを読み込む
+async function loadSurveyQuestions() {
+    try {
+        const response = await fetch(
+            `${GAS_URL}?action=getSurveyQuestions`
+        );
+
+        const result = await response.json();
+
+        if (result.questions) {
+            questions = result.questions;
+            renderSurveyQuestions();
+        } else {
+            alert("質問データを取得できませんでした。");
+        }
+
+    } catch (error) {
+        console.error("質問データの読み込みエラー:", error);
+        alert("質問データの読み込みに失敗しました。");
+    }
+}
+// 質問を画面に表示する
+function renderSurveyQuestions() {
+    surveyQuestionList.innerHTML = "";
+
+    questions.forEach((question, index) => {
+        const questionCard = document.createElement("div");
+        questionCard.className = "survey-question";
+
+        // 質問番号
+        const questionNumber = document.createElement("p");
+        questionNumber.className = "question-number";
+        questionNumber.textContent = `質問 ${index + 1}`;
+
+        // 質問文
+        const questionText = document.createElement("p");
+        questionText.className = "question-text";
+        questionText.textContent = question.text;
+
+        questionCard.appendChild(questionNumber);
+        questionCard.appendChild(questionText);
+
+        // 回答欄
+        const answerOptions = document.createElement("div");
+        answerOptions.className = "answer-options";
+
+        if (question.type === "radio" || question.type === "checkbox") {
+            question.options.forEach((option, optionIndex) => {
+                const label = document.createElement("label");
+                label.className = "answer-option";
+
+                const input = document.createElement("input");
+                input.type = question.type;
+                input.name = `question${question.id}`;
+                input.value = option;
+
+                label.appendChild(input);
+                label.appendChild(
+                    document.createTextNode(option)
+                );
+
+                answerOptions.appendChild(label);
+            });
+        } else if (question.type === "textarea") {
+            const textarea = document.createElement("textarea");
+            textarea.name = `question${question.id}`;
+            textarea.className = "answer-textarea";
+
+            answerOptions.appendChild(textarea);
+        }
+
+        questionCard.appendChild(answerOptions);
+        surveyQuestionList.appendChild(questionCard);
+    });
+}
+
+// 回答を送信する
 surveyForm.addEventListener("submit", async (event) => {
-    // フォームの標準送信を止める
     event.preventDefault();
 
-    // 質問1の回答を取得
-    const question1 = surveyForm.querySelector(
-        'input[name="question1"]:checked'
-    ).value;
+    const answers = questions.map(question => {
+        let answer;
 
-    // 質問2の回答を取得
-    const question2 = Array.from(
-        surveyForm.querySelectorAll('input[name="question2"]:checked')
-    ).map(input => input.value);
+        if (question.type === "radio") {
+            answer = surveyForm.querySelector(
+                `input[name="question${question.id}"]:checked`
+            )?.value || "";
 
-    // 質問3の回答を取得
-    const question3 = surveyForm.querySelector(
-        'textarea[name="question3"]'
-    ).value;
+        } else if (question.type === "checkbox") {
+            answer = Array.from(
+                surveyForm.querySelectorAll(
+                    `input[name="question${question.id}"]:checked`
+                )
+            ).map(input => input.value);
 
-    // 回答内容をまとめる
-    const answers = {
-        question1: question1,
-        question2: question2,
-        question3: question3
-    };
+        } else if (question.type === "textarea") {
+            answer = surveyForm.querySelector(
+                `textarea[name="question${question.id}"]`
+            )?.value || "";
+        }
+
+        return {
+            questionId: question.id,
+            questionText: question.text,
+            answer: answer
+        };
+    });
 
     try {
-        // GASに回答を送信
         await fetch(GAS_URL, {
             method: "POST",
             mode: "no-cors",
             headers: {
                 "Content-Type": "text/plain"
             },
-            body: JSON.stringify(answers)
+            body: JSON.stringify({
+                action: "submitAnswers",
+                answers: answers
+            })
         });
 
         alert("回答を送信しました。");
@@ -46,3 +136,6 @@ surveyForm.addEventListener("submit", async (event) => {
         alert("送信に失敗しました。もう一度お試しください。");
     }
 });
+
+// ページ読み込み時に質問を取得
+loadSurveyQuestions();

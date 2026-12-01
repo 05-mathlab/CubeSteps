@@ -66,97 +66,13 @@
 
         <div class="survey-content">
             <form id="surveyForm">
-                <div class="survey-question">
-                    <p class="question-number">質問 1</p>
-                    <p class="question-text">
-                        システムの操作方法は分かりやすかったですか？
-                    </p>
-
-                    <div class="answer-options">
-                        <label class="answer-option">
-                            <input type="radio" name="question1" value="5">
-                            <span>とてもそう思う</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="radio" name="question1" value="4">
-                            <span>そう思う</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="radio" name="question1" value="3">
-                            <span>どちらともいえない</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="radio" name="question1" value="2">
-                            <span>あまりそう思わない</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="radio" name="question1" value="1">
-                            <span>まったくそう思わない</span>
-                        </label>
-                    </div>
+                <div id="surveyQuestionList">
+                    <!-- 質問をここに表示 -->
                 </div>
 
-                <!-- 質問2 -->
-                <div class="survey-question">
-                    <p class="question-number">質問 2</p>
-                    <p class="question-text">
-                        役立ったと感じた機能を選んでください。
-                        （複数選択可）
-                    </p>
-
-                    <div class="answer-options">
-                        <label class="answer-option">
-                            <input type="checkbox" name="question2" value="立方体の回転">
-                            <span>立方体の回転</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="checkbox" name="question2" value="中点の設定">
-                            <span>中点の設定</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="checkbox" name="question2" value="補助線の追加">
-                            <span>補助線の追加</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="checkbox" name="question2" value="切断面の表示">
-                            <span>切断面の表示</span>
-                        </label>
-
-                        <label class="answer-option">
-                            <input type="checkbox" name="question2" value="証明の入力">
-                            <span>証明の入力</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- 質問3 -->
-                <div class="survey-question">
-                    <p class="question-number">質問 3</p>
-                    <p class="question-text">
-                        システムを利用して感じたことや、改善してほしい点があれば記入してください。
-                    </p>
-
-                    <div class="answer-options">
-                        <textarea
-                            class="answer-textarea"
-                            name="question3"
-                            placeholder="自由に記入してください。"
-                            rows="5"
-                        ></textarea>
-                    </div>
-                </div>
-
-                <!-- 送信ボタン -->
                 <div class="survey-submit">
                     <button type="submit" id="surveySubmitButton">
-                        回答を送信する
+                        回答を送信
                     </button>
                 </div>
             </form>

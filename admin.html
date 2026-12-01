@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者ページ | CubeSteps</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- サイトヘッダー -->
+    <header class="site-header">
+        <button type="button" id="menuToggleButton"
+            aria-label="メニューを開く"
+            aria-controls="sideMenu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="site-brand">
+            <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
+        </div>
+    </header>
+
+    <!-- 管理者画面 -->
+    <main class="admin-container"> 
+        <h1>管理者ページ</h1>
+
+        <!-- ログイン画面 -->
+        <section id="adminLogin">
+            <p class="admin-description">
+                管理者用パスワードを入力してください。
+            </p>
+
+            <div class="admin-login-form">
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="パスワード"
+                >
+
+                <button type="button" id="adminLoginButton">
+                    ログイン
+                </button>
+            </div>
+
+            <p id="loginMessage"></p>
+        </section>
+
+        
+        <!-- 編集画面 -->
+        <section id="adminEditor" hidden>
+            <p class="admin-description">
+                アンケートの質問内容や選択肢を編集できます。
+            </p>
+
+            <section class="admin-section">
+                <h2>アンケートの編集</h2>
+
+                <div id="questionList">
+                    <!-- 質問一覧をここに表示 -->
+                </div>
+
+                <button type="button" id="addQuestionButton">
+                    ＋ 質問を追加
+                </button>
+            </section>
+
+            <div class="admin-submit">
+                <button type="button" id="saveQuestionsButton">
+                    変更を保存
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
