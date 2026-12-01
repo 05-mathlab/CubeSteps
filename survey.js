@@ -1,6 +1,8 @@
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwTj0X-AsHw2ycIa6CDXY39Lxt8Pn9-xzlH4pBCl0i_kECF8dN8a1tiOTJDBIlphzFe/exec";
+
 const surveyForm = document.getElementById("surveyForm");
 
-surveyForm.addEventListener("submit", (event) => {
+surveyForm.addEventListener("submit", async (event) => {
     // フォームの標準送信を止める
     event.preventDefault();
 
@@ -26,5 +28,21 @@ surveyForm.addEventListener("submit", (event) => {
         question3: question3
     };
 
-    console.log(answers);
+    try {
+        // GASに回答を送信
+        await fetch(GAS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify(answers)
+        });
+
+        alert("回答を送信しました。");
+
+    } catch (error) {
+        console.error("送信エラー:", error);
+        alert("送信に失敗しました。もう一度お試しください。");
+    }
 });
