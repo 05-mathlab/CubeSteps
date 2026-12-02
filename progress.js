@@ -40,7 +40,12 @@ async function initializeProgress() {
 /**
  * 現在の問題の解答欄を保存する
  */
-function saveCurrentQuestionProgress() {
+function saveCurrentQuestionProgress(isCleared = false) {
+    console.log("進捗保存処理を実行", {
+        participantId: progressParticipantId,
+        questionNumber: currentQuestion?.number,
+        isCleared: isCleared
+    });
     if (!progressParticipantId || !currentQuestion) return;
 
     const answers = {};
@@ -69,7 +74,7 @@ function saveCurrentQuestionProgress() {
             participantId: progressParticipantId,
             questionNumber: currentQuestion.number,
             state,
-            isCleared: false
+            isCleared: isCleared
         })
     }).catch(error => {
         console.error("進捗の保存に失敗しました。", error);

@@ -233,6 +233,8 @@ function checkCurrentAnswers() {
         solvedQuestionNumbers.add(currentQuestion.number);
         resultMessage.textContent = "すべて正解です！";
         resultMessage.className = "result-correct";
+
+        saveCurrentQuestionProgress(true);
     } else if (allCorrect) {
         resultMessage.textContent = MISSING_MIDPOINT_DISPLAY_MESSAGE;
         resultMessage.className = "result-incorrect";

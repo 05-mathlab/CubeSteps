@@ -32,7 +32,7 @@ let currentQuestion = null;
 let selectedInput = null;
 
 const DEFAULT_INPUT_GUIDE =
-    "解答欄を選んでから、図の点名や記号ボタンを押してください。選択式の欄は選択肢から選びます。";
+    "中点は図で設定すると、証明欄に自動で反映されます。";
 
 const ACTIVE_INPUT_GUIDE =
     "青い枠の欄に入力します。図の点名・記号ボタンやキーボードが使えます。";
@@ -77,18 +77,27 @@ function insertPointName(name) {
 }
 
 function adjustInputWidth(input) {
-    const minWidth = 20;
+    const minWidth = 40;
     const maxWidth = 240;
-    const characterWidth = 24;
 
-    const contentLength = [...input.value].length;
-    const placeholderLength = [...input.placeholder].length;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
 
-    const requiredLength = contentLength > 0
-        ? contentLength
-        : placeholderLength;
+    const style = getComputedStyle(input);
+    context.font = style.font;
 
-    const requiredWidth = requiredLength * characterWidth + 0;
+    const text = input.value || input.placeholder;
+    const textWidth = context.measureText(text).width;
+
+    const padding =
+        parseFloat(style.paddingLeft) +
+        parseFloat(style.paddingRight);
+
+    const border =
+        parseFloat(style.borderLeftWidth) +
+        parseFloat(style.borderRightWidth);
+
+    const requiredWidth = textWidth + padding + border + 4;
 
     input.style.width =
         `${Math.min(maxWidth, Math.max(minWidth, requiredWidth))}px`;
@@ -693,6 +702,22 @@ document.addEventListener("keydown", event => {
     autofillCorrectAnswers();
 });
 
+const inputGuideContainer = document.querySelector(".input-guide-container");
+const closeInputGuideButton = document.getElementById("closeInputGuideButton");
+const openInputGuideButton = document.getElementById("openInputGuideButton");
+
+// ガイドを閉じる
+closeInputGuideButton.addEventListener("click", () => {
+    inputGuideContainer.hidden = true;
+    openInputGuideButton.hidden = false;
+});
+
+// ガイドを再表示する
+openInputGuideButton.addEventListener("click", () => {
+    inputGuideContainer.hidden = false;
+    openInputGuideButton.hidden = true;
+});
+
 initializeProgress()
     .then(() => {
         initializeQuestionSelector();
@@ -700,4 +725,9 @@ initializeProgress()
     .catch(error => {
         console.error("進捗の読み込みに失敗しました。", error);
         initializeQuestionSelector();
+    })
+    .finally(() => {
+        document.getElementById("proofLoadingOverlay").hidden = true;
     });
+
+

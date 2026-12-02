@@ -1,0 +1,75 @@
+/* 学習記録ページ全体 */
+.record-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.record-container h1 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 26px;
+}
+
+.record-container > p {
+    margin-bottom: 30px;
+    color: #666;
+    font-size: 15px;
+}
+
+/* 問題カードの一覧 */
+.record-question-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* 各問題のカード */
+.record-question-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 20px 12px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 問題番号 */
+.record-question-number {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 星 */
+.record-question-star {
+    color: #cbd2dc;
+    font-size: 38px;
+    line-height: 1;
+}
+
+/* クリア済みの星 */
+.record-question-card.is-cleared .record-question-star {
+    color: #f5bd35;
+}
+
+/* 画面が狭い場合 */
+@media (max-width: 900px) {
+    .record-question-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .record-question-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

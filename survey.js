@@ -5,11 +5,20 @@ const surveyForm = document.getElementById("surveyForm");
 const surveyQuestionList =
     document.getElementById("surveyQuestionList");
 
+// 読み込み中の待機表示
+const surveyLoadingOverlay =
+    document.getElementById("surveyLoadingOverlay");
+
+const surveySubmitButton =
+    document.getElementById("surveySubmitButton");
+
 // 質問データ
 let questions = [];
 
 // 質問データを読み込む
 async function loadSurveyQuestions() {
+    surveyLoadingOverlay.hidden = false;
+
     try {
         const response = await fetch(
             `${GAS_URL}?action=getSurveyQuestions`
@@ -27,8 +36,16 @@ async function loadSurveyQuestions() {
     } catch (error) {
         console.error("質問データの読み込みエラー:", error);
         alert("質問データの読み込みに失敗しました。");
+
+    } finally {
+        surveyLoadingOverlay.hidden = true;
+
+        if (questions.length > 0) {
+            surveySubmitButton.hidden = false;
+        }
     }
 }
+
 // 質問を画面に表示する
 function renderSurveyQuestions() {
     surveyQuestionList.innerHTML = "";

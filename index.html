@@ -56,6 +56,22 @@
                 </svg>
             </button>
 
+            <button type="button" id="menuRecordButton">
+                <svg viewBox="0 0 24 24" class="menu-icon"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2.5 14.9 8.5l6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1z"/>
+                </svg>
+                <span>学習記録</span>
+                <svg class="menu-arrow" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+
             <button type="button" id="menuSurveyButton">
                 <svg viewBox="0 0 24 24" class="menu-icon"
                     fill="none" stroke="currentColor"
@@ -211,17 +227,55 @@
         <!-- 右側 -->
         <div class="right">
             <section class="proof" aria-label="解答・証明">
+                <div id="proofLoadingOverlay" class="proof-loading-overlay">
+                    <div class="proof-loading-content">
+                        <div class="loading-spinner"></div>
+                        <p>証明を読み込んでいます</p>
+                        <span>しばらくお待ちください。</span>
+                    </div>
+                </div>
+
                 <div class="proof-content">
-                    <p id="inputGuide"
-                       class="input-guide"
-                       role="status"
-                       aria-live="polite"
-                       aria-atomic="true"
-                    >
-                        解答欄を選んでから、図の点名や記号ボタンを押してください。選択式の欄はクリックしたのち、表示される選択肢から選びます。
-                    </p>
-                    <div id="predictionArea"></div>
+                    <div class="input-guide-container">
+                        <p id="inputGuide"
+                        class="input-guide"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true">
+                            中点は図で設定すると、証明欄に自動で反映されます。
+                        </p>
+
+                        <button type="button" id="closeInputGuideButton"
+                                aria-label="操作ガイドを閉じる">
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="prediction-with-guide">
+                        <div id="predictionArea"></div>
+
+                        <button type="button" id="openInputGuideButton" hidden>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M12 7v14"/>
+                                <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/>
+                                <path d="M3 18a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2"/>
+                            </svg>
+                            <span>操作ガイド</span>
+                        </button>
+                    </div>
+
                     <div id="midpointDefinitions" aria-live="polite"></div>
+                    <div class="proof-divider"></div>
                     <div id="proofLines"></div>
                 </div>
 

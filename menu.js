@@ -4,6 +4,7 @@ const sideMenu = document.getElementById("sideMenu");
 const menuBackdrop = document.getElementById("menuBackdrop");
 const menuSurveyButton = document.getElementById("menuSurveyButton");
 const menuProblemButton = document.getElementById("menuProblemButton");
+const menuRecordButton = document.getElementById("menuRecordButton");
 
 // メニューを開く・閉じる
 function toggleSideMenu(isOpen) {
@@ -40,5 +41,14 @@ menuSurveyButton.addEventListener("click", () => {
         toggleSideMenu(false);
     } else {
         window.location.href = "survey.html";
+    }
+});
+
+// 学習記録画面へ移動
+menuRecordButton.addEventListener("click", () => {
+    if (menuRecordButton.classList.contains("is-active")) {
+        toggleSideMenu(false);
+    } else {
+        window.location.href = "record.html";
     }
 });

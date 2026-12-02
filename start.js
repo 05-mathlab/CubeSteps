@@ -9,7 +9,8 @@ startButton.addEventListener("click", (event) => {
     const participantId = participantIdInput.value.trim();
 
     if (!participantId) {
-        alert("参加者IDを入力してください。");
+        sessionStorage.removeItem("participantId");
+        window.location.href = "index.html";
         return;
     }
 
