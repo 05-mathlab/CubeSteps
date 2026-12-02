@@ -545,6 +545,8 @@ body{
 .clickable-proof-point,
 .clickable-proof-edge,
 .clickable-proof-face {
+    display: inline-block;
+    white-space: nowrap;
     cursor: pointer;
     color: #1763A6;
     background-color: #E5F1FF;

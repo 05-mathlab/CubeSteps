@@ -245,11 +245,26 @@ function appendProofPart(lineElement, part) {
 
     if (part.type === "edge") {
         const edgeElement = document.createElement("span");
-        appendProofText(edgeElement, part.startName + part.endName);
+        if (part.startAnswerId) {
+            edgeElement.appendChild(createAnswerReference({
+                sourceAnswerId: part.startAnswerId,
+                placeholder: "＿"
+            }));
+            appendProofText(edgeElement, part.endName);
+        } else {
+            appendProofText(edgeElement, part.startName + part.endName);
+        }
         edgeElement.classList.add("clickable-proof-edge");
 
         edgeElement.addEventListener("click", () => {
             if (!canSelectProofGeometry(edgeElement)) return;
+            const startName = part.startAnswerId
+                ? normalizeAnswer(document.getElementById(part.startAnswerId)?.value || "")
+                : part.startName;
+            if (part.startAnswerId && !getPointPosition(startName)) {
+                showInputGuide("参照元の解答欄に、図に表示されている点名を入力してください。", true);
+                return;
+            }
             const isSelected = edgeElement.classList.contains("selected");
 
             document.querySelectorAll(
@@ -264,7 +279,7 @@ function appendProofPart(lineElement, part) {
             }
 
             edgeElement.classList.add("selected");
-            highlightEdge(part.startName, part.endName);
+            highlightEdge(startName, part.endName);
         });
 
         lineElement.appendChild(edgeElement);
@@ -337,6 +352,11 @@ function updateAnswerReferences(event) {
                 reference.textContent =
                     value ||
                     reference.dataset.placeholder;
+                const edge = reference.closest(".clickable-proof-edge");
+                if (edge?.classList.contains("selected")) {
+                    edge.classList.remove("selected");
+                    clearHighlight();
+                }
             }
         });
 }
@@ -611,6 +631,11 @@ function resetAnswers() {
         .forEach(reference => {
             reference.textContent =
                 reference.dataset.placeholder;
+            const edge = reference.closest(".clickable-proof-edge");
+            if (edge?.classList.contains("selected")) {
+                edge.classList.remove("selected");
+                clearHighlight();
+            }
         });
 
     resetInputSupport();
