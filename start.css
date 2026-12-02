@@ -25,17 +25,18 @@ body {
 /* スタート画面 */
 .start-container {
     width: min(700px, calc(100% - 40px));
-    margin: 80px auto;
-    padding: 50px 30px;
+    margin: 60px auto;
+    padding: 45px 40px;
     box-sizing: border-box;
-    border: 1px solid #cccccc;
+    border: 1px solid #dbe3ec;
     border-radius: 12px;
     background-color: white;
     text-align: center;
+    box-shadow: 0 3px 12px rgba(41, 70, 95, 0.06);
 }
 
 .start-container h1 {
-    margin-bottom: 10px;
+    margin: 0 0 8px;
     color: #3b79ba;
     font-size: 36px;
 }
@@ -44,21 +45,61 @@ body {
     line-height: 1.8;
 }
 
+.start-container h1 + p {
+    margin-top: 0;
+    color: #3b79ba;
+    font-weight: bold;
+}
+
 /* 開始ボタン */
 .start-button {
     display: inline-block;
     margin-top: 30px;
     padding: 14px 40px;
-    border: 1px solid #2563eb;
+    border: 1px solid #2684e8;
     border-radius: 8px;
-    background-color: #eaf4ff;
-    color: #3b79ba;
-    font-size: 18px;
+    background-color: #2684e8;
+    color: white;
+    font-size: 17px;
     font-weight: bold;
     text-decoration: none;
     transition: background-color 0.2s;
 }
 
 .start-button:hover {
-    background-color: #dbeafe;
+    background-color: #1769bd;
+}
+
+/* 参加者ID入力欄 */
+.participant-input {
+    width: min(380px, 100%);
+    margin: 30px auto 0;
+    text-align: left;
+}
+
+.participant-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.participant-input input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.participant-input input:focus {
+    outline: none;
+    border-color: #2684e8;
+    box-shadow: 0 0 0 3px rgba(38, 132, 232, 0.12);
+}
+
+.participant-input p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 13px;
 }
