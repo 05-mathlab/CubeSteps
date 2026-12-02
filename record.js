@@ -9,8 +9,14 @@ const readyQuestions = questions
 // カードを表示する場所
 const recordQuestionList = document.getElementById("recordQuestionList");
 
+// 読み込み中の待機表示
+const recordLoadingOverlay =
+    document.getElementById("recordLoadingOverlay");
+
 // 学習記録を表示
 async function displayLearningRecords() {
+    recordLoadingOverlay.hidden = false;
+
     try {
         // GASから進捗データを取得
         await initializeProgress();
@@ -51,6 +57,9 @@ async function displayLearningRecords() {
         console.error("学習記録の取得に失敗しました。", error);
         recordQuestionList.textContent =
             "学習記録を取得できませんでした。";
+
+    } finally {
+        recordLoadingOverlay.hidden = true;
     }
 }
 

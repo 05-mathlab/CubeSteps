@@ -1,5 +1,37 @@
 const GAS_URL = "https://script.google.com/macros/s/AKfycbwTj0X-AsHw2ycIa6CDXY39Lxt8Pn9-xzlH4pBCl0i_kECF8dN8a1tiOTJDBIlphzFe/exec";
 let adminToken = null;
+// タブ切り替え用の要素
+const editTabButton = document.getElementById("editTabButton");
+const resultsTabButton = document.getElementById("resultsTabButton");
+
+const editTabContent = document.getElementById("editTabContent");
+const resultsTabContent = document.getElementById("resultsTabContent");
+
+// アンケート編集タブ
+editTabButton.addEventListener("click", () => {
+    editTabContent.hidden = false;
+    resultsTabContent.hidden = true;
+
+    editTabButton.classList.add("active");
+    resultsTabButton.classList.remove("active");
+
+    editTabButton.setAttribute("aria-selected", "true");
+    resultsTabButton.setAttribute("aria-selected", "false");
+});
+
+// 回答結果タブ
+resultsTabButton.addEventListener("click", () => {
+    editTabContent.hidden = true;
+    resultsTabContent.hidden = false;
+
+    editTabButton.classList.remove("active");
+    resultsTabButton.classList.add("active");
+
+    editTabButton.setAttribute("aria-selected", "false");
+    resultsTabButton.setAttribute("aria-selected", "true");
+
+    loadSurveyResults();
+});
 
 // アンケートの初期データ
 let questions = [
@@ -288,3 +320,159 @@ saveQuestionsButton.addEventListener("click", async () => {
         alert("通信に失敗しました。");
     }
 });
+
+const surveyResults = document.getElementById("surveyResults");
+
+// アンケート回答を取得する
+async function loadSurveyResults() {
+    surveyResults.textContent = "回答結果を読み込んでいます...";
+
+    try {
+        const response = await fetch(
+            `${GAS_URL}?action=getSurveyResults&token=${encodeURIComponent(adminToken)}`
+        );
+
+        const result = await response.json();
+
+        if (result.result !== "success") {
+            surveyResults.textContent =
+                result.message || "回答結果を取得できませんでした。";
+            return;
+        }
+
+        renderSurveyResults(result.responses);
+
+    } catch (error) {
+        console.error("回答結果の取得に失敗しました。", error);
+        surveyResults.textContent =
+            "回答結果の読み込みに失敗しました。";
+    }
+}
+
+// アンケート回答を集計して表示する
+// アンケート回答を集計して表示する
+function renderSurveyResults(responses) {
+    surveyResults.innerHTML = "";
+
+    if (responses.length === 0) {
+        surveyResults.textContent = "まだ回答はありません。";
+        return;
+    }
+
+    // 回答数
+    const responseCount = document.createElement("p");
+    responseCount.textContent = `回答数：${responses.length}件`;
+    surveyResults.appendChild(responseCount);
+
+    // 質問ごとに回答をまとめる
+    const questionGroups = new Map();
+
+    responses.forEach(response => {
+        response.answers.forEach(item => {
+            if (!questionGroups.has(item.questionId)) {
+                questionGroups.set(item.questionId, {
+                    text: item.questionText,
+                    answers: []
+                });
+            }
+
+            questionGroups.get(item.questionId)
+                .answers.push(item.answer);
+        });
+    });
+
+    let displayNumber = 1;
+
+    questionGroups.forEach((group, questionId) => {
+        const card = document.createElement("div");
+        card.className = "admin-question-card";
+
+        const title = document.createElement("h3");
+        title.textContent = `質問 ${displayNumber}`;
+        card.appendChild(title);
+
+        displayNumber++;
+
+        const questionText = document.createElement("p");
+        questionText.textContent = group.text;
+        card.appendChild(questionText);
+
+        // 現在の質問形式を取得
+        const question = questions.find(
+            item => String(item.id) === String(questionId)
+        );
+
+        // 自由記述の場合
+        if (question && question.type === "textarea") {
+            const answers = group.answers.filter(
+                answer => answer.trim() !== ""
+            );
+
+            if (answers.length === 0) {
+                const message = document.createElement("p");
+                message.textContent = "回答はありません。";
+                card.appendChild(message);
+            } else {
+                answers.forEach((answer, index) => {
+                    const item = document.createElement("p");
+                    item.textContent = `${index + 1}. ${answer}`;
+                    card.appendChild(item);
+                });
+            }
+
+        } else {
+            // 単一選択・複数選択の場合
+            const counts = new Map();
+
+            group.answers.forEach(answer => {
+                const values = Array.isArray(answer)
+                    ? answer
+                    : [answer];
+
+                values.forEach(value => {
+                    if (value !== "") {
+                        counts.set(
+                            value,
+                            (counts.get(value) || 0) + 1
+                        );
+                    }
+                });
+            });
+
+            if (counts.size === 0) {
+                const message = document.createElement("p");
+                message.textContent = "回答はありません。";
+                card.appendChild(message);
+            } else {
+                const maxCount = Math.max(...counts.values());
+
+                counts.forEach((count, answer) => {
+                    const percentage =
+                        count / responses.length * 100;
+
+                    const row = document.createElement("div");
+                    row.className = "result-chart-row";
+
+                    const label = document.createElement("p");
+                    label.className = "result-chart-label";
+                    label.textContent =
+                        `${answer}：${count}件（${percentage.toFixed(1)}%）`;
+
+                    const barBackground = document.createElement("div");
+                    barBackground.className = "result-chart-background";
+
+                    const bar = document.createElement("div");
+                    bar.className = "result-chart-bar";
+                    bar.style.width = `${count / maxCount * 100}%`;
+
+                    barBackground.appendChild(bar);
+                    row.appendChild(label);
+                    row.appendChild(barBackground);
+                    card.appendChild(row);
+                });
+            }
+        }
+
+        surveyResults.appendChild(card);
+    });
+}

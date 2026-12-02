@@ -56,25 +56,58 @@
         <!-- 編集画面 -->
         <section id="adminEditor" hidden>
             <p class="admin-description">
-                アンケートの質問内容や選択肢を編集できます。
+                アンケートの質問内容や回答結果を確認できます。
             </p>
 
-            <section class="admin-section">
-                <h2>アンケートの編集</h2>
+            <!-- タブ -->
+            <div class="admin-tabs">
+                <button
+                    type="button"
+                    id="editTabButton"
+                    class="admin-tab active"
+                    aria-selected="true">
+                    アンケートの編集
+                </button>
 
-                <div id="questionList">
-                    <!-- 質問一覧をここに表示 -->
+                <button
+                    type="button"
+                    id="resultsTabButton"
+                    class="admin-tab"
+                    aria-selected="false">
+                    回答結果
+                </button>
+            </div>
+
+            <!-- アンケート編集 -->
+            <div id="editTabContent">
+                <section class="admin-section">
+                    <h2>アンケートの編集</h2>
+
+                    <div id="questionList">
+                        <!-- 質問一覧をここに表示 -->
+                    </div>
+
+                    <button type="button" id="addQuestionButton">
+                        ＋ 質問を追加
+                    </button>
+                </section>
+
+                <div class="admin-submit">
+                    <button type="button" id="saveQuestionsButton">
+                        変更を保存
+                    </button>
                 </div>
+            </div>
 
-                <button type="button" id="addQuestionButton">
-                    ＋ 質問を追加
-                </button>
-            </section>
+            <!-- 回答結果 -->
+            <div id="resultsTabContent" hidden>
+                <section class="admin-section">
+                    <h2>アンケートの回答結果</h2>
 
-            <div class="admin-submit">
-                <button type="button" id="saveQuestionsButton">
-                    変更を保存
-                </button>
+                    <div id="surveyResults">
+                        <!-- 回答結果をここに表示 -->
+                    </div>
+                </section>
             </div>
         </section>
     </main>

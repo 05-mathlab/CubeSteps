@@ -198,3 +198,62 @@
     border-color: #2684e8;
     box-shadow: 0 0 0 2px rgba(38, 132, 232, 0.12);
 }
+
+/* タブ切り替え */
+.admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #dbe3ec;
+}
+
+.admin-tab {
+    padding: 12px 24px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background-color: transparent;
+    color: #64748b;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.admin-tab:hover {
+    color: #2684e8;
+}
+
+.admin-tab.active {
+    color: #2684e8;
+    border-bottom-color: #2684e8;
+}
+
+.admin-question-card {
+    margin-bottom: 20px;
+}
+
+/* アンケート集計グラフ */
+.result-chart-row {
+    margin-bottom: 16px;
+}
+
+.result-chart-label {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.result-chart-background {
+    width: 100%;
+    height: 14px;
+    background-color: #e5e7eb;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.result-chart-bar {
+    height: 100%;
+    background-color: #2684e8;
+    border-radius: 7px;
+    transition: width 0.3s;
+}

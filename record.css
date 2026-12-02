@@ -61,6 +61,10 @@
     color: #f5bd35;
 }
 
+#recordQuestionArea {
+    position: relative;
+}
+
 /* 画面が狭い場合 */
 @media (max-width: 900px) {
     .record-question-list {

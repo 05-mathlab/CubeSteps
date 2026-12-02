@@ -78,8 +78,18 @@
         <h1>学習記録</h1>
         <p>これまでに取り組んだ問題を確認できます。</p>
 
-        <div id="recordQuestionList" class="record-question-list">
-            <!-- 問題カードをここに表示します -->
+        <div id="recordQuestionArea">
+            <div id="recordLoadingOverlay" class="proof-loading-overlay">
+                <div class="proof-loading-content">
+                    <div class="loading-spinner"></div>
+                    <p>学習記録を準備しています</p>
+                    <span>しばらくお待ちください。</span>
+                </div>
+            </div>
+
+            <div id="recordQuestionList" class="record-question-list">
+                <!-- 問題カードをここに表示します -->
+            </div>
         </div>
     </main>
 
