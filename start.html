@@ -39,17 +39,6 @@
             学習を始める
         </a>
     </main>
-    
-    <script>
-    document.getElementById("startButton").addEventListener("click", () => {
-        const participantId = document.getElementById("participantId").value.trim();
-
-        if (participantId) {
-            sessionStorage.setItem("participantId", participantId);
-        } else {
-            sessionStorage.removeItem("participantId");
-        }
-    });
-    </script>
+    <script src="start.js"></script>
 </body>
 </html>
