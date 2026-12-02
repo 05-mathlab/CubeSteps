@@ -8,15 +8,21 @@ const proofSelect = (id, options) => ({
     placeholder: "選択する",
     options
 });
-const proofAnswerReference = sourceAnswerId => ({
+const proofAnswerReference = (sourceAnswerId, placeholder) => ({
     type: "answerReference",
-    sourceAnswerId
+    sourceAnswerId,
+    placeholder
 });
 const proofPoint = name => ({ type: "point", name });
 const proofEdge = (startName, endName) => ({
     type: "edge",
     startName,
     endName
+});
+// 解答の参照文字と端点を、1本の線分として表示する。
+const proofAnswerEdge = (sourceAnswerId, startName, endName) => ({
+    ...proofEdge(startName, endName),
+    startAnswerId: sourceAnswerId
 });
 const proofFace = (...pointNames) => ({
     type: "face",
@@ -1101,9 +1107,9 @@ window.questionAppData = {
                         proofText("∥"),
                         proofInput("blank7"),
                         proofText("、かつL"),
-                        proofAnswerReference("blank6"),
+                        proofAnswerReference("blank6", "＿"),
                         proofText("="),
-                        proofAnswerReference("blank7"),
+                        proofAnswerReference("blank7", "＿＿"),
                         proofText("。よって1組の対辺が平行で、その長さが等しいので、四角形LKNMは平行四辺形で、L、M、K、Nは同じ平面上にある。")
                     ]
                 },
@@ -1204,7 +1210,7 @@ window.questionAppData = {
                         proofText("の中点は点"),
                         proofInput("blank9"),
                         proofText("であり、点"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("は長方形ADGF上にある。")
                     ]
                 },
@@ -1213,7 +1219,7 @@ window.questionAppData = {
                         proofText("線分"),
                         proofEdge("L","N"),
                         proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("を通る。")
                     ]
                 },
@@ -1226,32 +1232,28 @@ window.questionAppData = {
                         proofText("は切断面上の点であり、線分"),
                         proofEdge("L","N"),
                         proofText("上に"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("があるから、"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("は切断面上にある。")
                     ]
                 },
                 {
                     parts: [
                         proofText("また、"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("は線分"),
                         proofEdge("L","N"),
                         proofText("の中点だから、"),
-                        proofAnswerReference("blank9"),
-                        proofEdge("L"),
+                        proofAnswerEdge("blank9", "O", "L"),
                         proofText("="),
-                        proofAnswerReference("blank9"),
-                        proofEdge("N"),
+                        proofAnswerEdge("blank9", "O", "N"),
                         proofText("となり、同様にして、"),
-                        proofAnswerReference("blank9"),
-                        proofEdge("K"),
+                        proofAnswerEdge("blank9", "O", "K"),
                         proofText("="),
                         proofInput("blank10"),
                         proofText("、"),
-                        proofAnswerReference("blank9"),
-                        proofEdge("R"),
+                        proofAnswerEdge("blank9", "O", "R"),
                         proofText("="),
                         proofInput("blank11"),
                         proofText("…⑥")
@@ -1311,23 +1313,18 @@ window.questionAppData = {
                         proofText("="),
                         proofInput("blank16"),
                         proofText("だから、⑥より、"),
-                        proofAnswerReference("blank9"),
-                        proofEdge("L"),
+                        proofAnswerEdge("blank9", "O", "L"),
                         proofText("="),
-                        proofAnswerReference("blank9"),
-                        proofEdge("N"),
+                        proofAnswerEdge("blank9", "O", "N"),
                         proofText("="),
-                        proofAnswerReference("blank9"),
-                        proofEdge("R"),
+                        proofAnswerEdge("blank9", "O", "R"),
                         proofText("="),
-                        proofAnswerReference("blank9"), 
-                        proofEdge("T"),
+                        proofAnswerEdge("blank9", "O", "T"),
                         proofText("="),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofInput("blank19"),
                         proofText("="),
-                        proofAnswerReference("blank9"),
-                        proofEdge("M")
+                        proofAnswerEdge("blank9", "O", "M")
                     ]
                 },
                 {
@@ -1338,7 +1335,7 @@ window.questionAppData = {
                 {
                     parts: [
                         proofText("よって、"),
-                        proofAnswerReference("blank9"),
+                        proofAnswerReference("blank9", "＿"),
                         proofText("と、隣り合う2頂点の3点を結ぶと"),
                         proofSelect("theoremAnswer4",[
                             "直角三角形",
