@@ -362,5 +362,3 @@ if (typeof ResizeObserver !== "undefined") {
     const memoResizeObserver = new ResizeObserver(resizeMemoCanvas);
     memoResizeObserver.observe(memoDrawingArea);
 }
-
-if (currentQuestion) setMemoQuestion(currentQuestion.number);

@@ -140,8 +140,10 @@ window.questionAppData = {
                         proofEdge("A","B"),
                         proofText("="),
                         proofEdge("B","C"),
-                        proofText("だから"),
+                        proofText("だからI"),
                         proofInput("blank4"),
+                        proofText("="),
+                        proofInput("blank5"),
                         proofText("。また、"),
                         proofEdge("B","F"),
                         proofText("は共通なので、"),
@@ -151,14 +153,14 @@ window.questionAppData = {
                             "1組の辺とその両端の角がそれぞれ等しい"
                         ]),
                         proofText("ことから、"),
-                        proofInput("blank5"),
+                        proofInput("blank6"),
                         proofText("である。")
                     ]
                 },
                 {
                     parts: [
                         proofText("合同な図形において対応する辺の長さは等しいので、"),
-                        proofInput("blank6"),
+                        proofInput("blank7"),
                         proofText("。切断面は"),
                         proofFace("I","J","F"),
                         proofText("で2辺が等しい。したがって、切断面は「"),
@@ -172,9 +174,10 @@ window.questionAppData = {
                 theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
                 blank2: ["BF"],
                 blank3: ["∠JBF"],
-                blank4: ["IB=JB", "JB=IB", "BI=BJ", "BJ=BI"],
-                blank5: ["△IBF≡△JBF", "△JBF≡△IBF"],
-                blank6: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI"]
+                blank4: ["B"],
+                blank5: ["JB"],
+                blank6: ["△IBF≡△JBF", "△JBF≡△IBF"],
+                blank7: ["IF=JF", "JF=IF", "FI=FJ", "FJ=FI"]
             }
         },
         {
@@ -204,8 +207,10 @@ window.questionAppData = {
                         proofPoint("J"),
                         proofText("、"),
                         proofPoint("S"),
-                        proofText("はそれぞれの中点だから、"),
+                        proofText("はそれぞれの中点だから、IB=J"),
                         proofInput("blank2"),
+                        proofText("="),
+                        proofInput("blank3"),
                         proofText("である。")
                     ]
                 },
@@ -222,15 +227,19 @@ window.questionAppData = {
                             "2組の辺とその間の角がそれぞれ等しい",
                             "1組の辺とその両端の角がそれぞれ等しい"
                         ]),
-                        proofText("ので、"),
-                        proofInput("blank3"),
+                        proofText("ので、△SBI≡△I"),
+                        proofInput("blank4"),
+                        proofText("≡"),
+                        proofInput("blank5"),
                         proofText("である。")
                     ]
                 },
                 {
                     parts: [
-                        proofText("合同な図形において対応する辺の長さは等しいから、"),
-                        proofInput("blank4"),
+                        proofText("合同な図形において対応する辺の長さは等しいから、IJ=J"),
+                        proofInput("blank6"),
+                        proofText("="),
+                        proofInput("blank7"),
                         proofText("。切断面は"),
                         proofFace("I","J","S"),
                         proofText("で3辺が等しい。したがって、切断面は「"),
@@ -242,9 +251,12 @@ window.questionAppData = {
             answers: {
                 blank1: ["正三角形"],
                 theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
-                blank2: ["BI=BJ=BS", "BI=BS=BJ", "BJ=BI=BS", "BJ=BS=BI", "BS=BI=BJ", "BS=BJ=BI", "IB=JB=SB"],
-                blank3: ["△IBJ≡△JBS≡△SBI", "△JBS≡△SBI≡△IBJ", "△SBI≡△IBJ≡△JBS"],
-                blank4: ["IJ=JS=SI", "JI=SJ=IS", "IJ=SI=JS", "JS=IJ=SI", "JS=SI=IJ", "SI=IJ=JS", "SI=JS=IJ"]
+                blank2: ["B"],
+                blank3: ["SB"],
+                blank4: ["BJ"],
+                blank5: ["△JBS"],
+                blank6: ["S"],
+                blank7: ["SI"]
             }
         },
         {
@@ -277,8 +289,10 @@ window.questionAppData = {
                             "円周角の定理",
                             "三平方の定理"
                         ]),
-                        proofText("より、"),
+                        proofText("より、L"),
                         proofInput("blank2"),
+                        proofText("∥"),
+                        proofInput("blank3"),
                         proofText("…①")
                     ]
                 },
@@ -300,15 +314,17 @@ window.questionAppData = {
                         ]),
                         proofText("である。よって"),
                         proofEdge("A","C"),
-                        proofInput("blank3"),
+                        proofInput("blank4"),
                         proofEdge("E","G"),
                         proofText("…②")
                     ]
                 },
                 {
                     parts: [
-                        proofText("①②より"),
-                        proofInput("blank4"),
+                        proofText("①②よりL"),
+                        proofInput("blank5"),
+                        proofText("∥"),
+                        proofInput("blank6"),
                         proofText("となる。したがって、切断面の四角形LKGEは「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
@@ -318,10 +334,12 @@ window.questionAppData = {
             answers: {
                 blank1: ["台形"],
                 theoremAnswer: ["中点連結定理"],
-                blank2: ["LK∥AC", "AC∥LK"],
+                blank2: ["K"],
+                blank3: ["AC","CA"],
                 theoremAnswer2: ["平行四辺形"],
-                blank3: ["∥"],
-                blank4: ["LK∥EG","EG∥LK"]
+                blank4: ["∥"],
+                blank5: ["K"],
+                blank6: ["EG"]
             }
         },
         {
@@ -351,10 +369,10 @@ window.questionAppData = {
                         proofFace("A","E","F","B"),
                         proofText("は正方形であるから、"),
                         proofEdge("A","R"),
-                        proofInput("blank2"),
+                        proofText("∥"),
                         proofEdge("B","S"),
                         proofEdge("A","R"),
-                        proofInput("blank3"),
+                        proofInput("blank2"),
                         proofEdge("B","S")
                     ]
                 },
@@ -368,10 +386,10 @@ window.questionAppData = {
                         ]),
                         proofText("である。したがって、"),
                         proofEdge("A","B"),
-                        proofInput("blank4"),
+                        proofText("∥"),
                         proofEdge("R","S"),
                         proofEdge("A","B"),
-                        proofInput("blank5"),
+                        proofInput("blank3"),
                         proofEdge("R","S"),
                         proofText("である。")
                     ]
@@ -413,7 +431,7 @@ window.questionAppData = {
                         proofText("で、四角形"),
                         proofFace("A","B","C","D"),
                         proofText("のすべての角は直角だから、四角形RSTUのすべての角も"),
-                        proofInput("blank6"),
+                        proofInput("blank4"),
                         proofText("である。したがって、切断面は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
@@ -423,11 +441,9 @@ window.questionAppData = {
             answers: {
                 blank1: ["正方形"],
                 theoremAnswer: ["平行四辺形"],
-                blank2: ["∥","="],
-                blank3: ["∥","="],
-                blank4: ["∥","="],
-                blank5: ["∥","="],
-                blank6: ["90°", "90度","直角"]
+                blank2: ["="],
+                blank3: ["="],
+                blank4: ["90°", "90度","直角"]
             }
         },
         {
@@ -451,14 +467,14 @@ window.questionAppData = {
                     constructionSegments: [["M", "W"], ["H", "W"]]
                 },
                 {
-                    name: "V",
+                    name: "P_③",
                     onLine: ["A", "E"],
                     fraction: 2 / 3,
                     requires: ["V"],
                     constructionSegments: [["D", "V"]]
                 },
                 {
-                    name: "W",
+                    name: "P_④",
                     onLine: ["C", "G"],
                     fraction: 2 / 3,
                     requires: ["W"],
@@ -541,11 +557,11 @@ window.questionAppData = {
                         proofPoint("D"),
                         proofText("はそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
                         proofEdge("D","V"),
-                        proofText("、"),
+                        proofText("、V"),
                         proofInput("blank3"),
                         proofText("、"),
                         proofEdge("M","N"),
-                        proofText("、"),
+                        proofText("、N"),
                         proofInput("blank4"),
                         proofText("、"),
                         proofInput("blank5"),
@@ -559,9 +575,9 @@ window.questionAppData = {
             answers: {
                 blank1: ["五角形"],
                 blank2: ["CG","GC"],
-                blank3: ["VM","MV","NW","WN","WD","DW"],
-                blank4: ["VM","MV","NW","WN","WD","DW"],
-                blank5: ["VM","MV","NW","WN","WD","DW"]
+                blank3: ["M"],
+                blank4: ["W"],
+                blank5: ["WD","DW"]
             }
         },
         {
@@ -636,9 +652,9 @@ window.questionAppData = {
             answers: {
                 blank1: ["長方形"],
                 theoremAnswer: ["平行な2平面を1つの平面で切ると交線は平行"],
-                blank2: ["FG", "線分FG"],
+                blank2: ["FG", "線分FG", "GF", "線分GF"],
                 theoremAnswer2: ["平行四辺形"],
-                blank3: ["AD⊥AF", "AF⊥AD"]
+                blank3: ["AD⊥AF", "AD⊥FA", "DA⊥AF", "DA⊥FA", "AF⊥AD", "AF⊥DA", "FA⊥AD", "FA⊥DA"]
             }
         },
         {
@@ -668,7 +684,7 @@ window.questionAppData = {
                         proofFace("A","D","H","E"),
                         proofText("は正方形であるから、"),
                         proofEdge("L","D"),
-                        proofInput("blank2"),
+                        proofText("∥"),
                         proofEdge("Q","H"),
                         proofText("、"),
                         proofEdge("L","D"),
@@ -686,7 +702,7 @@ window.questionAppData = {
                         ]),
                         proofText("である。したがって、"),
                         proofEdge("L","Q"),
-                        proofInput("blank4"),
+                        proofText("∥"),
                         proofEdge("D","H"),
                         proofText("、"),
                         proofEdge("L","Q"),
@@ -757,15 +773,13 @@ window.questionAppData = {
                 blank1: ["長方形"],
                 theoremAnswer0: ["平行四辺形"],
                 theoremAnswer1: ["平行四辺形"],
-                blank2: ["=","∥"],
-                blank3: ["=","∥"],
-                blank4: ["=","∥"],
-                blank5: ["=","∥"],
+                blank3: ["="],
+                blank5: ["∥"],
                 blank6: ["KP","PK"],
                 blank7: ["KP","PK"],
                 blank8: ["KP","PK"],
                 blank9: ["KP","PK"],
-                blank10: ["LKPQ"],
+                blank10: ["LKPQ", "KPQL", "PQLK", "QLKP", "QPKL", "PKLQ", "KLQP", "LQPK"],
                 blank11: ["⊥"]
             }
         },
@@ -840,7 +854,7 @@ window.questionAppData = {
                         proofEdge("C","G"),
                         proofText("であるから、"),
                         proofEdge("S","F"),
-                        proofInput("blank3"),
+                        proofText("∥"),
                         proofEdge("T","C"),
                         proofText("、"),
                         proofEdge("S","F"),
@@ -879,7 +893,7 @@ window.questionAppData = {
                         proofEdge("C","G"),
                         proofText("であるから、"),
                         proofEdge("D","U"),
-                        proofInput("blank6"),
+                        proofText("∥"),
                         proofEdge("C","T"),
                         proofText("、"),
                         proofEdge("D","U"),
@@ -898,7 +912,7 @@ window.questionAppData = {
                         proofText("、"),
                         proofEdge("D","C"),
                         proofText("="),
-                        proofInput("blank9"),
+                        proofAnswerReference("blank8"),
                         proofText("…②")
                     ]
                 },
@@ -918,7 +932,7 @@ window.questionAppData = {
                         proofText("、"),
                         proofEdge("U","T"),
                         proofText("="),
-                        proofInput("blank11"),
+                        proofAnswerReference("blank10"),
                         proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形UEFTは"),
                         proofSelect("theoremAnswer6",[
                             "ひし形",
@@ -934,7 +948,7 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("①③より"),
+                        proofText("①③よりS"),
                         proofInput("blank13"),
                         proofText("∥"),
                         proofInput("blank14"),
@@ -965,7 +979,7 @@ window.questionAppData = {
                         ]),
                         proofText("ことから4つの三角形は合同で、"),
                         proofEdge("E","S"),
-                        proofText("="),
+                        proofText("=S"),
                         proofInput("blank17"),
                         proofText("="),
                         proofEdge("C","U"),
@@ -996,23 +1010,19 @@ window.questionAppData = {
                 theoremAnswer4: ["2組の辺とその間の角がそれぞれ等しい"],
                 theoremAnswer5: ["ひし形"],
                 theoremAnswer6: ["平行四辺形"],
-                blank2: ["SC"],
-                blank3: ["∥","="],
-                blank4: ["∥","="],
+                blank2: ["SC", "CS"],
+                blank4: ["="],
                 blank5: ["SC","CS"],
-                blank6: ["∥","="],
-                blank7: ["∥","="],
+                blank7: ["="],
                 blank8: ["UT","TU"],
-                blank9: ["UT","TU"],
                 blank10: ["EF","FE"],
-                blank11: ["EF","FE"],
                 blank12: ["EU","UE"],
-                blank13: ["SC","CS"],
+                blank13: ["C"],
                 blank14: ["EU","UE"],
                 blank15: ["CU", "UC"],
-                blank16: ["ESCU"],
-                blank17: ["SC","CS","UE","EU"],
-                blank18: ["SC","CS","UE","EU"],
+                blank16: ["ESCU", "SCUE", "CUES", "UECS", "UCSE", "CSEU", "SEUC", "EUCS"],
+                blank17: ["C"],
+                blank18: ["UE","EU"],
             }
         },
         {
@@ -1070,7 +1080,7 @@ window.questionAppData = {
                         proofEdge("C","G"),
                         proofText("、"),
                         proofEdge("A","E"),
-                        proofInput("blank3"),
+                        proofText("="),
                         proofEdge("C","G"),
                         proofText("であるから、1組の対辺が平行で、その長さが等しいので、四角形AEGCは"),
                         proofSelect("theoremAnswer2",[
@@ -1080,16 +1090,20 @@ window.questionAppData = {
                         ]),
                         proofText("である。よって"),
                         proofEdge("A","C"),
-                        proofInput("blank4"),
+                        proofText("∥"),
                         proofEdge("E","G"),
                         proofText("、"),
                         proofEdge("A","C"),
                         proofInput("blank5"),
                         proofEdge("E","G"),
-                        proofText("であるから、①より"),
+                        proofText("であるから、①よりL"),
                         proofInput("blank6"),
-                        proofText("、かつ"),
+                        proofText("∥"),
                         proofInput("blank7"),
+                        proofText("、かつL"),
+                        proofAnswerReference("blank6"),
+                        proofText("="),
+                        proofAnswerReference("blank7"),
                         proofText("。よって1組の対辺が平行で、その長さが等しいので、四角形LKNMは平行四辺形で、L、M、K、Nは同じ平面上にある。")
                     ]
                 },
@@ -1143,12 +1157,10 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("②,③,④より、"),
+                        proofText("②,③,④より、NT∥L"),
                         proofInput("blank8"),
                         proofText(" ∥ "),
                         proofInput("blank21"),
-                        proofText(" ∥ "),
-                        proofInput("blank22")
                     ]
                 },
                 {
@@ -1191,8 +1203,8 @@ window.questionAppData = {
                         proofEdge("D","F"),
                         proofText("の中点は点"),
                         proofInput("blank9"),
-                        proofText("であり、"),
-                        proofPoint("O"),
+                        proofText("であり、点"),
+                        proofAnswerReference("blank9"),
                         proofText("は長方形ADGF上にある。")
                     ]
                 },
@@ -1201,7 +1213,7 @@ window.questionAppData = {
                         proofText("線分"),
                         proofEdge("L","N"),
                         proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心"),
-                        proofPoint("O"),
+                        proofAnswerReference("blank9"),
                         proofText("を通る。")
                     ]
                 },
@@ -1214,28 +1226,32 @@ window.questionAppData = {
                         proofText("は切断面上の点であり、線分"),
                         proofEdge("L","N"),
                         proofText("上に"),
-                        proofPoint("O"),
+                        proofAnswerReference("blank9"),
                         proofText("があるから、"),
-                        proofPoint("O"),
+                        proofAnswerReference("blank9"),
                         proofText("は切断面上にある。")
                     ]
                 },
                 {
                     parts: [
                         proofText("また、"),
-                        proofPoint("O"),
+                        proofAnswerReference("blank9"),
                         proofText("は線分"),
                         proofEdge("L","N"),
                         proofText("の中点だから、"),
-                        proofEdge("O","L"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("L"),
                         proofText("="),
-                        proofEdge("O","N"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("N"),
                         proofText("となり、同様にして、"),
-                        proofEdge("O","K"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("K"),
                         proofText("="),
                         proofInput("blank10"),
                         proofText("、"),
-                        proofEdge("O","R"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("R"),
                         proofText("="),
                         proofInput("blank11"),
                         proofText("…⑥")
@@ -1260,15 +1276,15 @@ window.questionAppData = {
                         proofEdge("R","T"),
                         proofText("、"),
                         proofEdge("K","M"),
-                        proofText("はそれぞれの長方形の対辺の中点を結んだ線だから、 "),
+                        proofText("はそれぞれの長方形の対辺の中点を結んだ線だから、 L"),
                         proofInput("blank12"),
                         proofText("="),
                         proofEdge("A","F"),
-                        proofText("、"),
+                        proofText("、R"),
                         proofInput("blank13"),
                         proofText("="),
                         proofEdge("A","C"),
-                        proofText("、"),
+                        proofText("、K"),
                         proofInput("blank14"),
                         proofText("="),
                         proofEdge("D","E"),
@@ -1290,22 +1306,28 @@ window.questionAppData = {
                     parts: [
                         proofText("⑧⑨より"),
                         proofEdge("L","N"),
-                        proofText("="),
+                        proofText("=R"),
                         proofInput("blank15"),
                         proofText("="),
                         proofInput("blank16"),
                         proofText("だから、⑥より、"),
-                        proofEdge("O","L"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("L"),
                         proofText("="),
-                        proofInput("blank17"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("N"),
                         proofText("="),
-                        proofEdge("O","R"),
+                        proofAnswerReference("blank9"),
+                        proofEdge("R"),
                         proofText("="),
-                        proofInput("blank18"),
+                        proofAnswerReference("blank9"), 
+                        proofEdge("T"),
                         proofText("="),
+                        proofAnswerReference("blank9"),
                         proofInput("blank19"),
                         proofText("="),
-                        proofEdge("O","M")
+                        proofAnswerReference("blank9"),
+                        proofEdge("M")
                     ]
                 },
                 {
@@ -1316,7 +1338,7 @@ window.questionAppData = {
                 {
                     parts: [
                         proofText("よって、"),
-                        proofPoint("O"),
+                        proofAnswerReference("blank9"),
                         proofText("と、隣り合う2頂点の3点を結ぶと"),
                         proofSelect("theoremAnswer4",[
                             "直角三角形",
@@ -1339,28 +1361,23 @@ window.questionAppData = {
             answers: {
                 blank1: ["正六角形"],
                 theoremAnswer: ["中点連結定理"],
-                blank2: ["∥","="],
-                blank3: ["∥","="],
-                blank4: ["∥","="],
-                blank5: ["∥","="],
+                blank2: ["∥"],
+                blank5: ["="],
                 theoremAnswer2: ["平行四辺形"], 
-                blank6: ["LK∥MN","KL∥MN","LK∥NM","KL∥NM","MN∥LK","MN∥KL","NM∥LK","NM∥KL","LK=MN","KL=MN","LK=NM","KL=NM","MN=LK","MN=KL","NM=LK","NM=KL"],
-                blank7: ["LK∥MN","KL∥MN","LK∥NM","KL∥NM","MN∥LK","MN∥KL","NM∥LK","NM∥KL","LK=MN","KL=MN","LK=NM","KL=NM","MN=LK","MN=KL","NM=LK","NM=KL"],
-                blank8: ["NT","TN","LR","RL","KM","MK"],
-                blank21:["NT","TN","LR","RL","KM","MK"],
-                blank22:["NT","TN","LR","RL","KM","MK"],
+                blank6: ["K"],
+                blank7: ["MN", "NM"],
+                blank8: ["R"],
+                blank21:["KM","MK"],
                 blank9: ["O"],
                 blank10:["OM","MO"],
                 blank11:["OT","TO"],
                 theoremAnswer3:["中点連結定理"],
-                blank12:["LN","NL"],
-                blank13:["RT","TR"],
-                blank14:["KM","MK"],
-                blank15:["RT","TR","KM","MK"],
-                blank16:["RT","TR","KM","MK"],
-                blank17:["ON","NO","OT","TO","OK","KO"],
-                blank18:["ON","NO","OT","TO","OK","KO"],
-                blank19:["ON","NO","OT","TO","OK","KO"],
+                blank12:["N"],
+                blank13:["T"],
+                blank14:["M"],
+                blank15:["T"],
+                blank16:["KM","MK"],
+                blank19:["K"],
                 theoremAnswer4:["正三角形"],
                 blank20:["120°","120度"]
             }

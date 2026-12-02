@@ -23,6 +23,19 @@ body{
     background-color: #eaf4ff;
 }
 
+.participant-id {
+    margin-left: auto;
+    margin-right: 16px;
+    padding: 6px 14px;
+    background-color: #ffffff;
+    border: 1px solid #c9e2ff;
+    border-radius: 6px;
+    color: #2674c9;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 /* サイドメニュー */
 .side-menu {
     position: fixed;
@@ -834,7 +847,7 @@ body{
 }
 
 #backToStartButton {
-    margin-left: auto;
+    margin-left: 0;
     padding: 8px 16px;
     border: 1px solid #ccc;
     border-radius: 6px;

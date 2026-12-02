@@ -25,7 +25,7 @@ const proofLines = document.getElementById("proofLines");
 const readyQuestions = questions
     .filter(question => question.status === "ready")
     .sort((first, second) => {
-        first.number - second.number
+        return first.number - second.number;
     });
 
 let currentQuestion = null;
@@ -390,6 +390,7 @@ function renderQuestionText(text) {
 }
 
 function renderQuestion(questionNumber) {
+    saveCurrentQuestionProgress();
     const question = readyQuestions.find(
         item => item.number === questionNumber
     );
@@ -402,6 +403,7 @@ function renderQuestion(questionNumber) {
 
     if (typeof setMemoQuestion === "function") setMemoQuestion(question.number);
     currentQuestion = question;
+    window.currentQuestion = question;
     resetInputSupport();
 
     resetMidpointsForQuestion(question);
@@ -439,6 +441,7 @@ function renderQuestion(questionNumber) {
         proofLinesArea.appendChild(lineElement);
     });
     updateMidpointReferences();
+    restoreCurrentQuestionProgress();
 
     resultMessage.textContent = "";
     resultMessage.className = "";
@@ -665,4 +668,11 @@ document.addEventListener("keydown", event => {
     autofillCorrectAnswers();
 });
 
-initializeQuestionSelector();
+initializeProgress()
+    .then(() => {
+        initializeQuestionSelector();
+    })
+    .catch(error => {
+        console.error("進捗の読み込みに失敗しました。", error);
+        initializeQuestionSelector();
+    });

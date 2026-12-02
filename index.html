@@ -23,7 +23,7 @@
         <div class="site-brand">
         <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
         </div>
-
+        <div id="participantIdDisplay" class="participant-id"></div>
         <button type="button" id="backToStartButton">
         スタートページに戻る
         </button>
@@ -313,17 +313,21 @@
     <script src="animation.js"></script>
     <script src="geometry.js"></script>
     <script src="answerChecker.js"></script>
-    <script src="renderer.js"></script>
     <script src="memo.js"></script>
     <script src="menu.js"></script>
     <script>
+    window.participantId = sessionStorage.getItem("participantId") || "";
     document.getElementById("backToStartButton").addEventListener("click", () => {
         window.location.href = "start.html";
     });
-
-
-    </script>
-
+    document.getElementById("participantIdDisplay").textContent =
+    window.participantId
+        ? "参加者ID：" + window.participantId
+        : "参加者ID：ゲスト";
+    </script>  
     
+    <script src="progress.js"></script>
+    <script src="renderer.js"></script>
+
 </body>
 </html>
