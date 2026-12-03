@@ -33,6 +33,12 @@ resultsTabButton.addEventListener("click", () => {
     loadSurveyResults();
 });
 
+const questionTypeNames = {
+    radio: "単一選択",
+    checkbox: "複数選択",
+    textarea: "自由記述"
+};
+
 // アンケートの初期データ
 let questions = [
     {
@@ -185,13 +191,7 @@ function renderQuestions() {
 
         const typeSelect = document.createElement("select");
 
-        const typeNames = {
-            radio: "単一選択",
-            checkbox: "複数選択",
-            textarea: "自由記述"
-        };
-
-        Object.entries(typeNames).forEach(([value, name]) => {
+        Object.entries(questionTypeNames).forEach(([value, name]) => {
             const option = document.createElement("option");
             option.value = value;
             option.textContent = name;
@@ -350,7 +350,6 @@ async function loadSurveyResults() {
 }
 
 // アンケート回答を集計して表示する
-// アンケート回答を集計して表示する
 function renderSurveyResults(responses) {
     surveyResults.innerHTML = "";
 
@@ -364,115 +363,94 @@ function renderSurveyResults(responses) {
     responseCount.textContent = `回答数：${responses.length}件`;
     surveyResults.appendChild(responseCount);
 
-    // 質問ごとに回答をまとめる
+    // 同じ設問でも、提出時の質問文・回答形式が違うものは別々に集計する。
     const questionGroups = new Map();
 
     responses.forEach(response => {
         response.answers.forEach(item => {
-            if (!questionGroups.has(item.questionId)) {
-                questionGroups.set(item.questionId, {
+            const id = String(item.questionId);
+            if (!questionGroups.has(id)) questionGroups.set(id, new Map());
+            const versions = questionGroups.get(id);
+
+            let type = item.questionType;
+            if (!Object.hasOwn(questionTypeNames, type)) {
+                // 形式を保存していなかった頃の文字列は、単一選択と自由記述を区別できない。
+                type = Array.isArray(item.answer) ? "checkbox" : "unknown";
+            }
+            const key = JSON.stringify([item.questionText, type]);
+            if (!versions.has(key)) {
+                versions.set(key, {
                     text: item.questionText,
+                    type,
                     answers: []
                 });
             }
-
-            questionGroups.get(item.questionId)
-                .answers.push(item.answer);
+            versions.get(key).answers.push(item.answer);
         });
     });
 
     let displayNumber = 1;
-
-    questionGroups.forEach((group, questionId) => {
-        const card = document.createElement("div");
-        card.className = "admin-question-card";
-
-        const title = document.createElement("h3");
-        title.textContent = `質問 ${displayNumber}`;
-        card.appendChild(title);
-
-        displayNumber++;
-
-        const questionText = document.createElement("p");
-        questionText.textContent = group.text;
-        card.appendChild(questionText);
-
-        // 現在の質問形式を取得
-        const question = questions.find(
-            item => String(item.id) === String(questionId)
-        );
-
-        // 自由記述の場合
-        if (question && question.type === "textarea") {
-            const answers = group.answers.filter(
-                answer => answer.trim() !== ""
-            );
-
-            if (answers.length === 0) {
-                const message = document.createElement("p");
-                message.textContent = "回答はありません。";
-                card.appendChild(message);
-            } else {
-                answers.forEach((answer, index) => {
-                    const item = document.createElement("p");
-                    item.textContent = `${index + 1}. ${answer}`;
-                    card.appendChild(item);
-                });
-            }
-
-        } else {
-            // 単一選択・複数選択の場合
-            const counts = new Map();
-
-            group.answers.forEach(answer => {
-                const values = Array.isArray(answer)
-                    ? answer
-                    : [answer];
-
-                values.forEach(value => {
-                    if (value !== "") {
-                        counts.set(
-                            value,
-                            (counts.get(value) || 0) + 1
-                        );
-                    }
-                });
-            });
-
-            if (counts.size === 0) {
-                const message = document.createElement("p");
-                message.textContent = "回答はありません。";
-                card.appendChild(message);
-            } else {
-                const maxCount = Math.max(...counts.values());
-
-                counts.forEach((count, answer) => {
-                    const percentage =
-                        count / responses.length * 100;
-
-                    const row = document.createElement("div");
-                    row.className = "result-chart-row";
-
-                    const label = document.createElement("p");
-                    label.className = "result-chart-label";
-                    label.textContent =
-                        `${answer}：${count}件（${percentage.toFixed(1)}%）`;
-
-                    const barBackground = document.createElement("div");
-                    barBackground.className = "result-chart-background";
-
-                    const bar = document.createElement("div");
-                    bar.className = "result-chart-bar";
-                    bar.style.width = `${count / maxCount * 100}%`;
-
-                    barBackground.appendChild(bar);
-                    row.appendChild(label);
-                    row.appendChild(barBackground);
-                    card.appendChild(row);
-                });
-            }
+    for (const versions of questionGroups.values()) {
+        for (const group of versions.values()) {
+            surveyResults.appendChild(createSurveyResultCard(group, displayNumber));
         }
+        displayNumber++;
+    }
+}
 
-        surveyResults.appendChild(card);
+function createSurveyResultCard(group, questionNumber) {
+    const card = document.createElement("div");
+    card.className = "admin-question-card";
+
+    const title = document.createElement("h3");
+    const typeName = questionTypeNames[group.type] || "形式未記録（単一選択または自由記述）";
+    title.textContent = `質問 ${questionNumber}　${typeName}（提出${group.answers.length}件）`;
+    const questionText = document.createElement("p");
+    questionText.textContent = group.text;
+    card.append(title, questionText);
+
+    const values = group.answers.flat().filter(value =>
+        typeof value === "string" && value.trim() !== ""
+    );
+    if (values.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "回答はありません。";
+        card.appendChild(message);
+        return card;
+    }
+
+    if (group.type === "textarea") {
+        values.forEach((answer, index) => {
+            const item = document.createElement("p");
+            item.textContent = `${index + 1}. ${answer}`;
+            card.appendChild(item);
+        });
+        return card;
+    }
+
+    const counts = new Map();
+    values.forEach(answer => {
+        counts.set(answer, (counts.get(answer) || 0) + 1);
     });
+    const maxCount = Math.max(...counts.values());
+    counts.forEach((count, answer) => {
+        const percentage = count / group.answers.length * 100;
+        const row = document.createElement("div");
+        row.className = "result-chart-row";
+
+        const label = document.createElement("p");
+        label.className = "result-chart-label";
+        label.textContent = `${answer}：${count}件（${percentage.toFixed(1)}%）`;
+
+        const barBackground = document.createElement("div");
+        barBackground.className = "result-chart-background";
+        const bar = document.createElement("div");
+        bar.className = "result-chart-bar";
+        bar.style.width = `${count / maxCount * 100}%`;
+
+        barBackground.appendChild(bar);
+        row.append(label, barBackground);
+        card.appendChild(row);
+    });
+    return card;
 }

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="memo.css">
 </head>
-<body>
+<body class="question-page">
     <!-- サイトヘッダー -->
     <header class="site-header">
         <button
@@ -230,12 +230,12 @@
                 <div id="proofLoadingOverlay" class="proof-loading-overlay">
                     <div class="proof-loading-content">
                         <div class="loading-spinner"></div>
-                        <p>証明を読み込んでいます</p>
-                        <span>しばらくお待ちください。</span>
+                        <p id="progressLoadingMessage" role="status">証明を読み込んでいます</p>
+                        <button type="button" id="retryProgressButton" hidden>再読み込み</button>
                     </div>
                 </div>
 
-                <div class="proof-content">
+                <div class="proof-content" data-progress-content hidden>
                     <div class="input-guide-container">
                         <p id="inputGuide"
                         class="input-guide"
@@ -280,7 +280,7 @@
                 </div>
 
                 <!-- 証明に関する操作 -->
-                <div class="answer-actions">
+                <div class="answer-actions" data-progress-content hidden>
                     <button type="button" id="checkButton">正誤判定</button>
                     <button
                         type="button"
@@ -295,7 +295,7 @@
                 </div>
 
                 <!-- 入力エリア -->
-                 <details class="input-key-panel" >
+                <details class="input-key-panel" data-progress-content hidden>
                    <summary class="input-panel-summary">
                         <span>記号・数字入力</span>
                     </summary>

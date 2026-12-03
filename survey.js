@@ -104,6 +104,7 @@ function renderSurveyQuestions() {
 // 回答を送信する
 surveyForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (surveySubmitButton.disabled || questions.length === 0) return;
 
     const answers = questions.map(question => {
         let answer;
@@ -129,14 +130,19 @@ surveyForm.addEventListener("submit", async (event) => {
         return {
             questionId: question.id,
             questionText: question.text,
+            questionType: question.type,
             answer: answer
         };
     });
 
+    const submitLabel = surveySubmitButton.textContent;
+    surveySubmitButton.disabled = true;
+    surveySubmitButton.textContent = "送信中…";
+    surveyQuestionList.inert = true;
+
     try {
-        await fetch(GAS_URL, {
+        const response = await fetch(GAS_URL, {
             method: "POST",
-            mode: "no-cors",
             headers: {
                 "Content-Type": "text/plain"
             },
@@ -146,11 +152,23 @@ surveyForm.addEventListener("submit", async (event) => {
             })
         });
 
-        alert("回答を送信しました。");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        if (result?.result === "success") {
+            alert("回答を保存しました。");
+        } else if (result?.result === "error") {
+            alert("回答を保存できませんでした。入力内容はこの画面に残っています。担当者にお知らせください。");
+        } else {
+            throw new Error("保存結果を示す応答がありません。");
+        }
 
     } catch (error) {
-        console.error("送信エラー:", error);
-        alert("送信に失敗しました。もう一度お試しください。");
+        console.error("アンケートの保存結果を確認できませんでした。", error);
+        alert("回答が保存されたか確認できませんでした。入力内容はこの画面に残っています。再送する前に担当者にご確認ください。");
+    } finally {
+        surveyQuestionList.inert = false;
+        surveySubmitButton.disabled = false;
+        surveySubmitButton.textContent = submitLabel;
     }
 });
 

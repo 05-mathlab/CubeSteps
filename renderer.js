@@ -653,6 +653,7 @@ function resetAnswers() {
     resultMessage.className = "";
 
     updateCheckButtonState();
+    scheduleProgressSave();
 }
 
 document
@@ -718,16 +719,36 @@ openInputGuideButton.addEventListener("click", () => {
     openInputGuideButton.hidden = true;
 });
 
-initializeProgress()
-    .then(() => {
-        initializeQuestionSelector();
-    })
-    .catch(error => {
+const proofLoadingOverlay = document.getElementById("proofLoadingOverlay");
+const progressLoadingMessage = document.getElementById("progressLoadingMessage");
+const retryProgressButton = document.getElementById("retryProgressButton");
+const progressSpinner = proofLoadingOverlay.querySelector(".loading-spinner");
+
+async function loadQuestionProgress() {
+    retryProgressButton.hidden = true;
+    retryProgressButton.disabled = true;
+    progressSpinner.hidden = false;
+    progressLoadingMessage.textContent = "証明を読み込んでいます";
+
+    try {
+        await initializeProgress();
+    } catch (error) {
         console.error("進捗の読み込みに失敗しました。", error);
-        initializeQuestionSelector();
-    })
-    .finally(() => {
-        document.getElementById("proofLoadingOverlay").hidden = true;
+        progressSpinner.hidden = true;
+        progressLoadingMessage.textContent = "学習記録を読み込めませんでした。通信環境を確認して、もう一度お試しください。";
+        retryProgressButton.hidden = false;
+        retryProgressButton.disabled = false;
+        return;
+    }
+
+    initializeQuestionSelector();
+    proofLoadingOverlay.hidden = true;
+    document.querySelectorAll("[data-progress-content]").forEach(panel => {
+        panel.hidden = false;
     });
+}
+
+retryProgressButton.addEventListener("click", loadQuestionProgress);
+loadQuestionProgress();
 
 

@@ -126,7 +126,7 @@ window.questionAppData = {
                         proofFace("I","B","F"),
                         proofText("と"),
                         proofFace("J","B","F"),
-                        proofText("において、立方体の面は正方形だから、∠I"),
+                        proofText("において、立方体の面は正方形だから、∠I "),
                         proofInput("blank2"),
                         proofText("="),
                         proofInput("blank3"),
@@ -146,7 +146,7 @@ window.questionAppData = {
                         proofEdge("A","B"),
                         proofText("="),
                         proofEdge("B","C"),
-                        proofText("だからI"),
+                        proofText("だからI "),
                         proofInput("blank4"),
                         proofText("="),
                         proofInput("blank5"),
@@ -175,6 +175,9 @@ window.questionAppData = {
                     ]
                 }
             ],
+            answerPrefixes: {
+                blank2: "∠I"
+            },
             answers: {
                 blank1: ["二等辺三角形"],
                 theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
@@ -254,6 +257,10 @@ window.questionAppData = {
                     ]
                 }
             ],
+            answerPrefixes: {
+                blank4: "△SBI≡△I",
+                blank5: "△SBI≡"
+            },
             answers: {
                 blank1: ["正三角形"],
                 theoremAnswer: ["2組の辺とその間の角がそれぞれ等しい"],
@@ -534,13 +541,13 @@ window.questionAppData = {
                         proofText("と"),
                         proofEdge("A","E"),
                         proofText("の交点を"),
-                        proofPoint("V"),
+                        proofPoint("P_③"),
                         proofText("、"),
                         proofEdge("D","W"),
                         proofText("と"),
                         proofInput("blank2"),
                         proofText("の交点を"),
-                        proofPoint("W"),
+                        proofPoint("P_④"),
                         proofText("とする。")
                     ]
                 },
@@ -548,29 +555,30 @@ window.questionAppData = {
                     parts: [
                         proofPoint("D"),
                         proofText("と"),
-                        proofPoint("V"),
+                        proofPoint("P_③"),
                         proofText("、"),
-                        proofPoint("V"),
+                        proofPoint("P_③"),
                         proofText("と"),
                         proofPoint("M"),
                         proofText("、"),
                         proofPoint("N"),
                         proofText("と"),
-                        proofPoint("W"),
+                        proofPoint("P_④"),
                         proofText("、"),
-                        proofPoint("W"),
+                        proofPoint("P_④"),
                         proofText("と"),
                         proofPoint("D"),
                         proofText("はそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
-                        proofEdge("D","V"),
-                        proofText("、V"),
+                        proofEdge("D","P_③"),
+                        proofText("、"),
+                        proofPoint("P_③"),
                         proofInput("blank3"),
                         proofText("、"),
-                        proofEdge("M","N"),
-                        proofText("、N"),
                         proofInput("blank4"),
                         proofText("、"),
-                        proofInput("blank5"),
+                        proofEdge("N","P_④"),
+                        proofText("、"),
+                        proofEdge("D","P_④"),
                         proofText("で囲まれた「"),
                         proofAnswerReference("blank1"),
                         proofText("」となる。")
@@ -582,8 +590,7 @@ window.questionAppData = {
                 blank1: ["五角形"],
                 blank2: ["CG","GC"],
                 blank3: ["M"],
-                blank4: ["W"],
-                blank5: ["WD","DW"]
+                blank4: ["MN","NM"]
             }
         },
         {
@@ -736,7 +743,7 @@ window.questionAppData = {
                         proofText("、"),
                         proofEdge("D","H"),
                         proofText("="),
-                        proofInput("blank7"),
+                        proofAnswerReference("blank6"),
                         proofText("である。…②")
                     ]
                 },
@@ -749,7 +756,7 @@ window.questionAppData = {
                         proofText("、"),
                         proofEdge("L","Q"),
                         proofText("="),
-                        proofInput("blank9"),
+                        proofAnswerReference("blank8"),
                         proofText("であるから、切り口は四角形"),
                         proofInput("blank10"),
                         proofText("であり、１組の対辺が平行で、その長さが等しいから、"),
@@ -780,11 +787,9 @@ window.questionAppData = {
                 theoremAnswer0: ["平行四辺形"],
                 theoremAnswer1: ["平行四辺形"],
                 blank3: ["="],
-                blank5: ["∥"],
+                blank5: ["="],
                 blank6: ["KP","PK"],
-                blank7: ["KP","PK"],
                 blank8: ["KP","PK"],
-                blank9: ["KP","PK"],
                 blank10: ["LKPQ", "KPQL", "PQLK", "QLKP", "QPKL", "PKLQ", "KLQP", "LQPK"],
                 blank11: ["⊥"]
             }
@@ -1026,7 +1031,7 @@ window.questionAppData = {
                 blank13: ["C"],
                 blank14: ["EU","UE"],
                 blank15: ["CU", "UC"],
-                blank16: ["ESCU", "SCUE", "CUES", "UECS", "UCSE", "CSEU", "SEUC", "EUCS"],
+                blank16: ["ESCU"],
                 blank17: ["C"],
                 blank18: ["UE","EU"],
             }
@@ -1272,7 +1277,7 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("問題7より、四角形ADGF, BCHE, AEGCはすべて長方形であり、線分"),
+                        proofText("問題7と同様に、四角形ADGF, AEGC, CDEFはすべて長方形であり、線分"),
                         proofEdge("L","N"),
                         proofText("、"),
                         proofEdge("R","T"),

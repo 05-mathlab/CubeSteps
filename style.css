@@ -851,9 +851,9 @@ body{
   }
 }
 
-/* 大きな画面では、ヘッダーを含めて表示領域内に収める */
+/* 大きな画面では、問題ページの図と証明をヘッダーを含めて表示領域内に収める */
 @media (min-width: 901px) and (min-height: 600px) {
-  body {
+  .question-page {
     height: 100vh;
     height: 100dvh;
     display: flex;
@@ -861,7 +861,7 @@ body{
     overflow: hidden;
   }
 
-  .site-header {
+  .question-page > .site-header {
     flex-shrink: 0;
   }
 

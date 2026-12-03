@@ -5,10 +5,13 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwTj0X-AsHw2ycIa6CDXY39
 const progressParticipantId = window.participantId || "";
 
 // 問題ごとの保存データ
-const progressByQuestion = new Map();
+let progressByQuestion = new Map();
 
-// 保存処理のタイマー
+// 表示・復元が終わった時点の欄の値。復元中のイベントは編集に数えない。
+let lastFieldValues = null;
 let progressSaveTimer = null;
+const pendingSaves = new Map();
+const savesInFlight = new Set();
 
 
 /**
@@ -24,16 +27,13 @@ async function initializeProgress() {
     const response = await fetch(url);
     const data = await response.json();
 
-    if (data.result !== "success") {
+    if (!response.ok || data.result !== "success" || !Array.isArray(data.progress)) {
         throw new Error("進捗データを取得できませんでした。");
     }
 
-    data.progress.forEach(item => {
-        progressByQuestion.set(
-            Number(item.questionNumber),
-            item
-        );
-    });
+    progressByQuestion = new Map(
+        data.progress.map(item => [Number(item.questionNumber), item])
+    );
 }
 
 
@@ -41,46 +41,65 @@ async function initializeProgress() {
  * 現在の問題の解答欄を保存する
  */
 function saveCurrentQuestionProgress(isCleared = false) {
-    console.log("進捗保存処理を実行", {
-        participantId: progressParticipantId,
-        questionNumber: currentQuestion?.number,
-        isCleared: isCleared
-    });
-    if (!progressParticipantId || !currentQuestion) return;
+    if (!lastFieldValues) return;
+    clearTimeout(progressSaveTimer);
 
-    const answers = {};
-
+    const questionNumber = currentQuestion.number;
+    const saved = progressByQuestion.get(questionNumber);
+    const answers = { ...saved?.state?.answers };
+    let hasEdits = false;
     getRenderedAnswerFields().forEach(field => {
-        answers[field.dataset.answerId] = field.value;
+        const id = field.dataset.answerId;
+        if (field.value !== lastFieldValues[id]) {
+            hasEdits = true;
+            lastFieldValues[id] = field.value;
+            answers[id] = field.value;
+        } else if (!Object.hasOwn(answers, id)) {
+            answers[id] = field.value;
+        }
     });
 
-    const state = { answers };
-
-    // ブラウザ内の保存データも更新
-    progressByQuestion.set(currentQuestion.number, {
-        questionNumber: currentQuestion.number,
-        state
-    });
-
-    // GASへ送信
-    fetch(GAS_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-            "Content-Type": "text/plain"
-        },
-        body: JSON.stringify({
-            action: "saveProgress",
-            participantId: progressParticipantId,
-            questionNumber: currentQuestion.number,
+    if (hasEdits || isCleared) {
+        const state = { ...saved?.state, answers };
+        progressByQuestion.set(questionNumber, { ...saved, questionNumber, state });
+        pendingSaves.set(questionNumber, {
             state,
-            isCleared: isCleared
-        })
-    }).catch(error => {
-        console.error("進捗の保存に失敗しました。", error);
-    });
+            isCleared: isCleared || pendingSaves.get(questionNumber)?.isCleared === true
+        });
+    }
+    sendPendingProgress(questionNumber);
 }
 
+// 同じ問題の送信順を保ち、通信中に編集された場合は最新の状態を続けて送る。
+async function sendPendingProgress(questionNumber) {
+    if (!pendingSaves.has(questionNumber) || savesInFlight.has(questionNumber)) return;
+    savesInFlight.add(questionNumber);
+    try {
+        while (pendingSaves.has(questionNumber)) {
+            const update = pendingSaves.get(questionNumber);
+            await fetch(GAS_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify({
+                    action: "saveProgress",
+                    participantId: progressParticipantId,
+                    questionNumber,
+                    ...update
+                })
+            });
+            if (pendingSaves.get(questionNumber) === update) pendingSaves.delete(questionNumber);
+        }
+    } catch (error) {
+        console.error("進捗の保存に失敗しました。", error);
+    } finally {
+        savesInFlight.delete(questionNumber);
+    }
+}
+
+window.addEventListener("online", () => {
+    for (const number of pendingSaves.keys()) sendPendingProgress(number);
+});
 
 /**
  * 保存済みの解答欄を復元する
@@ -88,15 +107,14 @@ function saveCurrentQuestionProgress(isCleared = false) {
 function restoreCurrentQuestionProgress() {
     if (!progressParticipantId || !currentQuestion) return;
 
-    const saved = progressByQuestion.get(currentQuestion.number);
-
-    if (!saved || !saved.state || !saved.state.answers) return;
-
+    const answers = progressByQuestion.get(currentQuestion.number)?.state?.answers || {};
+    const restoredValues = {};
+    lastFieldValues = null;
     getRenderedAnswerFields().forEach(field => {
         const answerId = field.dataset.answerId;
 
-        if (Object.hasOwn(saved.state.answers, answerId)) {
-            field.value = saved.state.answers[answerId];
+        if (Object.hasOwn(answers, answerId)) {
+            field.value = answers[answerId];
 
             field.dispatchEvent(
                 new Event("input", { bubbles: true })
@@ -106,7 +124,9 @@ function restoreCurrentQuestionProgress() {
                 new Event("change", { bubbles: true })
             );
         }
+        restoredValues[answerId] = field.value;
     });
+    lastFieldValues = restoredValues;
 }
 
 
@@ -114,12 +134,12 @@ function restoreCurrentQuestionProgress() {
  * 入力後、少し待ってから保存する
  */
 function scheduleProgressSave() {
-    if (!progressParticipantId) return;
+    if (!lastFieldValues) return;
 
+    const questionNumber = currentQuestion.number;
     clearTimeout(progressSaveTimer);
-
     progressSaveTimer = setTimeout(() => {
-        saveCurrentQuestionProgress();
+        if (currentQuestion.number === questionNumber) saveCurrentQuestionProgress();
     }, 500);
 }
 

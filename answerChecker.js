@@ -214,8 +214,13 @@ function checkCurrentAnswers() {
         const answerId = field.dataset.answerId;
         const acceptedAnswers = currentQuestion.answers[answerId];
 
+        const prefix = currentQuestion.answerPrefixes?.[answerId] ?? "";
+
         const isCorrect = acceptedAnswers.some(correctAnswer => {
-            return areAnswersEquivalent(field.value, correctAnswer);
+            return areAnswersEquivalent(
+                prefix + field.value,
+                prefix + correctAnswer
+            );
         });
 
         field.classList.toggle("answer-correct", isCorrect);
