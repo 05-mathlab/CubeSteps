@@ -19,6 +19,7 @@ body{
     width: 100%;
     box-sizing: border-box;
     padding: 5px 24px 3px;
+    margin-bottom: 6px;
     border-bottom: 3px solid #2684e8;
     background-color: #eaf4ff;
 }
@@ -92,14 +93,14 @@ body{
 
 /* 選択中のメニュー項目 */
 .side-menu nav button.is-active {
-    background-color: #2684e8;
-    color: #ffffff;
+    background-color: #eaf4ff;
+    color: #2684e8;
     font-weight: bold;
 }
 
 /* メニュー項目のホバー */
 .side-menu nav button:not(.is-active):hover {
-    background-color: #dceeff;
+    background-color: #f5f9ff;
 }
 
 /* 背景の暗い部分 */
@@ -146,21 +147,9 @@ body{
     border-radius: 10px;
 }
 
-/* 選択中のメニュー項目 */
-.side-menu nav button.is-active {
-    background-color: #eaf4ff;
-    color: #2684e8;
-    font-weight: bold;
-}
-
 /* 選択中のアイコン */
 .side-menu nav button.is-active .menu-icon {
     background-color: #ffffff;
-}
-
-/* メニュー項目のホバー */
-.side-menu nav button:not(.is-active):hover {
-    background-color: #f5f9ff;
 }
 
 .menu-arrow {
@@ -176,8 +165,10 @@ body{
 }
 
 /*---メインコンテンツのレイアウト---*/
-.container{
-  display: flex;
+.container {
+    display: flex;
+    gap: 10px;
+    padding: 0 12px;
 }
 
 .left{
@@ -197,13 +188,6 @@ body{
 }
 
 /*---問題---*/
-.proof{
-  padding: 20px;
-  border: 1px solid #cccccc;
-  border-radius: 10px;
-  background-color: white;
-}
-
 .question {
     margin-bottom: 12px;
     height: auto;
@@ -407,6 +391,65 @@ body{
 }
 
 /*---証明欄---*/
+/*.proof-divider {
+    width: 100%;
+    border-top: 1px solid #d5dee8;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}*/
+
+/* 証明欄の待機表示 */
+.proof {
+    position: relative;
+}
+
+.proof-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.proof-loading-overlay[hidden] {
+    display: none;
+}
+
+.proof-loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.proof-loading-content p {
+    margin: 0;
+    font-weight: bold;
+    color: #334155;
+}
+
+.proof-loading-content span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 回転するインジケーター */
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #dbeafe;
+    border-top-color: #2684e8;
+    border-radius: 50%;
+    animation: loading-rotate 0.8s linear infinite;
+}
+
+@keyframes loading-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .proof {
     height: calc(100vh - 80px);
     box-sizing: border-box;
@@ -414,12 +457,19 @@ body{
     flex-direction: column;
     overflow: hidden;
     position: relative;
+
+    padding: 20px;
+    border: 1px solid #d5dee8;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(41, 70, 95, 0.06);
 }
 
 .proof-content {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    padding: 4px 6px 16px;
 }
 
 .input-guide{
@@ -442,27 +492,50 @@ body{
   color: #92400e;
 }
 
-.prediction-line{
-  margin-bottom: 12px;
-  line-height: 1.5;
-  font-weight: bold;
+.prediction-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-weight: 600;
 }
 
-.proof-line{
-  margin-bottom: 20px;
-  line-height: 1.5;
+.prediction-line .answer-input {
+    height: 32px;
+    padding: 3px 8px;
+    border: 1.5px solid #9fc5eb;
+    border-radius: 6px;
+    background-color: #f2f8ff;
+    color: #29465F;
+    font-weight: 600;
+    text-align: center;
+}
+
+.proof-line {
+    margin-bottom: 24px;
+    line-height: 1.8;
+    color: #334155;
 }
 
 #midpointDefinitions .proof-line:not(:last-child) {
   margin-bottom: 4px;
 }
 
+.midpoint-reference {
+    display: inline-block;
+    min-width: 1em;
+    padding: 0 3px;
+    color: #475569;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #94a3b8;
+    border-radius: 0;
+}
+
 .midpoint-reference.is-pending {
-  display: inline-block;
-  min-width: 1em;
   text-align: center;
-  background-color: #f1f5f9;
-  box-shadow: inset 0 -1px #94a3b8;
 }
 
 .clickable-proof-point.has-pending-midpoint,
@@ -542,34 +615,35 @@ body{
   color: #b91c1c;
 }
 
+/*---クリックできる点・辺・面---*/
 .clickable-proof-point,
 .clickable-proof-edge,
 .clickable-proof-face {
-    display: inline-block;
+    display: inline;
     white-space: nowrap;
     cursor: pointer;
-    color: #1763A6;
-    background-color: #E5F1FF;
-    border-radius: 4px;
-    padding: 2px 4px;
+    color: #000000;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
     text-decoration: underline;
-    transition: background-color 0.2s;
-}
-.clickable-proof-point:hover,
-.clickable-proof-edge:hover,
-.clickable-proof-face:hover {
-    background-color: #C9E2FF;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+    text-decoration-color: #2684E8;
+    text-decoration-thickness: 2px;
 }
 
 .clickable-proof-point.selected,
 .clickable-proof-edge.selected,
 .clickable-proof-face.selected {
-    color: white;
+    display: inline-block;
+    color: #1E4F78;
     font-weight: inherit;
-    background-color: #2878B9;
-    border: 1px solid #2878B9;
+    background-color: #DCEEFF;
+    border: 1px solid #B8D8F5;
     border-radius: 4px;
     padding: 1px 3px;
+    margin-bottom: 4px;
 }
 
 /*---記号・数字入力---*/
@@ -698,20 +772,7 @@ body{
 }
 
 /* 1文字戻るボタン */
-#undoInputButton {
-    background-color: #FCE7E7;
-    color: #B42318;
-    border: 1px solid #E5A3A3;
-    border-radius: 6px;
-    padding: 8px 14px;
-    cursor: pointer;
-}
-
-/* ボタンを押しているとき */
-#undoInputButton:active {
-    background-color: #F3C4C4;
-}
-
+#undoInputButton,
 #resetAnswersButton {
     background-color: #FCE7E7;
     color: #B42318;
@@ -721,6 +782,7 @@ body{
     cursor: pointer;
 }
 
+#undoInputButton:active,
 #resetAnswersButton:active {
     background-color: #F3C4C4;
 }
@@ -753,18 +815,6 @@ body{
 
 
 /*---問題・証明欄の共通スタイル---*/
-
-/*以下、左側の余白調整*/
-/* ロゴの下：20px → 6px */
-.site-header {
-  margin-bottom: 6px;
-}
-
-/* 欄どうしの間隔と、画面左右の余白 */
-.container {
-  gap: 10px;
-  padding: 0 12px;
-}
 
 @media (max-width: 1200px){
   #questionText {
@@ -801,9 +851,9 @@ body{
   }
 }
 
-/* 大きな画面では、ヘッダーを含めて表示領域内に収める */
+/* 大きな画面では、問題ページの図と証明をヘッダーを含めて表示領域内に収める */
 @media (min-width: 901px) and (min-height: 600px) {
-  body {
+  .question-page {
     height: 100vh;
     height: 100dvh;
     display: flex;
@@ -811,7 +861,7 @@ body{
     overflow: hidden;
   }
 
-  .site-header {
+  .question-page > .site-header {
     flex-shrink: 0;
   }
 
@@ -862,4 +912,86 @@ body{
 
 #backToStartButton:hover {
     background-color: #eee;
+}
+
+/*---証明欄のデザイン調整---*/
+.proof-line .answer-input,
+.proof-line .answer-select {
+    margin-inline: 4px;
+}
+
+/* 証明欄の入力欄 */
+.proof-line .answer-input:not(.answer-correct):not(.answer-incorrect),
+.proof-line .answer-select:not(.answer-correct):not(.answer-incorrect) {
+    padding: 4px 8px;
+    border: 1px solid #b8cfe5;
+    border-radius: 5px;
+    background-color: #f4f8fc;
+    color: #29465f;
+    font-size: 15px;
+}
+
+/* 入力欄にカーソルがあるとき */
+.proof-line .answer-input:focus,
+.proof-line .answer-select:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+    background-color: #ffffff;
+}
+
+.input-guide-container {
+    position: relative;
+}
+
+.input-guide-container .input-guide {
+    padding-right: 36px;
+}
+
+#closeInputGuideButton {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 21;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#closeInputGuideButton:hover {
+    color: #1e3a8a;
+}
+
+#openInputGuideButton:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: fit-content;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background-color: #f8fbff;
+    color: #3975ad;
+    cursor: pointer;
+    font-size: 13px;
+    gap: 6px;
+}
+
+#openInputGuideButton:hover {
+    background-color: #eff6ff;
+}
+
+.prediction-with-guide {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#predictionArea {
+    flex: 1;
+    min-width: 0;
 }
