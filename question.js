@@ -1019,13 +1019,12 @@ window.questionAppData = {
                 {
                     parts: [
                         proofText("次に辺の長さを比べる。"),
-                        proofText("△"),
                         proofFace("E","F","S"),
-                        proofText("、△"),
+                        proofText("、"),
                         proofFace("S","B","C"),
-                        proofText("、△"),
+                        proofText("、"),
                         proofFace("C","D","U"),
-                        proofText("、△"),
+                        proofText("、"),
                         proofFace("U","H","E"),
                         proofText("は、直角をはさむ辺がそれぞれ立方体の1辺とその半分である。よって、"),
                         proofSelect("theoremAnswer4", [
