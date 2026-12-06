@@ -233,6 +233,7 @@ memoTools.addEventListener("pointerdown", event => {
     if (event.target.closest("button, label, input")) return;
 
     isMovingMemoTools = true;
+    memoTools.classList.add("is-moving");
 
     const toolsRect = memoTools.getBoundingClientRect();
 
@@ -268,10 +269,12 @@ memoTools.addEventListener("pointermove", event => {
 
 memoTools.addEventListener("pointerup", () => {
     isMovingMemoTools = false;
+    memoTools.classList.remove("is-moving");
 });
 
 memoTools.addEventListener("pointercancel", () => {
     isMovingMemoTools = false;
+    memoTools.classList.remove("is-moving");
 });
 
 memoCanvas.addEventListener("pointerup", stopDrawing);

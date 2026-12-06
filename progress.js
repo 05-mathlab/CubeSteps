@@ -13,6 +13,13 @@ let progressSaveTimer = null;
 const pendingSaves = new Map();
 const savesInFlight = new Set();
 
+// 保存状態の表示
+const progressSaveStatus = document.getElementById("progressSaveStatus");
+const manualSaveButton = document.getElementById("manualSaveButton");
+
+function updateProgressSaveStatus(message) {
+    progressSaveStatus.textContent = message;
+}
 
 /**
  * GASから参加者の進捗を取得する
@@ -36,7 +43,6 @@ async function initializeProgress() {
     );
 }
 
-
 /**
  * 現在の問題の解答欄を保存する
  */
@@ -48,8 +54,10 @@ function saveCurrentQuestionProgress(isCleared = false) {
     const saved = progressByQuestion.get(questionNumber);
     const answers = { ...saved?.state?.answers };
     let hasEdits = false;
+
     getRenderedAnswerFields().forEach(field => {
         const id = field.dataset.answerId;
+
         if (field.value !== lastFieldValues[id]) {
             hasEdits = true;
             lastFieldValues[id] = field.value;
@@ -61,22 +69,37 @@ function saveCurrentQuestionProgress(isCleared = false) {
 
     if (hasEdits || isCleared) {
         const state = { ...saved?.state, answers };
-        progressByQuestion.set(questionNumber, { ...saved, questionNumber, state });
+
+        progressByQuestion.set(questionNumber, {
+            ...saved,
+            questionNumber,
+            state
+        });
+
         pendingSaves.set(questionNumber, {
             state,
-            isCleared: isCleared || pendingSaves.get(questionNumber)?.isCleared === true
+            isCleared: isCleared ||
+                pendingSaves.get(questionNumber)?.isCleared === true
         });
     }
+
     sendPendingProgress(questionNumber);
 }
 
+/**
+ * 現在の問題の解答欄を保存する
+ */
 // 同じ問題の送信順を保ち、通信中に編集された場合は最新の状態を続けて送る。
 async function sendPendingProgress(questionNumber) {
     if (!pendingSaves.has(questionNumber) || savesInFlight.has(questionNumber)) return;
     savesInFlight.add(questionNumber);
+
     try {
         while (pendingSaves.has(questionNumber)) {
             const update = pendingSaves.get(questionNumber);
+
+            updateProgressSaveStatus("保存中...");
+
             await fetch(GAS_URL, {
                 method: "POST",
                 mode: "no-cors",
@@ -88,10 +111,16 @@ async function sendPendingProgress(questionNumber) {
                     ...update
                 })
             });
-            if (pendingSaves.get(questionNumber) === update) pendingSaves.delete(questionNumber);
+
+            if (pendingSaves.get(questionNumber) === update) {
+                pendingSaves.delete(questionNumber);
+            }
+
+            updateProgressSaveStatus("送信完了");
         }
     } catch (error) {
         console.error("進捗の保存に失敗しました。", error);
+        updateProgressSaveStatus("保存できませんでした");
     } finally {
         savesInFlight.delete(questionNumber);
     }
@@ -138,9 +167,14 @@ function scheduleProgressSave() {
 
     const questionNumber = currentQuestion.number;
     clearTimeout(progressSaveTimer);
+
+    updateProgressSaveStatus("保存待機中");
+
     progressSaveTimer = setTimeout(() => {
-        if (currentQuestion.number === questionNumber) saveCurrentQuestionProgress();
-    }, 500);
+        if (currentQuestion.number === questionNumber) {
+            saveCurrentQuestionProgress();
+        }
+    }, 3000);
 }
 
 
@@ -154,5 +188,30 @@ document.addEventListener("input", event => {
 document.addEventListener("change", event => {
     if (event.target.matches("[data-answer-id]")) {
         scheduleProgressSave();
+    }
+});
+
+// 手動保存ボタン
+manualSaveButton.addEventListener("click", () => {
+    if (!progressParticipantId) {
+        updateProgressSaveStatus("参加者IDがありません");
+        return;
+    }
+
+    if (!lastFieldValues || !currentQuestion) {
+        updateProgressSaveStatus("まだ保存できません");
+        return;
+    }
+
+    clearTimeout(progressSaveTimer);
+    saveCurrentQuestionProgress();
+
+    const questionNumber = currentQuestion.number;
+
+    if (
+        !pendingSaves.has(questionNumber) &&
+        !savesInFlight.has(questionNumber)
+    ) {
+        updateProgressSaveStatus("保存する内容はありません");
     }
 });

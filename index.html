@@ -23,10 +23,26 @@
         <div class="site-brand">
         <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
         </div>
+        <div class="save-controls">
+            <span id="progressSaveStatus" role="status" aria-live="polite">
+                保存待機中
+            </span>
+            <button type="button" id="manualSaveButton">
+                <svg viewBox="0 0 24 24"
+                    width="16" height="16"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M5 3h12l4 4v14H3V3h2Z"/>
+                    <path d="M7 3v6h10V3"/>
+                    <path d="M7 21v-8h10v8"/>
+                </svg>
+                <span>保存する</span>
+            </button>
+        </div>
+
         <div id="participantIdDisplay" class="participant-id"></div>
-        <button type="button" id="backToStartButton">
-        スタートページに戻る
-        </button>
     </header>
 
     <!-- サイドメニュー -->
@@ -39,6 +55,24 @@
 
     <aside id="sideMenu" class="side-menu" aria-hidden="true">
         <nav>
+            <button type="button" id="menuHomeButton">
+                <svg viewBox="0 0 24 24" class="menu-icon"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+                <span>ホーム</span>
+                <svg class="menu-arrow" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            
             <button type="button" id="menuProblemButton" class="is-active">
                 <svg viewBox="0 0 24 24" class="menu-icon"
                     fill="none" stroke="currentColor"
@@ -218,7 +252,22 @@
                         図形の要素をすべてクリア
                     </button>
                     <p id="middlePointMessage" role="status" aria-live="polite">
-                        中点を作るには「中点設定」を押して、辺または立方体の対角線の両端の2点を選んでください。補助線を引くには「補助線追加」を押して、結ぶ2点を選んでください。
+                       <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                        操作ガイド
                     </p>
                 </div>
             </section>
@@ -346,8 +395,8 @@
                         </div>
 
                         <div id="buttonArea">
-                            <button type="button" id="undoInputButton">BackSpace</button>
-                            <button type="button" id="resetAnswersButton">全消去</button>
+                            <button type="button" id="undoInputButton">１文字戻る</button>
+                            <button type="button" id="resetAnswersButton">選択欄消去</button>
                         </div>
 
                     </div>
@@ -371,9 +420,6 @@
     <script src="menu.js"></script>
     <script>
     window.participantId = sessionStorage.getItem("participantId") || "";
-    document.getElementById("backToStartButton").addEventListener("click", () => {
-        window.location.href = "start.html";
-    });
     document.getElementById("participantIdDisplay").textContent =
     window.participantId
         ? "参加者ID：" + window.participantId

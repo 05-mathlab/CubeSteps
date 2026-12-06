@@ -25,7 +25,7 @@ body{
 }
 
 .participant-id {
-    margin-left: auto;
+    margin-left: 0;
     margin-right: 16px;
     padding: 6px 14px;
     background-color: #ffffff;
@@ -162,6 +162,51 @@ body{
 
 .side-menu nav button.is-active .menu-arrow {
     color: #2684e8;
+}
+
+/* 保存状態・手動保存 */
+.save-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+#progressSaveStatus {
+    font-size: 12px;
+    color: #555;
+    white-space: nowrap;
+}
+
+#manualSaveButton {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #2684e8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #2674c9;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+#manualSaveButton svg {
+    width: 22px;
+    height: 22px;
+}
+
+#manualSaveButton:hover {
+    background-color: #eaf4ff;
+}
+
+#manualSaveButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /*---メインコンテンツのレイアウト---*/
@@ -379,6 +424,8 @@ body{
 
 #middlePointMessage {
   flex-basis: 100%;
+  display: flex;
+  align-items: center;
   margin: 0;
   min-height: 1em;
   padding: 4px 8px;
@@ -515,7 +562,7 @@ body{
 
 .proof-line {
     margin-bottom: 24px;
-    line-height: 1.8;
+    line-height: 2.5;
     color: #334155;
 }
 
@@ -804,7 +851,8 @@ body{
 }
 
 .answer-select{
-  width: 150px;
+  width: auto;
+  max-width: 100%;
 }
 
 .answer-input.input-selected,

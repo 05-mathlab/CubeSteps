@@ -30,6 +30,7 @@ const readyQuestions = questions
 
 let currentQuestion = null;
 let selectedInput = null;
+let selectedAnswerField = null;
 
 const DEFAULT_INPUT_GUIDE =
     "中点は図で設定すると、証明欄に自動で反映されます。";
@@ -48,6 +49,7 @@ function clearInputSelection() {
     });
 
     selectedInput = null;
+    selectedAnswerField = null;
 }
 
 function resetInputSupport() {
@@ -391,11 +393,16 @@ function renderMidpointDefinitions() {
         });
     });
 
-    definitions.forEach(({ segmentName, pointName}) => {
+    definitions.forEach(({ segmentName, pointName }) => {
         const lineElement = document.createElement("div");
         lineElement.className = "proof-line";
-        lineElement.textContent =
-            `線分${segmentName}の中点を点${pointName}とする。`;
+
+        appendProofText(lineElement, `線分${segmentName}の中点を`);
+        appendProofPart(lineElement, proofPoint(pointName));
+        lineElement.appendChild(
+            document.createTextNode("とする。")
+        );
+
         midpointDefinitionsArea.appendChild(lineElement);
     });
     updateMidpointReferences();
@@ -405,10 +412,15 @@ function renderMidpointDefinitions() {
 function renderQuestionText(text) {
     questionText.replaceChildren();
 
-    const parts = text.split(/([A-H])/g);
+    const parts = text.split(/([A-Z])/g);
 
     parts.forEach(part => {
-        if (/^[A-H]$/.test(part)) {
+        const isPoint =
+            vertexPositions.has(part) ||
+            midpointStatesByName.has(part) ||
+            questionPointStates.has(part);
+
+        if (/^[A-Z]$/.test(part) && isPoint) {
             appendProofPart(questionText, proofPoint(part));
         } else {
             questionText.appendChild(
@@ -578,12 +590,15 @@ function rememberSelectedInput(event) {
     clearInputSelection();
     field.classList.add("input-selected");
 
+    selectedAnswerField = field;
+
     if (field.tagName === "INPUT") {
         selectedInput = field;
         showInputGuide(ACTIVE_INPUT_GUIDE);
     } else {
+        selectedInput = null;
         showInputGuide(
-            "この欄は、選択肢から答えを選んでください。",
+            "この欄は、選択肢から答えを選んでください。"
         );
     }
 }
@@ -619,33 +634,35 @@ questionSelector.addEventListener("change", () => {
 
 
 function resetAnswers() {
-    const answerFields = getRenderedAnswerFields();
-
-    answerFields.forEach(field => {
-        if (field.tagName === "SELECT") {
-            field.selectedIndex = 0;
-        } else {
-            field.value = "";
-            adjustInputWidth(field);
-        }
-
-        field.classList.remove(
-            "answer-correct",
-            "answer-incorrect",
+    if (!selectedAnswerField || !selectedAnswerField.isConnected) {
+        showInputGuide(
+            "先に、消去したい解答欄を選んでください。",
+            true
         );
-    });
+        return;
+    }
 
-    proofLinesArea
-        .querySelectorAll("[data-source-answer-id]")
-        .forEach(reference => {
-            reference.textContent =
-                reference.dataset.placeholder;
-            const edge = reference.closest(".clickable-proof-edge");
-            if (edge?.classList.contains("selected")) {
-                edge.classList.remove("selected");
-                clearHighlight();
-            }
-        });
+    const field = selectedAnswerField;
+
+    if (field.tagName === "SELECT") {
+        field.selectedIndex = 0;
+    } else {
+        field.value = "";
+        adjustInputWidth(field);
+    }
+
+    field.dispatchEvent(
+        new Event("input", { bubbles: true })
+    );
+
+    field.dispatchEvent(
+        new Event("change", { bubbles: true })
+    );
+
+    field.classList.remove(
+        "answer-correct",
+        "answer-incorrect"
+    );
 
     resetInputSupport();
 
@@ -653,7 +670,6 @@ function resetAnswers() {
     resultMessage.className = "";
 
     updateCheckButtonState();
-    scheduleProgressSave();
 }
 
 document

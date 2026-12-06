@@ -5,6 +5,7 @@ const menuBackdrop = document.getElementById("menuBackdrop");
 const menuSurveyButton = document.getElementById("menuSurveyButton");
 const menuProblemButton = document.getElementById("menuProblemButton");
 const menuRecordButton = document.getElementById("menuRecordButton");
+const menuHomeButton = document.getElementById("menuHomeButton");
 
 // メニューを開く・閉じる
 function toggleSideMenu(isOpen) {
@@ -51,4 +52,9 @@ menuRecordButton.addEventListener("click", () => {
     } else {
         window.location.href = "record.html";
     }
+});
+
+// スタートページへ移動
+menuHomeButton.addEventListener("click", () => {
+    window.location.href = "start.html";
 });

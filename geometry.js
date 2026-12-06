@@ -14,6 +14,15 @@ let auxiliaryMode = false;
 let selectedAuxiliaryPoints = [];
 let highlightedPointLabel = null;
 
+function setMiddlePointMessage(message) {
+    const icon = middlePointMessage.querySelector("svg");
+
+    middlePointMessage.replaceChildren(
+        icon,
+        document.createTextNode(` ${message}`)
+    );
+}
+
 function clearPointHighlight() {
     if (highlightedPointLabel) {
         highlightedPointLabel.classList.remove("point-selected");
@@ -248,11 +257,15 @@ function clearHighlight() {
 
 // 指定した頂点を強調表示する
 function highlightVertex(name) {
-
     // 前のハイライトを解除
     clearHighlight();
 
-    if (questionPointStates.has(name)) showQuestionPoint(name);
+    if (questionPointStates.has(name)) {
+        showQuestionPoint(name);
+    } else if (midpointStatesByName.has(name)) {
+        showMidpointState(midpointStatesByName.get(name));
+    }
+
     const point = getPointObject(name);
 
     if (!point) return;
@@ -283,8 +296,8 @@ function setMiddleMode(enabled, message = "") {
         "aria-pressed",
         String(enabled)
     );
-    middlePointMessage.textContent =
-    message || getDefaultMiddlePointMessage();
+    setMiddlePointMessage(
+    message || getDefaultMiddlePointMessage());
 }
 
 function createLabel(
@@ -308,8 +321,8 @@ function createLabel(
 
             if (selectedAuxiliaryPoints.length === 1) {
                 highlightPointLabel(element);
-                middlePointMessage.textContent =
-                    `点${name}を選択しました。もう1点を選んでください。`;
+                setMiddlePointMessage(
+                    `点${name}を選択しました。もう1点を選んでください。`);
                 return;
             }
 
@@ -339,8 +352,9 @@ function createLabel(
 
             if (selectedPoints.length === 1) {
                 highlightPointLabel(element);
-                middlePointMessage.textContent =
-                    `点${name}を選択しました。もう1点を選んでください。`;
+                setMiddlePointMessage(
+                    `点${name}を選択しました。もう1点を選んでください。`
+                );
                 return;
             }
 
@@ -566,8 +580,9 @@ function createMiddlePoint(firstPoint, secondPoint) {
     const midpointState = midpointStates.get(edgeKey);
 
     if (!midpointState) {
-        middlePointMessage.textContent =
-            `点${firstPoint.name}と点${secondPoint.name}の組には中点を設定できません。辺または立方体の対角線の両端を選んでください。`;
+        setMiddlePointMessage(
+            `点${firstPoint.name}と点${secondPoint.name}の組には中点を設定できません。辺または立方体の対角線の両端を選んでください。`
+        );
         return false;
     }
 
@@ -587,8 +602,9 @@ function createMiddlePoint(firstPoint, secondPoint) {
             });
         }
         renderMidpointDefinitions();
-        middlePointMessage.textContent =
-            `中点${midpointState.name}はすでに表示されています。`;
+        setMiddlePointMessage(
+            `中点${midpointState.name}はすでに表示されています。`
+        );
         return true;
     }
 
@@ -599,8 +615,9 @@ function createMiddlePoint(firstPoint, secondPoint) {
     });
     renderMidpointDefinitions();
 
-    middlePointMessage.textContent =
-        `点${firstPoint.name}と点${secondPoint.name}の中点${midpointState.name}を表示しました。`;
+    setMiddlePointMessage(
+        `点${firstPoint.name}と点${secondPoint.name}の中点${midpointState.name}を表示しました。`
+    );
 
     return true;
 }
@@ -814,9 +831,9 @@ auxiliaryLineButton.addEventListener("click", () => {
         String(auxiliaryMode)
     );
 
-    middlePointMessage.textContent = auxiliaryMode
+    setMiddlePointMessage( auxiliaryMode
         ? "補助線で結ぶ2点を選んでください。"
-        : getDefaultMiddlePointMessage();
+        : getDefaultMiddlePointMessage());
 });
 
 cuttingButton.addEventListener("click", () => {
@@ -951,20 +968,23 @@ function createAuxiliaryLine(firstPoint, secondPoint) {
     const endPosition = getPointPosition(secondPoint.name);
 
     if (!startPosition || !endPosition) {
-        middlePointMessage.textContent =
-            "選択した点の位置を取得できませんでした。";
+        setMiddlePointMessage(
+            "選択した点の位置を取得できませんでした。"
+        );
         return;
     }
 
     const line = createAddedSegment(startPosition, endPosition);
     if (!line) {
-        middlePointMessage.textContent = "異なる2点を選んでください。";
+        setMiddlePointMessage( "異なる2点を選んでください。"
+        );
         return;
     }
     auxiliaryLines.push(line);
 
-    middlePointMessage.textContent =
-        `点${firstPoint.name}と点${secondPoint.name}を補助線で結びました。`;
+    setMiddlePointMessage(
+        `点${firstPoint.name}と点${secondPoint.name}を補助線で結びました。`
+    );
 }
 
 function clearAddedElements() {
@@ -1013,7 +1033,8 @@ function clearAddedElements() {
 
     auxiliaryLineButton.setAttribute("aria-pressed", "false");
 
-    middlePointMessage.textContent = "追加した図形の要素をクリアしました。";
+    setMiddlePointMessage( "追加した図形の要素をクリアしました。"
+    );
 }
 
 allClearButton.addEventListener("click", () => {
