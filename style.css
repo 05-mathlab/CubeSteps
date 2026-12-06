@@ -572,13 +572,18 @@ body{
 
 .midpoint-reference {
     display: inline-block;
-    min-width: 1em;
+    min-width: 1.2em;
     padding: 0 3px;
     color: #475569;
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid #94a3b8;
     border-radius: 0;
+    text-align: center;
+}
+
+/* 中点がまだ設定されていない場合 */
+.midpoint-reference.is-pending {
+    border-bottom: 1px solid #94a3b8;
 }
 
 .midpoint-reference.is-pending {
@@ -648,6 +653,17 @@ body{
   background-color: #fef2f2;
 }
 
+/* 形の予想欄：正誤判定 */
+.prediction-line .answer-input.answer-correct {
+    border: 2px solid #16a34a;
+    background-color: #f0fdf4;
+}
+
+.prediction-line .answer-input.answer-incorrect {
+    border: 2px solid #dc2626;
+    background-color: #fef2f2;
+}
+
 #resultMessage{
   margin-top: 24px;
   font-size: 15px;
@@ -678,6 +694,14 @@ body{
     transition: color 0.2s;
     text-decoration-color: #2684E8;
     text-decoration-thickness: 2px;
+}
+
+/* 設定済みの中点にも青い下線を表示 */
+.midpoint-reference:not(.is-pending) {
+    text-decoration: underline;
+    text-decoration-color: #2684E8;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
 .clickable-proof-point.selected,
