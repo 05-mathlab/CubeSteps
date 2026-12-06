@@ -322,7 +322,9 @@ window.questionAppData = {
                         proofEdge("A","E"),
                         proofText("="),
                         proofEdge("C","G"),
-                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形AEGCは"),
+                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形"),
+                        proofFace("A","E","G","C"),
+                        proofText("は"),
                         proofSelect("theoremAnswer2",[
                             "ひし形",
                             "平行四辺形",
@@ -387,6 +389,7 @@ window.questionAppData = {
                         proofEdge("A","R"),
                         proofText("∥"),
                         proofEdge("B","S"),
+                        proofText("、"),
                         proofEdge("A","R"),
                         proofInput("blank2"),
                         proofEdge("B","S")
@@ -394,7 +397,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("したがって、1組の対辺が平行で、その長さが等しいから、四角形ARSBは"),
+                        proofText("したがって、1組の対辺が平行で、その長さが等しいから、四角形"),
+                        proofFace("A","R","S","B"),
+                        proofText("は"),
                         proofSelect("theoremAnswer",[
                             "ひし形",
                             "平行四辺形",
@@ -404,6 +409,7 @@ window.questionAppData = {
                         proofEdge("A","B"),
                         proofText("∥"),
                         proofEdge("R","S"),
+                        proofText("、"),
                         proofEdge("A","B"),
                         proofInput("blank3"),
                         proofEdge("R","S"),
@@ -446,7 +452,9 @@ window.questionAppData = {
                         proofEdge("D","A"),
                         proofText("で、四角形"),
                         proofFace("A","B","C","D"),
-                        proofText("のすべての角は直角だから、四角形RSTUのすべての角も"),
+                        proofText("のすべての角は直角だから、四角形"),
+                        proofFace("R","S","T","U"),
+                        proofText("のすべての角も"),
                         proofInput("blank4"),
                         proofText("である。したがって、切断面は「"),
                         proofAnswerReference("blank1"),
@@ -623,12 +631,16 @@ window.questionAppData = {
                         proofEdge("A","D"),
                         proofText("に平行な"),
                         proofInput("blank2"),
-                        proofText("である。したがって切り口は四角形ADGFである。")
+                        proofText("である。したがって切り口は四角形"),
+                        proofFace("A","D","G","F"),
+                        proofText("である。"),
                     ]
                 },
                 {
                     parts: [
-                        proofText("四角形ADGFについて、"),
+                        proofText("四角形"),
+                        proofFace("A","D","G","F"),
+                        proofText("について、"),
                         proofEdge("A","D"),
                         proofText("∥"),
                         proofEdge("F","G"),
@@ -636,7 +648,9 @@ window.questionAppData = {
                         proofEdge("A","D"),
                         proofText("="),
                         proofEdge("F","G"),
-                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形ADGFは"),
+                        proofText("より、1組の対辺が平行で、その長さが等しいため、四角形"),
+                        proofFace("A","D","G","F"),
+                        proofText("は"),
                         proofSelect("theoremAnswer2",[
                             "ひし形",
                             "平行四辺形",
@@ -706,7 +720,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("よって、1組の対辺が平行で、その長さが等しいから、四角形LDHQは"),
+                        proofText("よって、1組の対辺が平行で、その長さが等しいから、四角形"),
+                        proofFace("L","D","H","Q"),
+                        proofText("は"),
                         proofSelect("theoremAnswer0",[
                             "ひし形",
                             "平行四辺形",
@@ -846,7 +862,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("四角形SFTCについて、点"),
+                        proofText("四角形"),
+                        proofFace("S","F","T","C"),
+                        proofText("について、点"),
                         proofPoint("S"),
                         proofText("、"),
                         proofPoint("T"),
@@ -870,7 +888,9 @@ window.questionAppData = {
                         proofEdge("S","F"),
                         proofInput("blank4"),
                         proofEdge("T","C"),
-                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形SFTCは"),
+                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形"),
+                        proofFace("S","F","T","C"),
+                        proofText("は"),
                         proofSelect("theoremAnswer2",[
                             "ひし形",
                             "平行四辺形",
@@ -885,7 +905,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("次に、四角形DUTCについて、点"),
+                        proofText("次に、四角形"),
+                        proofFace("D","H","G","C"),
+                        proofText("について、点"),
                         proofPoint("U"),
                         proofText("、"),
                         proofPoint("T"),
@@ -909,7 +931,9 @@ window.questionAppData = {
                         proofEdge("D","U"),
                         proofInput("blank7"),
                         proofEdge("C","T"),
-                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形DUTCは"),
+                        proofText("である。したがって、1組の対辺が平行で、その長さが等しいから、四角形"),
+                        proofFace("D","U","T","C"),
+                        proofText("は"),
                         proofSelect("theoremAnswer3",[
                             "ひし形",
                             "平行四辺形",
@@ -1100,7 +1124,9 @@ window.questionAppData = {
                         proofEdge("A","E"),
                         proofText("="),
                         proofEdge("C","G"),
-                        proofText("であるから、1組の対辺が平行で、その長さが等しいので、四角形AEGCは"),
+                        proofText("であるから、1組の対辺が平行で、その長さが等しいので、四角形"),
+                        proofFace("A","E","G","C"),
+                        proofText("は"),
                         proofSelect("theoremAnswer2",[
                             "ひし形",
                             "平行四辺形",
@@ -1122,7 +1148,9 @@ window.questionAppData = {
                         proofAnswerReference("blank6", "＿"),
                         proofText("="),
                         proofAnswerReference("blank7", "＿＿"),
-                        proofText("。よって1組の対辺が平行で、その長さが等しいので、四角形LKNMは平行四辺形で、L、M、K、Nは同じ平面上にある。")
+                        proofText("。よって1組の対辺が平行で、その長さが等しいので、四角形"),
+                        proofFace("L","K","N","M"),
+                        proofText("は平行四辺形で、L、M、K、Nは同じ平面上にある。")
                     ]
                 },
                 {
@@ -1134,7 +1162,10 @@ window.questionAppData = {
                         proofEdge("M","F"),
                         proofText("="),
                         proofEdge("K","C"),
-                        proofText("だから四角形MFCKも平行四辺形で、"),
+                        proofText("だから四角形"),
+                        proofFace("M","F","C","K"),
+                        proofText("も平行四辺形で、"),
+                        proofEdge("L","K"),
                         proofEdge("K","M"),
                         proofText("∥"),
                         proofEdge("F","C"),
@@ -1166,7 +1197,9 @@ window.questionAppData = {
                         proofEdge("C","D"),
                         proofText("="),
                         proofEdge("E","F"),
-                        proofText("より、四角形CDEFは平行四辺形で、"),
+                        proofText("より、四角形"),
+                        proofFace("C","D","E","F"),
+                        proofText("は平行四辺形で、"),
                         proofEdge("D","E"),
                         proofText("∥"),
                         proofEdge("F","C"),
@@ -1185,7 +1218,10 @@ window.questionAppData = {
                     parts: [
                         proofText("したがって、"),
                         proofEdge("K","M"),
-                        proofText("のある平面LKNMには、"),
+                        proofText("のある平面"),
+                        proofFace("L","K","N","M"),
+                        proofText("には、"),
+                        proofEdge("A","C"),
                         proofPoint("N"),
                         proofText("を通る"),
                         proofEdge("N","T"),
@@ -1215,7 +1251,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("問題7より、四角形ADGFは長方形であり、対角線の交点はそれぞれの中点であり、長方形の中心であるから⑤より、対角線"),
+                        proofText("問題7より、四角形"),
+                        proofFace("A","D","G","F"),
+                        proofText("は長方形であり、対角線の交点はそれぞれの中点であり、長方形の中心であるから⑤より、対角線"),
                         proofEdge("A","G"),
                         proofText("と"),
                         proofEdge("D","F"),
@@ -1223,14 +1261,18 @@ window.questionAppData = {
                         proofInput("blank9"),
                         proofText("であり、点"),
                         proofAnswerReference("blank9", "＿"),
-                        proofText("は長方形ADGF上にある。")
+                        proofText("は長方形"),
+                        proofFace("A","D","G","F"),
+                        proofText("上にある。"),
                     ]
                 },
                 {
                     parts: [
                         proofText("線分"),
                         proofEdge("L","N"),
-                        proofText("は長方形ADGFの対辺の中点を結んだ線だから、長方形の中心"),
+                        proofText("は長方形"),
+                        proofFace("A","D","G","F"),
+                        proofText("の対辺の中点を結んだ線だから、長方形の中心"),
                         proofAnswerReference("blank9", "＿"),
                         proofText("を通る。")
                     ]
@@ -1284,7 +1326,13 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("問題7と同様に、四角形ADGF, AEGC, CDEFはすべて長方形であり、線分"),
+                        proofText("問題7と同様に、四角形"),
+                        proofFace("A","D","G","F"),
+                        proofText("、"),
+                        proofFace("A","E","G","C"),
+                        proofText("、"),
+                        proofFace("C","D","E","F"),
+                        proofText("はすべて長方形であり、線分"),
                         proofEdge("L","N"),
                         proofText("、"),
                         proofEdge("R","T"),
