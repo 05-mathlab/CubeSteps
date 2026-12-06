@@ -236,7 +236,10 @@ window.questionAppData = {
                             "2組の辺とその間の角がそれぞれ等しい",
                             "1組の辺とその両端の角がそれぞれ等しい"
                         ]),
-                        proofText("ので、△SBI≡△I"),
+                        proofText("ので、"),
+                        proofFace("S","B","I"),
+                        proofText("≡"),
+                        proofText("△I"),
                         proofInput("blank4"),
                         proofText("≡"),
                         proofInput("blank5"),
@@ -978,7 +981,15 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("次に辺の長さを比べる。△EFS、△SBC、△CDU、△UHEは、直角をはさむ辺がそれぞれ立方体の1辺とその半分である。よって、"),
+                        proofText("次に辺の長さを比べる。"),
+                        proofFace("E","F","S"),
+                        proofText("、"),
+                        proofFace("S","B","C"),
+                        proofText("、"),
+                        proofFace("C","D","U"),
+                        proofText("、"),
+                        proofFace("U","H","E"),
+                        proofText("は、直角をはさむ辺がそれぞれ立方体の1辺とその半分である。よって、"),
                         proofSelect("theoremAnswer4", [
                             "3組の辺がそれぞれ等しい",
                             "2組の辺とその間の角がそれぞれ等しい",
