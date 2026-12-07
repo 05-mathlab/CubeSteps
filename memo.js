@@ -277,6 +277,126 @@ memoTools.addEventListener("pointercancel", () => {
     memoTools.classList.remove("is-moving");
 });
 
+
+// 記号・数字入力パネルをドラッグで移動する
+const inputKeyPanel = document.querySelector(".input-key-panel");
+const inputPanelHandle = document.querySelector(".input-panel-summary");
+const proofArea = document.querySelector(".proof");
+
+let isMovingInputPanel = false;
+let inputPanelPointerId = null;
+let inputMoveStartX = 0;
+let inputMoveStartY = 0;
+let inputPanelStartX = 0;
+let inputPanelStartY = 0;
+let hasMovedInputPanel = false;
+
+// パネルを開いたときは右下に配置し、閉じたときは元の位置に戻す
+inputKeyPanel.addEventListener("toggle", () => {
+
+    // 閉じたときは位置指定をリセット
+    if (!inputKeyPanel.open) {
+        inputKeyPanel.style.left = "";
+        inputKeyPanel.style.top = "";
+        inputKeyPanel.style.right = "";
+        inputKeyPanel.style.bottom = "";
+        return;
+    }
+
+    // 開いたときは証明エリアの右下に配置
+    requestAnimationFrame(() => {
+        const maxX =
+            proofArea.clientWidth - inputKeyPanel.offsetWidth - 16;
+
+        const maxY =
+            proofArea.clientHeight - inputKeyPanel.offsetHeight - 16;
+
+        inputKeyPanel.style.left = Math.max(0, maxX) + "px";
+        inputKeyPanel.style.top = Math.max(0, maxY) + "px";
+
+        inputKeyPanel.style.right = "auto";
+        inputKeyPanel.style.bottom = "auto";
+    });
+});
+
+// ドラッグ開始
+inputPanelHandle.addEventListener("pointerdown", event => {
+    // パネルが閉じているときは移動させない
+    if (!inputKeyPanel.open) return;
+    
+    if (!event.isPrimary || event.button !== 0) return;
+
+    isMovingInputPanel = true;
+    inputPanelPointerId = event.pointerId;
+    hasMovedInputPanel = false;
+
+    const panelRect = inputKeyPanel.getBoundingClientRect();
+    const proofRect = proofArea.getBoundingClientRect();
+
+    inputMoveStartX = event.clientX;
+    inputMoveStartY = event.clientY;
+
+    // right・bottom指定からleft・top指定に切り替える
+    inputPanelStartX = panelRect.left - proofRect.left;
+    inputPanelStartY = panelRect.top - proofRect.top;
+
+    inputKeyPanel.style.left = inputPanelStartX + "px";
+    inputKeyPanel.style.top = inputPanelStartY + "px";
+    inputKeyPanel.style.right = "auto";
+    inputKeyPanel.style.bottom = "auto";
+
+    inputPanelHandle.setPointerCapture(event.pointerId);
+});
+
+// ドラッグ中
+inputPanelHandle.addEventListener("pointermove", event => {
+    if (
+        !isMovingInputPanel ||
+        event.pointerId !== inputPanelPointerId
+    ) return;
+
+    const moveX = event.clientX - inputMoveStartX;
+    const moveY = event.clientY - inputMoveStartY;
+
+    if (Math.abs(moveX) > 3 || Math.abs(moveY) > 3) {
+        hasMovedInputPanel = true;
+    }
+
+    const proofRect = proofArea.getBoundingClientRect();
+    const panelRect = inputKeyPanel.getBoundingClientRect();
+
+    const maxX = proofRect.width - panelRect.width;
+    const maxY = proofRect.height - panelRect.height;
+
+    const newX = inputPanelStartX + moveX;
+    const newY = inputPanelStartY + moveY;
+
+    inputKeyPanel.style.left =
+        Math.max(0, Math.min(newX, maxX)) + "px";
+
+    inputKeyPanel.style.top =
+        Math.max(0, Math.min(newY, maxY)) + "px";
+});
+
+// ドラッグ終了
+function stopMovingInputPanel() {
+    isMovingInputPanel = false;
+    inputPanelPointerId = null;
+}
+
+inputPanelHandle.addEventListener("pointerup", stopMovingInputPanel);
+inputPanelHandle.addEventListener("pointercancel", stopMovingInputPanel);
+inputPanelHandle.addEventListener("lostpointercapture", stopMovingInputPanel);
+
+// ドラッグした場合、detailsの開閉を防ぐ
+inputPanelHandle.addEventListener("click", event => {
+    if (hasMovedInputPanel) {
+        event.preventDefault();
+        hasMovedInputPanel = false;
+    }
+});
+
+
 memoCanvas.addEventListener("pointerup", stopDrawing);
 memoCanvas.addEventListener("lostpointercapture", stopDrawing);
 memoCanvas.addEventListener("pointercancel", stopDrawing);

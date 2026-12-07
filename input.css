@@ -1,106 +1,222 @@
-/*---記号・数字入力---*/
-/* 操作ボタンの開閉 */
+/*--- パネル本体 ---*/
 .input-key-panel {
-  flex-shrink: 0;
-  margin-top: 6px;
+    position: absolute;
+    right: 48px;
+    bottom: 24px;
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100% - 48px);
+    box-sizing: border-box;
 }
 
+/* パネルを開いたとき */
+.input-key-panel[open] {
+    width: 280px;
+    max-width: calc(100% - 48px);
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(41, 70, 95, 0.15);
+}
+
+
+/*--- 見出し・開閉ボタン ---*/
 .input-key-panel > summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 8px 14px;
-    border: 1px solid #d5dce5;
+    justify-content: flex-start;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+
+    border: 1px solid #bfdbfe;
     border-radius: 8px;
-    background-color: #DCE8F3;
-    color: #29465F;
+
+    background-color: #f8fbff;
+    color: #3975ad;
+
     font-size: 14px;
     font-weight: 600;
+
     cursor: pointer;
     user-select: none;
     list-style: none;
+
+    box-shadow: 0 2px 6px rgba(41, 70, 95, 0.08);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
+/* 標準の三角マークを非表示 */
 .input-key-panel > summary::-webkit-details-marker {
     display: none;
 }
 
-/* 独自の矢印 */
-.input-key-panel > summary::after {
-    content: "▲";
-    font-size: 18px;
-    transition: transform 0.2s ease;
+/* キーボードアイコンと文字 */
+.input-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
-/* 開いたときは矢印を下向きに */
-.input-key-panel[open] > summary::after {
-    transform: rotate(180deg);
+.input-panel-icon {
+    font-size: 19px;
+    line-height: 1;
 }
 
+/* ホバー時 */
+.input-key-panel > summary:hover {
+    background-color: #eff6ff;
+    border-color: #9fc5eb;
+}
+
+/* 開いているときの見出し */
+.input-key-panel[open] > summary {
+    border: none;
+    border-radius: 8px 8px 0 0;
+    cursor: move;
+    touch-action: none;
+}
+
+
+/*--- 入力エリア全体 ---*/
 #answerInputs {
     display: flex;
     flex-direction: column;
     gap: 6px;
     flex-shrink: 0;
     margin-top: 8px;
+    padding: 0 0 8px;
 }
 
-/* 記号・数字タブ */
+
+/*--- タブ ---*/
 .key-tabs {
     display: flex;
     gap: 6px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #d5dce5;
+    margin: 0 14px 4px;
+    padding: 4px;
+
+    background-color: #f1f5f9;
+    border-radius: 8px;
 }
 
 .key-tab {
     flex: 1;
     padding: 9px 12px;
-    border: none;
-    border-bottom: 3px solid transparent;
-    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    background-color: transparent;
     color: #64748b;
+
     font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
+
+    transition: background-color 0.15s, color 0.15s;
 }
 
+/* ホバー時 */
+.key-tab:hover {
+    color: #3975ad;
+    background-color: #eaf4ff;
+}
+
+/* 選択中 */
 .key-tab.active {
-    border-bottom-color: #3985d7;
-    color: #29465f;
-    font-weight: bold;
+    background-color: #ffffff;
+    color: #285d91;
+    border-color: #bfdbfe;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(41, 70, 95, 0.08);
 }
 
+/* 非表示のパネル */
 .key-panel[hidden] {
     display: none;
 }
 
+
+/*--- 記号ボタン ---*/
 .symbol-keys {
     display: grid;
     grid-template-columns: repeat(11, minmax(0, 1fr));
-    gap: 4px;
+    gap: 3px;
+    margin: 0 14px;
 }
 
-.symbol-keys button {
+#answerInputs .symbol-keys button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     width: 100%;
     min-width: 0;
-    height: 18px;
-    padding: 2px;
-    font-size: 15px;
+    height: 46px;
+    min-height: 46px;
+    padding: 4px 2px;
+
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    font-size: 17px;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: 0 1px 2px rgba(41, 70, 95, 0.08);
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
+/* 記号ボタン：ホバー・押下時 */
+#answerInputs .symbol-keys button:hover,
+#answerInputs .number-keys button:hover {
+    background-color: #eff6ff;
+    border-color: #9fc5eb;
+}
+
+#answerInputs .symbol-keys button:active,
+#answerInputs .number-keys button:active {
+    background-color: #dceeff;
+    border-color: #3985d7;
+}
+
+
+/*--- 数字ボタン ---*/
 .number-keys {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 4px;
+    gap: 6px;
+    margin: 0 14px;
 }
 
-.number-keys button {
+#answerInputs .number-keys button {
+    width: 100%;
     min-width: 0;
-    height: 18px;
-    padding: 3px;
+    height: 46px;
+    min-height: 46px;
+    padding: 4px 2px;
+
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
     font-size: 17px;
+    cursor: pointer;
+
+    box-shadow: 0 1px 2px rgba(41, 70, 95, 0.08);
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
+
+/*--- 共通ボタン設定 ---*/
 #answerInputs button {
     min-width: 0;
     min-height: 36px;
@@ -109,56 +225,78 @@
     cursor: pointer;
 }
 
+
+/*--- 下部の操作ボタン ---*/
 #buttonArea {
     display: flex;
     gap: 8px;
     flex-shrink: 0;
-    margin-top: 6px;
+    margin: 6px 14px 0;
 }
 
 #buttonArea button {
     flex: 1;
 }
 
-/* 1文字戻るボタン */
+/* 1文字戻る・選択欄消去 */
 #undoInputButton,
 #resetAnswersButton {
-    background-color: #FCE7E7;
-    color: #B42318;
-    border: 1px solid #E5A3A3;
+    flex: 1;
+    min-height: 42px;
+    padding: 8px 10px;
+
+    background-color: #dceeff;
+    color: #285d91;
+    border: 1px solid #bfdbfe;
     border-radius: 6px;
-    padding: 8px 14px;
+
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
+
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
+/* ホバー時 */
+#undoInputButton:hover,
+#resetAnswersButton:hover {
+    background-color: #c9e2fc;
+    border-color: #9fc5eb;
+}
+
+/* 押したとき */
 #undoInputButton:active,
 #resetAnswersButton:active {
-    background-color: #F3C4C4;
+    background-color: #b8d8f5;
+    border-color: #3985d7;
 }
 
+
+/*--- 解答入力欄 ---*/
 .answer-Inputs,
 .answer-Inputs2,
-.answer-select{
-  box-sizing: border-box;
-  min-height: 30px;
-  margin: 0 5px;
-  font-size: 15px;
+.answer-select {
+    box-sizing: border-box;
+    min-height: 30px;
+    margin: 0 5px;
+    font-size: 15px;
 }
 
-.answer-input{
-  width: 120px;
-  min-width: 40px;
-  max-width: 240px;
-  box-sizing: border-box;
+.answer-input {
+    width: 120px;
+    min-width: 40px;
+    max-width: 240px;
+    box-sizing: border-box;
 }
 
-.answer-select{
-  width: auto;
-  max-width: 100%;
+.answer-select {
+    width: auto;
+    max-width: 100%;
 }
 
+/* 選択中の入力欄 */
 .answer-input.input-selected,
-.answer-select.input-selected{
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+.answer-select.input-selected {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
