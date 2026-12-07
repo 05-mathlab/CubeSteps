@@ -1,0 +1,76 @@
+/*---問題---*/
+.question {
+    margin-bottom: 12px;
+    height: auto;
+    padding: 0;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    background-color: white;
+    overflow: hidden;
+}
+
+/* 問題欄が左側にある場合の、図との間隔 */
+.left > .question {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.question-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 20px;
+    background-color: #DCE8F3;
+    color: #29465F;
+}
+
+.question-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.question-heading h2 {
+  margin: 0;
+  color: #29465F;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.question-icon {
+    width: 32px;
+    height: 32px;
+    color: #36536F;
+    flex-shrink: 0;
+}
+
+.question-chooser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 16px;
+  margin-bottom: 0;
+}
+
+.question-chooser[hidden]{
+  display: none;
+}
+
+#questionSelector{
+  min-width: 120px;
+  padding: 6px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 15px;
+}
+
+/* 問題文の上下 */
+#questionText {
+  padding: 0 20px;
+  margin: 8px 0 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

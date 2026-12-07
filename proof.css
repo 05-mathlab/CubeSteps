@@ -1,0 +1,361 @@
+/*---証明欄---*/
+.proof-divider {
+    width: 100%;
+    border-top: 1px solid #d5dee8;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+/* 証明欄の待機表示 */
+.proof {
+    position: relative;
+}
+
+.proof-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.proof-loading-overlay[hidden] {
+    display: none;
+}
+
+.proof-loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.proof-loading-content p {
+    margin: 0;
+    font-weight: bold;
+    color: #334155;
+}
+
+.proof-loading-content span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 回転するインジケーター */
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #dbeafe;
+    border-top-color: #2684e8;
+    border-radius: 50%;
+    animation: loading-rotate 0.8s linear infinite;
+}
+
+@keyframes loading-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.proof {
+    height: calc(100vh - 80px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+
+    padding: 20px;
+    border: 1px solid #d5dee8;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(41, 70, 95, 0.06);
+}
+
+.proof-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 6px 16px;
+}
+
+.input-guide{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.input-guide.is-warning{
+  border-color:#f59e0b;
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+.prediction-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.prediction-line .answer-input {
+    height: 32px;
+    padding: 3px 8px;
+    border: 1.5px solid #9fc5eb;
+    border-radius: 6px;
+    background-color: #f2f8ff;
+    color: #29465F;
+    font-weight: 600;
+    text-align: center;
+}
+
+.proof-line {
+    margin-bottom: 24px;
+    line-height: 2.5;
+    color: #334155;
+}
+
+#midpointDefinitions .proof-line:not(:last-child) {
+  margin-bottom: 4px;
+}
+
+.midpoint-reference {
+    display: inline-block;
+    min-width: 1.2em;
+    padding: 0 3px;
+    color: #475569;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+}
+
+/* 中点がまだ設定されていない場合 */
+.midpoint-reference.is-pending {
+    border-bottom: 1px solid #94a3b8;
+}
+
+.midpoint-reference.is-pending {
+  text-align: center;
+}
+
+.clickable-proof-point.has-pending-midpoint,
+.clickable-proof-edge.has-pending-midpoint,
+.clickable-proof-face.has-pending-midpoint {
+  cursor: default;
+}
+
+/*---正誤判定・切断面---*/
+.answer-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.answer-actions[hidden] {
+    display: none;
+}
+
+#checkButton,
+#cuttingButton {
+  padding: 8px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background-color: #eaf4ff;
+  color: #3b79ba;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+#checkButton:hover:not(:disabled),
+#cuttingButton:hover:not(:disabled){
+  background-color: #dbeafe;
+}
+
+#checkButton:disabled,
+#cuttingButton:disabled{
+  background-color: #94a3b8;
+  color: white;
+  cursor: not-allowed;
+}
+
+#cuttingButton{
+  margin-left: 12px;
+}
+
+#cuttingButton[aria-pressed="true"]{
+  background-color: #bfdbfe;
+  box-shadow: 0 0 0 2px #93c5fd;
+}
+
+.answer-correct{
+  border: 2px solid #16a34a;
+  background-color: #f0fdf4;
+}
+
+.answer-incorrect{
+  border: 2px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+/* 形の予想欄：正誤判定 */
+.prediction-line .answer-input.answer-correct {
+    border: 2px solid #16a34a;
+    background-color: #f0fdf4;
+}
+
+.prediction-line .answer-input.answer-incorrect {
+    border: 2px solid #dc2626;
+    background-color: #fef2f2;
+}
+
+#resultMessage{
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.result-correct{
+  color: #15803d;
+}
+
+.result-incorrect{
+  color: #b91c1c;
+}
+
+/*---クリックできる点・辺・面---*/
+.clickable-proof-point,
+.clickable-proof-edge,
+.clickable-proof-face {
+    display: inline;
+    white-space: nowrap;
+    cursor: pointer;
+    color: #000000;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+    text-decoration-color: #2684E8;
+    text-decoration-thickness: 2px;
+}
+
+/* 設定済みの中点にも青い下線を表示 */
+.midpoint-reference:not(.is-pending) {
+    text-decoration: underline;
+    text-decoration-color: #2684E8;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.clickable-proof-point.selected,
+.clickable-proof-edge.selected,
+.clickable-proof-face.selected {
+    display: inline-block;
+    color: #1E4F78;
+    font-weight: inherit;
+    background-color: #DCEEFF;
+    border: 1px solid #B8D8F5;
+    border-radius: 4px;
+    padding: 1px 3px;
+    margin-bottom: 4px;
+}
+
+/*---証明欄のデザイン調整---*/
+.proof-line .answer-input,
+.proof-line .answer-select {
+    margin-inline: 4px;
+}
+
+/* 証明欄の入力欄 */
+.proof-line .answer-input:not(.answer-correct):not(.answer-incorrect),
+.proof-line .answer-select:not(.answer-correct):not(.answer-incorrect) {
+    padding: 4px 8px;
+    border: 1px solid #b8cfe5;
+    border-radius: 5px;
+    background-color: #f4f8fc;
+    color: #29465f;
+    font-size: 15px;
+}
+
+/* 入力欄にカーソルがあるとき */
+.proof-line .answer-input:focus,
+.proof-line .answer-select:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+    background-color: #ffffff;
+}
+
+.input-guide-container {
+    position: relative;
+}
+
+.input-guide-container .input-guide {
+    padding-right: 36px;
+}
+
+#closeInputGuideButton {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 21;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#closeInputGuideButton:hover {
+    color: #1e3a8a;
+}
+
+#openInputGuideButton:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: fit-content;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background-color: #f8fbff;
+    color: #3975ad;
+    cursor: pointer;
+    font-size: 13px;
+    gap: 6px;
+}
+
+#openInputGuideButton:hover {
+    background-color: #eff6ff;
+}
+
+.prediction-with-guide {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#predictionArea {
+    flex: 1;
+    min-width: 0;
+}
