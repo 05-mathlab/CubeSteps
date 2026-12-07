@@ -79,7 +79,12 @@ function insertPointName(name) {
 }
 
 function adjustInputWidth(input) {
-    const minWidth = 40;
+    const minWidth = input.classList.contains("prediction-answer-input")
+        ? 100
+        : input.classList.contains("proof-answer-input")
+            ? 32
+            : 40;
+
     const maxWidth = 240;
 
     const canvas = document.createElement("canvas");
@@ -105,7 +110,11 @@ function adjustInputWidth(input) {
         `${Math.min(maxWidth, Math.max(minWidth, requiredWidth))}px`;
 }
 
-function createAnswerControl(field) {
+function createAnswerControl(
+    field,
+    isProofInput = false,
+    isPredictionInput = false
+) {
     let control;
 
     if (field.type === "select") {
@@ -127,7 +136,13 @@ function createAnswerControl(field) {
     } else if (field.type === "input") {
         control = document.createElement("input");
         control.type = "text";
-        control.className = "answer-input";
+
+        control.className = isProofInput
+            ? "answer-input proof-answer-input"
+            : isPredictionInput
+                ? "answer-input prediction-answer-input"
+                : "answer-input";
+
         control.placeholder = field.placeholder || "";
         control.autocomplete = "off";
         adjustInputWidth(control);
@@ -330,7 +345,7 @@ function appendProofPart(lineElement, part) {
     }
 
     if (part.type === "input" || part.type === "select") {
-        lineElement.appendChild(createAnswerControl(part));
+        lineElement.appendChild(createAnswerControl(part, true));
         return;
     }
 
@@ -467,7 +482,7 @@ function renderQuestion(questionNumber) {
 
     predictionLine.append(
         predictionLabel,
-        createAnswerControl(question.prediction)
+        createAnswerControl(question.prediction, false, true)
     );
     predictionArea.appendChild(predictionLine);
 

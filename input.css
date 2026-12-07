@@ -283,7 +283,7 @@
 }
 
 .answer-input {
-    width: 120px;
+    width: 50px;
     min-width: 40px;
     max-width: 240px;
     box-sizing: border-box;
@@ -299,4 +299,11 @@
 .answer-select.input-selected {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
+}
+
+/* 切断面の形の入力欄 */
+#predictionArea .answer-input {
+    width: 110px !important;
+    min-width: 110px;
+    box-sizing: border-box;
 }

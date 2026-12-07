@@ -352,3 +352,8 @@
     flex: 1;
     min-width: 0;
 }
+
+/* 証明文中の回答欄だけ最小幅を小さくする */
+.answer-input.proof-answer-input {
+    min-width: 32px;
+}
