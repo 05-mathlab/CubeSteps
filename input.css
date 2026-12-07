@@ -37,15 +37,12 @@
     transform: rotate(180deg);
 }
 
-.input-key-panel #answerInputs {
-  margin-top: 8px;
-}
-
 #answerInputs {
     display: flex;
     flex-direction: column;
     gap: 6px;
     flex-shrink: 0;
+    margin-top: 8px;
 }
 
 /* 記号・数字タブ */

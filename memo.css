@@ -26,7 +26,7 @@
     z-index: 1001;
     padding: 12px 8px;
     border: 1px solid #ccc;
-    border-radius: 6px 6px 6px 6px;
+    border-radius: 6px;
     background: rgba(255, 255, 255, 0.85);
     cursor: pointer;
 }
@@ -45,7 +45,6 @@
     pointer-events: none;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
-
 }
 
 .memo-tools {
@@ -97,18 +96,6 @@
 
 .memo-panel.is-open {
     transform: translateX(0);
-}
-
-/* ペンボタン */
-.memo-switch {
-    position: relative;
-    display: flex;
-    width: 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    pointer-events: auto;
 }
 
 /* チェックボックス本体 */
@@ -177,13 +164,16 @@
 }
 
 .memo-switch {
-    display: inline-flex;
+    position: relative;
+    display: flex;
+    width: 36px;
+    height: 36px;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 14px;
     pointer-events: auto;
-    position: relative;
+    font-size: 14px;
     z-index: 2;
 }
 

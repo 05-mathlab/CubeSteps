@@ -28,24 +28,6 @@ body{
   min-width: 0;
 }
 
-@media (max-width: 1200px){
-  #questionText {
-    padding: 0 12px;
-    font-size: 14px;
-  }
-
-  .question-heading {
-    padding: 10px 12px;
-  }
-
-  .question-chooser {
-    flex-wrap: wrap;
-    margin-left: 0;
-    gap: 6px;
-    font-size: 14px;
-  }
-}
-
 @media (max-width: 900px){
   .container{
     flex-direction: column;
@@ -108,21 +90,5 @@ body{
     height: 100%;
     min-height: 0;
   }
-}
-
-#backToStartButton {
-    margin-left: 0;
-    padding: 8px 16px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background-color: #fff;
-    color: #333;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-#backToStartButton:hover {
-    background-color: #eee;
 }
 
