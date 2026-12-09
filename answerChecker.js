@@ -45,6 +45,8 @@ function isCurrentQuestionSolved() {
 
 function updateCuttingButtonState() {
     const isUnlocked = isCurrentQuestionSolved();
+    checkButton.hidden = isUnlocked;
+    backToRecordButton.hidden = !isUnlocked;
     cuttingButton.hidden = !isUnlocked;
     cuttingButton.disabled =
         !isUnlocked || cutAnimation.getState().status === "empty";
@@ -196,6 +198,11 @@ function updateCheckButtonState() {
         answerIds.every(id => uniqueFieldIds.has(id));
 
     checkButton.disabled = !isReady;
+    // 問題を切り替えた直後は、復元した解答も含めて再判定できるようにする。
+    if (!fields.every(field => field.classList.contains("answer-correct"))) {
+        solvedQuestionNumbers.delete(currentQuestion.number);
+    }
+    updateCuttingButtonState();
 
     if (!isReady) {
         resultMessage.textContent =
@@ -235,8 +242,6 @@ function checkCurrentAnswers() {
 
     const midpointsDisplayed = areRequiredMidpointsDisplayed();
     solvedQuestionNumbers.delete(currentQuestion.number);
-    // 判定のたびに、いったんボタンを非表示にする
-    backToRecordButton.hidden = true;
 
     if (allCorrect && midpointsDisplayed) {
         solvedQuestionNumbers.add(currentQuestion.number);
@@ -244,9 +249,6 @@ function checkCurrentAnswers() {
         resultMessage.className = "result-correct";
 
         saveCurrentQuestionProgress(true);
-
-        // 問題一覧へ戻るボタンを表示
-        backToRecordButton.hidden = false;
 
     } else if (allCorrect) {
         resultMessage.textContent = MISSING_MIDPOINT_DISPLAY_MESSAGE;
@@ -263,6 +265,14 @@ function checkCurrentAnswers() {
 function clearFieldFeedback(event) {
     if (!event.target.matches("[data-answer-id]")) {
         return;
+    }
+
+    // 正解後に解答が変わったら、切断面を閉じて判定ボタンに戻す。
+    if (currentQuestion && solvedQuestionNumbers.delete(currentQuestion.number)) {
+        if (cuttingButton.getAttribute("aria-pressed") === "true") {
+            setCuttingVisible(false);
+        }
+        updateCuttingButtonState();
     }
 
     event.target.classList.remove(
