@@ -78,31 +78,29 @@ function insertPointName(name) {
     showInputGuide(ACTIVE_INPUT_GUIDE);
 }
 
+// 対応ブラウザでは CSS が入力値・選択肢・文字サイズの変化を追跡する。
+const useNativeFieldSizing = CSS.supports("field-sizing", "content");
+const widthContext = document.createElement("canvas").getContext("2d");
+
 function adjustInputWidth(input) {
-    const minWidth = 40;
-    const maxWidth = 240;
-
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-
+    if (useNativeFieldSizing || !proofLinesArea.contains(input)) return;
     const style = getComputedStyle(input);
-    context.font = style.font;
+    widthContext.font = style.font;
+    const isSelect = input.tagName === "SELECT";
+    const text = isSelect ? input.selectedOptions[0]?.textContent : input.value;
+    const textWidth = widthContext.measureText(text || "").width;
+    const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const border = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+    const extra = isSelect ? 26 : 4;
+    input.style.width = Math.ceil(textWidth + padding + border + extra) + "px";
+}
 
-    const text = input.value || input.placeholder;
-    const textWidth = context.measureText(text).width;
+function resizeProofFields() {
+    proofLinesArea.querySelectorAll("[data-answer-id]").forEach(adjustInputWidth);
+}
 
-    const padding =
-        parseFloat(style.paddingLeft) +
-        parseFloat(style.paddingRight);
-
-    const border =
-        parseFloat(style.borderLeftWidth) +
-        parseFloat(style.borderRightWidth);
-
-    const requiredWidth = textWidth + padding + border + 4;
-
-    input.style.width =
-        `${Math.min(maxWidth, Math.max(minWidth, requiredWidth))}px`;
+if (!useNativeFieldSizing) {
+    window.addEventListener("resize", resizeProofFields);
 }
 
 function createAnswerControl(field) {
@@ -132,7 +130,6 @@ function createAnswerControl(field) {
 
         control.placeholder = field.placeholder || "";
         control.autocomplete = "off";
-        adjustInputWidth(control);
     } else {
         throw new Error(`未対応の入力形式です: ${field.type}`);
     }
@@ -185,6 +182,22 @@ function updateMidpointReference(reference) {
     reference.title = isVisible ? "" : "中点を設定すると点名が表示されます。";
 }
 
+// 日本語の続く箇所だけを区切り、点名・式・記号には字間を加えない。
+function appendSpacedText(parent, text) {
+    const parts = text.split(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]{2,})/u);
+    parts.forEach((part, i) => {
+        if (!part) return;
+        if (i % 2 === 0) {
+            parent.append(part);
+            return;
+        }
+        const span = document.createElement("span");
+        span.className = "japanese-text";
+        span.textContent = part;
+        parent.appendChild(span);
+    });
+}
+
 function appendProofText(element, text) {
     // P_③などの補助点名はひとまとまりとして扱い、中点Pと混同しない。
     const pattern = /[A-Z](?:_[①-⑳])?/g;
@@ -195,11 +208,11 @@ function appendProofText(element, text) {
         const name = match[0];
         if (!midpointStatesByName.has(name) || initialPoints.includes(name)) continue;
 
-        element.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        appendSpacedText(element, text.slice(lastIndex, match.index));
         element.appendChild(createMidpointReference(name));
         lastIndex = match.index + name.length;
     }
-    element.appendChild(document.createTextNode(text.slice(lastIndex)));
+    appendSpacedText(element, text.slice(lastIndex));
 }
 
 function updateMidpointReferences() {
@@ -362,9 +375,8 @@ function updateAnswerReferences(event) {
                 reference.dataset.sourceAnswerId ===
                 answerId
             ) {
-                reference.textContent =
-                    value ||
-                    reference.dataset.placeholder;
+                reference.replaceChildren();
+                appendSpacedText(reference, value || reference.dataset.placeholder);
                 const edge = reference.closest(".clickable-proof-edge");
                 if (edge?.classList.contains("selected")) {
                     edge.classList.remove("selected");
@@ -425,9 +437,7 @@ function renderQuestionText(text) {
         if (/^[A-Z]$/.test(part) && isPoint) {
             appendProofPart(questionText, proofPoint(part));
         } else {
-            questionText.appendChild(
-                document.createTextNode(part)
-            );
+            appendSpacedText(questionText, part);
         }
     });
 }
@@ -485,6 +495,7 @@ function renderQuestion(questionNumber) {
     });
     updateMidpointReferences();
     restoreCurrentQuestionProgress();
+    if (!useNativeFieldSizing) resizeProofFields();
 
     resultMessage.textContent = "";
     resultMessage.className = "";
@@ -660,7 +671,6 @@ function resetAnswers() {
         field.selectedIndex = 0;
     } else {
         field.value = "";
-        adjustInputWidth(field);
     }
 
     field.dispatchEvent(
@@ -704,12 +714,15 @@ proofLinesArea.addEventListener("focusin", rememberSelectedInput);
         updateAnswerReferences
     );
 
-    area.addEventListener("input", event => {
-        if (event.target.matches("input.answer-input")) {
-            adjustInputWidth(event.target);
-        }
-    });
 });
+
+if (!useNativeFieldSizing) {
+    const resizeField = event => {
+        if (event.target.matches("[data-answer-id]")) adjustInputWidth(event.target);
+    };
+    proofLinesArea.addEventListener("input", resizeField);
+    proofLinesArea.addEventListener("change", resizeField);
+}
 
 checkButton.addEventListener("click", checkCurrentAnswers);
 

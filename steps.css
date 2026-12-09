@@ -1,7 +1,7 @@
 /* CubeSteps 解答欄。既存の proof.css、input.css より後に読み込む。 */
 .question-page .proof {
-    --step-blue: #125bea;
-    --step-ink: #1c3045;
+    --step-blue: #3b79ba;
+    --step-ink: #29465f;
     --button-width: 136px;
     --rail-x: 12px;
     --rail-width: 3px;
@@ -9,12 +9,14 @@
     --indent: calc(var(--rail-x) + 22px);
     --step-height: 36px;
     --action-gap: 14px;
-    --field-border: #8dbcf6;
+    --field-border: #9fc5eb;
     --step-size: clamp(17px, 1.3vw, 19px);
     padding: clamp(14px, 1.5vw, 24px);
     padding-left: 14px;
     color: var(--step-ink);
-    font-family: "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+    font-family: inherit;
+    border-color: #ccc;
+    box-shadow: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, max-content) auto;
@@ -30,6 +32,12 @@
 }
 .proof-content .input-guide-container { margin-right: 10px; }
 .proof-content .input-guide { margin: 0 0 18px; }
+.proof-content .input-guide:not(.is-warning) {
+    color: #64748b;
+    background: #f3f4f6;
+    border-color: #b6bec8;
+}
+.question-page .japanese-text { letter-spacing: .06em; }
 .answer-steps {
     position: relative;
     padding: 0 14px 0 var(--indent);
@@ -102,14 +110,14 @@
     font-size: var(--step-size);
 }
 .answer-steps .proof-line {
-    color: var(--step-ink);
+    color: #000;
     font-size: var(--step-size);
     font-weight: 400;
     line-height: 2.35;
     margin: 0 0 1em;
 }
 .answer-steps #proofLines .proof-line:last-child { margin-bottom: 0; }
-.answer-steps .proof-line :is(.answer-input, .answer-select) {
+.proof .answer-steps .proof-line :is(.answer-input, .answer-select) {
     display: inline-block;
     margin-inline: 4px;
     max-width: calc(100% - 8px);
@@ -120,7 +128,20 @@
     vertical-align: middle;
     box-sizing: border-box;
 }
-.answer-steps .proof-line input.answer-input { min-width: 68px; }
+/* 未入力のときだけ元の幅を保ち、入力後は解答に合わせて伸縮する。 */
+.proof .answer-steps .proof-line input.answer-input {
+    min-width: 36px;
+    padding-inline: 11px;
+}
+.proof .answer-steps .proof-line input.answer-input:placeholder-shown {
+    min-width: 68px;
+}
+@supports (field-sizing: content) {
+    .answer-steps .proof-line :is(input.answer-input, select.answer-select) {
+        field-sizing: content;
+        width: auto;
+    }
+}
 .answer-steps :is(.prediction-line, .proof-line) :is(.answer-input, .answer-select):not(.answer-correct):not(.answer-incorrect) {
     color: var(--step-ink);
     background-color: white;
@@ -168,16 +189,16 @@
     border-radius: 6px;
 }
 .proof :is(#checkButton, #cuttingButton):not(:disabled) {
-    border: 1px solid var(--step-blue);
-    background: var(--step-blue);
-    color: #fff;
+    border: 1px solid #2563eb;
+    background: #eaf4ff;
+    color: var(--step-blue);
     font-size: 17px;
     font-weight: 700;
     padding-inline: 3px;
 }
 .proof #cuttingButton:not(:disabled) { font-size: 14px; }
-.proof :is(#checkButton, #cuttingButton):hover:not(:disabled),
-.proof #cuttingButton[aria-pressed="true"]:not(:disabled) { background: #0847c7; }
+.proof :is(#checkButton, #cuttingButton):hover:not(:disabled) { background: #dbeafe; }
+.proof #cuttingButton[aria-pressed="true"]:not(:disabled) { background: #bfdbfe; }
 .proof #resultMessage { margin: 0; line-height: 1.5; min-width: 0; }
 .proof #resultMessage:empty { display: none; }
 .proof .input-key-panel:not([open]) {

@@ -13,6 +13,43 @@ let progressSaveTimer = null;
 const pendingSaves = new Map();
 const savesInFlight = new Set();
 
+// 設定した線分だけを問題別に記録する。切断面の表示で一時的に現れた点は含めない。
+const midpointDrafts = new Map();
+
+function midpointStorageKey(number) {
+    return `CubeSteps:midpoints:${JSON.stringify([progressParticipantId, number])}`;
+}
+
+function rememberMidpointChanges() {
+    const number = currentQuestion.number;
+    const edges = [...addedMidpointLines.keys()];
+    midpointDrafts.set(number, edges);
+    try {
+        sessionStorage.setItem(midpointStorageKey(number), JSON.stringify(edges));
+    } catch {
+        // ブラウザの保存領域が使えないときも、問題間の移動では保持する。
+    }
+    if (progressParticipantId) scheduleProgressSave();
+}
+
+function readMidpointEdges(number, savedEdges) {
+    if (midpointDrafts.has(number)) return midpointDrafts.get(number);
+    try {
+        const key = midpointStorageKey(number);
+        const draft = JSON.parse(sessionStorage.getItem(key));
+        if (Array.isArray(draft)) {
+            // 送信済みの内容をサーバーで確認できたら、タブ内の控えは不要。
+            if (progressParticipantId && JSON.stringify(draft) === JSON.stringify(savedEdges)) {
+                sessionStorage.removeItem(key);
+            }
+            return draft;
+        }
+    } catch {
+        // 古い形式や壊れた控えは無視する。
+    }
+    return Array.isArray(savedEdges) ? savedEdges : [];
+}
+
 // 保存状態の表示
 const progressSaveStatus = document.getElementById("progressSaveStatus");
 const manualSaveButton = document.getElementById("manualSaveButton");
@@ -44,7 +81,7 @@ async function initializeProgress() {
 }
 
 /**
- * 現在の問題の解答欄を保存する
+ * 現在の問題の解答欄と中点を保存する
  */
 function saveCurrentQuestionProgress(isCleared = false) {
     if (!lastFieldValues) return;
@@ -53,7 +90,8 @@ function saveCurrentQuestionProgress(isCleared = false) {
     const questionNumber = currentQuestion.number;
     const saved = progressByQuestion.get(questionNumber);
     const answers = { ...saved?.state?.answers };
-    let hasEdits = false;
+    const midpointEdges = [...addedMidpointLines.keys()];
+    let hasEdits = JSON.stringify(midpointEdges) !== JSON.stringify(saved?.state?.midpointEdges ?? []);
 
     getRenderedAnswerFields().forEach(field => {
         const id = field.dataset.answerId;
@@ -68,7 +106,7 @@ function saveCurrentQuestionProgress(isCleared = false) {
     });
 
     if (hasEdits || isCleared) {
-        const state = { ...saved?.state, answers };
+        const state = { ...saved?.state, answers, midpointEdges };
 
         progressByQuestion.set(questionNumber, {
             ...saved,
@@ -86,9 +124,6 @@ function saveCurrentQuestionProgress(isCleared = false) {
     sendPendingProgress(questionNumber);
 }
 
-/**
- * 現在の問題の解答欄を保存する
- */
 // 同じ問題の送信順を保ち、通信中に編集された場合は最新の状態を続けて送る。
 async function sendPendingProgress(questionNumber) {
     if (!pendingSaves.has(questionNumber) || savesInFlight.has(questionNumber)) return;
@@ -131,14 +166,18 @@ window.addEventListener("online", () => {
 });
 
 /**
- * 保存済みの解答欄を復元する
+ * 解答欄と中点を復元する。ゲストは同じタブ内の中点のみ復元する。
  */
 function restoreCurrentQuestionProgress() {
-    if (!progressParticipantId || !currentQuestion) return;
-
-    const answers = progressByQuestion.get(currentQuestion.number)?.state?.answers || {};
-    const restoredValues = {};
+    if (!currentQuestion) return;
     lastFieldValues = null;
+    const number = currentQuestion.number;
+    const state = progressByQuestion.get(number)?.state;
+    restoreMidpointEdges(readMidpointEdges(number, state?.midpointEdges));
+    if (!progressParticipantId) return;
+
+    const answers = state?.answers || {};
+    const restoredValues = {};
     getRenderedAnswerFields().forEach(field => {
         const answerId = field.dataset.answerId;
 
@@ -192,7 +231,7 @@ document.addEventListener("change", event => {
 });
 
 // 手動保存ボタン
-manualSaveButton.addEventListener("click", () => {
+manualSaveButton?.addEventListener("click", () => {
     if (!progressParticipantId) {
         updateProgressSaveStatus("参加者IDがありません");
         return;

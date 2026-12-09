@@ -586,40 +586,41 @@ function createMiddlePoint(firstPoint, secondPoint) {
         return false;
     }
 
-    // 点の重複とは別に線分を管理し、同じ中点を共有する対角線も引けるようにする。
-    if (!addedMidpointLines.has(edgeKey)) {
-        addedMidpointLines.set(edgeKey, createEdgeLine(firstPoint.name, secondPoint.name));
-    }
-
-    if (isMidpointDisplayed(midpointState.name)) {
-        midpointState.created = true;
-        // 切断面と一緒に表示された点も、手動で設定した後はその状態を保持する。
-        if (!getInitialPointNames(currentQuestion).includes(midpointState.name) &&
-            !addedMidpointDefinitions.has(midpointState.name)) {
-            addedMidpointDefinitions.set(midpointState.name, {
-                segmentName: edgeKey.replace("-", ""),
-                pointName: midpointState.name
-            });
-        }
+    const wasDisplayed = isMidpointDisplayed(midpointState.name);
+    if (addMidpointEdge(edgeKey)) {
         renderMidpointDefinitions();
-        setMiddlePointMessage(
-            `中点${midpointState.name}はすでに表示されています。`
-        );
-        return true;
+        rememberMidpointChanges();
     }
 
-    showMidpointState(midpointState);
-    addedMidpointDefinitions.set(midpointState.name, {
-        segmentName: edgeKey.replace("-", ""),
-        pointName: midpointState.name
-    });
-    renderMidpointDefinitions();
-
-    setMiddlePointMessage(
-        `点${firstPoint.name}と点${secondPoint.name}の中点${midpointState.name}を表示しました。`
+    setMiddlePointMessage(wasDisplayed
+        ? `中点${midpointState.name}はすでに表示されています。`
+        : `点${firstPoint.name}と点${secondPoint.name}の中点${midpointState.name}を表示しました。`
     );
-
     return true;
+}
+
+// 手動設定と復元で同じ図を作る。中心Oを共有する対角線も1本ずつ保持する。
+function addMidpointEdge(edgeKey) {
+    const state = midpointStates.get(edgeKey);
+    if (!state || addedMidpointLines.has(edgeKey)) return false;
+
+    const [start, end] = edgeKey.split("-");
+    addedMidpointLines.set(edgeKey, createEdgeLine(start, end));
+    showMidpointState(state);
+    if (!getInitialPointNames(currentQuestion).includes(state.name) &&
+        !addedMidpointDefinitions.has(state.name)) {
+        addedMidpointDefinitions.set(state.name, {
+            segmentName: start + end,
+            pointName: state.name
+        });
+    }
+    return true;
+}
+
+function restoreMidpointEdges(edgeKeys) {
+    if (!Array.isArray(edgeKeys)) return;
+    edgeKeys.forEach(addMidpointEdge);
+    renderMidpointDefinitions();
 }
 
 function resetMidpointsForQuestion(question) {
@@ -1013,8 +1014,10 @@ function clearAddedElements() {
         line.material.dispose();
     });
 
+    const hadMidpoints = addedMidpointLines.size > 0;
     addedMidpointLines.clear();
     addedMidpointDefinitions.clear();
+    if (hadMidpoints) rememberMidpointChanges();
     renderMidpointDefinitions();
 
     // 自分で追加した補助線を削除する
