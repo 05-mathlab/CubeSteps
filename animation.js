@@ -367,6 +367,7 @@
             });
 
             this.movingPlane = new THREE.Mesh(geometry, material);
+            this.movingPlane.visible = false;
             this.movingPlane.name = "cutting-plane";
             this.movingPlane.renderOrder = 1;
             this.movingPlane.quaternion.setFromUnitVectors(
@@ -407,7 +408,7 @@
                 side: THREE.DoubleSide,
                 transparent: true,
                 opacity: 0,
-                depthWrite: false,
+                depthWrite: true,
                 polygonOffset: true,
                 polygonOffsetFactor: -1
             });

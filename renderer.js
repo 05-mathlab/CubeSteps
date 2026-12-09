@@ -513,7 +513,17 @@ function initializeQuestionSelector() {
         return;
     }
 
+    // 学習記録から指定された問題番号を取得
+    const selectedQuestionNumber =
+        sessionStorage.getItem("selectedQuestionNumber");
+
+    // 一度使用した指定番号は削除
+    sessionStorage.removeItem("selectedQuestionNumber");
+
+    // 表示する問題を決定
     const initialQuestion = readyQuestions.find(
+        question => question.number === Number(selectedQuestionNumber)
+    ) || readyQuestions.find(
         question => question.number === initialQuestionNumber
     ) || readyQuestions[0];
 

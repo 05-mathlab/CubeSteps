@@ -6,6 +6,7 @@
     <title>学習記録 | CubeSteps</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
     <link rel="stylesheet" href="record.css">
 </head>
 <body>
@@ -24,7 +25,6 @@
         <div class="site-brand">
             <img src="logo.png" alt="CubeStepsのロゴ" class="site-logo">
         </div>
-
         <div id="participantIdDisplay" class="participant-id"></div>
     </header>
 
@@ -113,7 +113,6 @@
 
     <script>
         window.participantId = sessionStorage.getItem("participantId") || "";
-
         document.getElementById("participantIdDisplay").textContent =
             window.participantId
                 ? "参加者ID：" + window.participantId

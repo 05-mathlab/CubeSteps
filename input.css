@@ -307,3 +307,20 @@
     min-width: 110px;
     box-sizing: border-box;
 }
+
+/* ×印 */
+.close-input-panel {
+    display: none;
+    margin-left: auto;
+    padding: 0 2px;
+
+    color: #94a3b8;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* パネルを開いているときだけ表示 */
+.input-key-panel[open] .close-input-panel {
+    display: block;
+}
+

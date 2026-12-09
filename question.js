@@ -93,8 +93,7 @@ window.questionAppData = {
                 {
                     parts: [
                         proofText("切断面は"),
-                        proofFace("A", "C", "F"),
-                        proofText("であり、「"),
+                        proofText("「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -167,9 +166,8 @@ window.questionAppData = {
                     parts: [
                         proofText("合同な図形において対応する辺の長さは等しいので、"),
                         proofInput("blank7"),
-                        proofText("。切断面は"),
-                        proofFace("I","J","F"),
-                        proofText("で2辺が等しい。したがって、切断面は「"),
+                        proofText("。"),
+                        proofText("したがって、切断面は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -252,9 +250,8 @@ window.questionAppData = {
                         proofInput("blank6"),
                         proofText("="),
                         proofInput("blank7"),
-                        proofText("。切断面は"),
-                        proofFace("I","J","S"),
-                        proofText("で3辺が等しい。したがって、切断面は「"),
+                        proofText("。"),
+                        proofText("したがって、切断面は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -343,7 +340,9 @@ window.questionAppData = {
                         proofInput("blank5"),
                         proofText("∥"),
                         proofInput("blank6"),
-                        proofText("となる。したがって、切断面の四角形LKGEは「"),
+                        proofText("となる。したがって、切断面の四角形"),
+                        proofFace("L","K","G","E"),
+                        proofText("は「"),
                         proofAnswerReference("blank1"),
                         proofText("」である。")
                     ]
@@ -476,7 +475,7 @@ window.questionAppData = {
             title: "問題6",
             text: "この立方体を3点D、M、Nを通る平面で切るとき、切断面の形を答えなさい。また、その理由を右の空欄を埋めて説明しなさい。",
             cuttingPoints: ["D", "M", "N"],
-            figureGuide: "証明中の点名V・W・P_③・P_④を押すと、補助点と必要な延長線を表示できます。",
+            figureGuide: "証明中の点名V・W・X・Yを押すと、補助点と必要な延長線を表示できます。",
             auxiliaryPoints: [
                 {
                     name: "V",
@@ -491,14 +490,14 @@ window.questionAppData = {
                     constructionSegments: [["M", "W"], ["H", "W"]]
                 },
                 {
-                    name: "P_③",
+                    name: "X",
                     onLine: ["A", "E"],
                     fraction: 2 / 3,
                     requires: ["V"],
                     constructionSegments: [["D", "V"]]
                 },
                 {
-                    name: "P_④",
+                    name: "Y",
                     onLine: ["C", "G"],
                     fraction: 2 / 3,
                     requires: ["W"],
@@ -552,13 +551,13 @@ window.questionAppData = {
                         proofText("と"),
                         proofEdge("A","E"),
                         proofText("の交点を"),
-                        proofPoint("P_③"),
+                        proofPoint("X"),
                         proofText("、"),
                         proofEdge("D","W"),
                         proofText("と"),
                         proofInput("blank2"),
                         proofText("の交点を"),
-                        proofPoint("P_④"),
+                        proofPoint("Y"),
                         proofText("とする。")
                     ]
                 },
@@ -566,26 +565,26 @@ window.questionAppData = {
                     parts: [
                         proofPoint("D"),
                         proofText("、"),
-                        proofPoint("P_③"),
+                        proofPoint("X"),
                         proofText("、"),
                         proofPoint("M"),
                         proofText("、"),
                         proofPoint("N"),
                         proofText("、"),
-                        proofPoint("P_④"),
+                        proofPoint("Y"),
                         proofText("、"),
                         proofPoint("D"),
                         proofText("はそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
-                        proofEdge("D","P_③"),
+                        proofEdge("D","X"),
                         proofText("、"),
-                        proofPoint("P_③"),
+                        proofPoint("X"),
                         proofInput("blank3"),
                         proofText("、"),
                         proofInput("blank4"),
                         proofText("、"),
-                        proofEdge("N","P_④"),
+                        proofEdge("N","Y"),
                         proofText("、"),
-                        proofEdge("D","P_④"),
+                        proofEdge("D","Y"),
                         proofText("で囲まれた「"),
                         proofAnswerReference("blank1"),
                         proofText("」となる。")
@@ -1165,7 +1164,6 @@ window.questionAppData = {
                         proofText("だから四角形"),
                         proofFace("M","F","C","K"),
                         proofText("も平行四辺形で、"),
-                        proofEdge("L","K"),
                         proofEdge("K","M"),
                         proofText("∥"),
                         proofEdge("F","C"),

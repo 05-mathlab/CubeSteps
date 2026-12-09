@@ -24,6 +24,7 @@ async function displayLearningRecords() {
         readyQuestions.forEach(question => {
             const card = document.createElement("div");
             card.className = "record-question-card";
+            card.style.cursor = "pointer";
 
             // 保存された進捗を取得
             const saved = progressByQuestion.get(question.number);
@@ -49,6 +50,16 @@ async function displayLearningRecords() {
 
             card.appendChild(number);
             card.appendChild(star);
+
+            // クリックした問題番号を保存して、問題画面へ移動
+            card.addEventListener("click", () => {
+                sessionStorage.setItem(
+                    "selectedQuestionNumber",
+                    String(question.number)
+                );
+
+                window.location.href = "index.html";
+            });
 
             recordQuestionList.appendChild(card);
         });

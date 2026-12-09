@@ -860,7 +860,7 @@ function createAddedSegment(startPosition, endPosition, color = 0x000000, radius
     const material = new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        depthTest: false,
+        depthTest: true,
         depthWrite: false
     });
     const line = new THREE.Mesh(geometry, material);

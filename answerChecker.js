@@ -1,5 +1,7 @@
 const checkButton = document.getElementById("checkButton");
 const resultMessage = document.getElementById("resultMessage");
+const backToRecordButton =
+    document.getElementById("backToRecordButton");
 
 // 直近の判定結果を保持し、必要な中点が表示されなくなった場合は解除する。
 const solvedQuestionNumbers = new Set();
@@ -233,6 +235,8 @@ function checkCurrentAnswers() {
 
     const midpointsDisplayed = areRequiredMidpointsDisplayed();
     solvedQuestionNumbers.delete(currentQuestion.number);
+    // 判定のたびに、いったんボタンを非表示にする
+    backToRecordButton.hidden = true;
 
     if (allCorrect && midpointsDisplayed) {
         solvedQuestionNumbers.add(currentQuestion.number);
@@ -240,6 +244,10 @@ function checkCurrentAnswers() {
         resultMessage.className = "result-correct";
 
         saveCurrentQuestionProgress(true);
+
+        // 問題一覧へ戻るボタンを表示
+        backToRecordButton.hidden = false;
+
     } else if (allCorrect) {
         resultMessage.textContent = MISSING_MIDPOINT_DISPLAY_MESSAGE;
         resultMessage.className = "result-incorrect";
@@ -286,4 +294,9 @@ numberTabButton.addEventListener("click", () => {
 
     symbolTabButton.classList.remove("active");
     numberTabButton.classList.add("active");
+});
+
+// 問題一覧へ戻る
+backToRecordButton.addEventListener("click", () => {
+    window.location.href = "record.html";
 });

@@ -155,9 +155,9 @@ surveyForm.addEventListener("submit", async (event) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const result = await response.json();
         if (result?.result === "success") {
-            alert("回答を保存しました。");
+            alert("回答を送信しました。ご協力ありがとうございました。");
         } else if (result?.result === "error") {
-            alert("回答を保存できませんでした。入力内容はこの画面に残っています。担当者にお知らせください。");
+            alert("回答を送信できませんでした。入力内容はこの画面に残っています。担当者にお知らせください。");
         } else {
             throw new Error("保存結果を示す応答がありません。");
         }

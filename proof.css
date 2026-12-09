@@ -164,7 +164,8 @@
 }
 
 #checkButton,
-#cuttingButton {
+#cuttingButton,
+#backToRecordButton {
   padding: 8px 16px;
   border: 1px solid #2563eb;
   border-radius: 6px;
@@ -177,12 +178,14 @@
 }
 
 #checkButton:hover:not(:disabled),
-#cuttingButton:hover:not(:disabled){
+#cuttingButton:hover:not(:disabled),
+#backToRecordButton:hover:not(:disabled){
   background-color: #dbeafe;
 }
 
 #checkButton:disabled,
-#cuttingButton:disabled{
+#cuttingButton:disabled,
+#backToRecordButton:disabled{
   background-color: #94a3b8;
   color: white;
   cursor: not-allowed;
@@ -356,4 +359,11 @@
 /* 証明文中の回答欄だけ最小幅を小さくする */
 .answer-input.proof-answer-input {
     min-width: 32px;
+}
+
+/* 自動入力された点名の余白をなくす */
+.midpoint-reference:not(.is-pending) {
+    display: inline;
+    min-width: 0;
+    padding: 0;
 }
