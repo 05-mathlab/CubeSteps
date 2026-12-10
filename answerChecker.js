@@ -310,5 +310,5 @@ numberTabButton.addEventListener("click", () => {
 
 // 問題一覧へ戻る
 backToRecordButton.addEventListener("click", () => {
-    window.location.href = "record.html";
+    openLearningRecord();
 });

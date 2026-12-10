@@ -11,7 +11,7 @@ let progressByQuestion = new Map();
 let lastFieldValues = null;
 let progressSaveTimer = null;
 const pendingSaves = new Map();
-const savesInFlight = new Set();
+const savesInFlight = new Map();
 
 // 設定した線分だけを問題別に記録する。切断面の表示で一時的に現れた点は含めない。
 const midpointDrafts = new Map();
@@ -20,34 +20,65 @@ function midpointStorageKey(number) {
     return `CubeSteps:midpoints:${JSON.stringify([progressParticipantId, number])}`;
 }
 
-function rememberMidpointChanges() {
-    const number = currentQuestion.number;
-    const edges = [...addedMidpointLines.keys()];
-    midpointDrafts.set(number, edges);
+function readStoredMidpoints(storageName, key) {
     try {
-        sessionStorage.setItem(midpointStorageKey(number), JSON.stringify(edges));
+        return JSON.parse(window[storageName].getItem(key));
     } catch {
-        // ブラウザの保存領域が使えないときも、問題間の移動では保持する。
+        return null;
     }
+}
+
+function storeMidpointEdges(number, edges, pending = true) {
+    const key = midpointStorageKey(number);
+    if (progressParticipantId) {
+        try {
+            localStorage.setItem(key, JSON.stringify({ edges, pending }));
+            sessionStorage.removeItem(key);
+            midpointDrafts.delete(number);
+            return;
+        } catch {
+            // ブラウザに保存できない場合はタブ内の控えを使う。
+        }
+    }
+    try {
+        sessionStorage.setItem(key, JSON.stringify(edges));
+        midpointDrafts.delete(number);
+    } catch {
+        midpointDrafts.set(number, edges);
+    }
+}
+
+function rememberMidpointChanges() {
+    storeMidpointEdges(currentQuestion.number, [...addedMidpointLines.keys()]);
     if (progressParticipantId) scheduleProgressSave();
 }
 
 function readMidpointEdges(number, savedEdges) {
     if (midpointDrafts.has(number)) return midpointDrafts.get(number);
-    try {
-        const key = midpointStorageKey(number);
-        const draft = JSON.parse(sessionStorage.getItem(key));
-        if (Array.isArray(draft)) {
-            // 送信済みの内容をサーバーで確認できたら、タブ内の控えは不要。
-            if (progressParticipantId && JSON.stringify(draft) === JSON.stringify(savedEdges)) {
-                sessionStorage.removeItem(key);
-            }
-            return draft;
-        }
-    } catch {
-        // 古い形式や壊れた控えは無視する。
+    const key = midpointStorageKey(number);
+    const sessionEdges = readStoredMidpoints("sessionStorage", key);
+    if (Array.isArray(sessionEdges)) {
+        // 旧版のタブ内データを参加者IDごとの保存に引き継ぐ。
+        if (progressParticipantId) storeMidpointEdges(number, sessionEdges);
+        return sessionEdges;
     }
-    return Array.isArray(savedEdges) ? savedEdges : [];
+    if (!progressParticipantId) return [];
+
+    const cached = readStoredMidpoints("localStorage", key);
+    if (Array.isArray(cached?.edges)) {
+        if (!Array.isArray(savedEdges)) return cached.edges;
+        const matchesServer = JSON.stringify(cached.edges) === JSON.stringify(savedEdges);
+        if (cached.pending && !matchesServer) return cached.edges;
+        if (cached.pending || !matchesServer) {
+            storeMidpointEdges(number, savedEdges, false);
+        }
+        return savedEdges;
+    }
+    if (Array.isArray(savedEdges)) {
+        storeMidpointEdges(number, savedEdges, false);
+        return savedEdges;
+    }
+    return [];
 }
 
 // 保存状態の表示
@@ -121,14 +152,22 @@ function saveCurrentQuestionProgress(isCleared = false) {
         });
     }
 
-    sendPendingProgress(questionNumber);
+    return sendPendingProgress(questionNumber);
 }
 
 // 同じ問題の送信順を保ち、通信中に編集された場合は最新の状態を続けて送る。
-async function sendPendingProgress(questionNumber) {
-    if (!pendingSaves.has(questionNumber) || savesInFlight.has(questionNumber)) return;
-    savesInFlight.add(questionNumber);
+function sendPendingProgress(questionNumber) {
+    if (savesInFlight.has(questionNumber)) return savesInFlight.get(questionNumber);
+    if (!pendingSaves.has(questionNumber)) return;
 
+    const sending = flushPendingProgress(questionNumber).finally(() => {
+        savesInFlight.delete(questionNumber);
+    });
+    savesInFlight.set(questionNumber, sending);
+    return sending;
+}
+
+async function flushPendingProgress(questionNumber) {
     try {
         while (pendingSaves.has(questionNumber)) {
             const update = pendingSaves.get(questionNumber);
@@ -138,6 +177,7 @@ async function sendPendingProgress(questionNumber) {
             await fetch(GAS_URL, {
                 method: "POST",
                 mode: "no-cors",
+                keepalive: true,
                 headers: { "Content-Type": "text/plain" },
                 body: JSON.stringify({
                     action: "saveProgress",
@@ -156,14 +196,15 @@ async function sendPendingProgress(questionNumber) {
     } catch (error) {
         console.error("進捗の保存に失敗しました。", error);
         updateProgressSaveStatus("保存できませんでした");
-    } finally {
-        savesInFlight.delete(questionNumber);
     }
 }
 
 window.addEventListener("online", () => {
     for (const number of pendingSaves.keys()) sendPendingProgress(number);
 });
+
+// 学習記録などへ移動するとき、待機中の自動保存を送信する。
+window.addEventListener("pagehide", () => saveCurrentQuestionProgress());
 
 /**
  * 解答欄と中点を復元する。ゲストは同じタブ内の中点のみ復元する。

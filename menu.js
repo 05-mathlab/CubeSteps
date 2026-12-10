@@ -45,12 +45,24 @@ menuSurveyButton.addEventListener("click", () => {
     }
 });
 
+// 自動保存の待ち時間中でも送信を始めてから学習記録へ移動する。
+async function openLearningRecord() {
+    const saving = typeof saveCurrentQuestionProgress === "function"
+        ? saveCurrentQuestionProgress()
+        : null;
+    if (saving) {
+        // 通信の応答が遅くても移動できる。中点の控えはブラウザに保存済み。
+        await Promise.race([saving, new Promise(resolve => setTimeout(resolve, 1500))]);
+    }
+    window.location.href = "record.html";
+}
+
 // 学習記録画面へ移動
 menuRecordButton.addEventListener("click", () => {
     if (menuRecordButton.classList.contains("is-active")) {
         toggleSideMenu(false);
     } else {
-        window.location.href = "record.html";
+        openLearningRecord();
     }
 });
 
