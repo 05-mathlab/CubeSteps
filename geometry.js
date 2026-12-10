@@ -283,9 +283,7 @@ function getPointObject(name) {
 }
 
 function getDefaultMiddlePointMessage() {
-    return currentQuestion.figureGuide
-        ? `${DEFAULT_MIDDLE_POINT_MESSAGE} ${currentQuestion.figureGuide}`
-        : DEFAULT_MIDDLE_POINT_MESSAGE;
+    return currentQuestion?.figureGuide?.trim() || DEFAULT_MIDDLE_POINT_MESSAGE;
 }
 
 function setMiddleMode(enabled, message = "") {
