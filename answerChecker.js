@@ -14,11 +14,13 @@ function getRequiredMidpointNames(question = currentQuestion) {
     const initialPoints = new Set(getInitialPointNames(question));
 
     for (const line of question.proofLines || []) {
-        for (const part of line.parts) {
+        for (const item of line.parts) {
+            // 解答欄内に移した点名も、本文中と同様に中点の表示を確認する。
+            const part = item.prefix ?? item;
             const texts = part.type === "text" ? [part.text]
                 : part.type === "point" ? [part.name]
                 : part.type === "edge" ? [part.startName, part.endName]
-                : part.type === "face" ? part.pointNames : [];
+                : part.type === "face" || part.type === "polygonName" ? part.pointNames : [];
             for (const text of texts) {
                 for (const name of text.match(/[A-Z](?:_[①-⑳])?/g) || []) {
                     if (midpointStatesByName.has(name) && !initialPoints.has(name)) required.add(name);

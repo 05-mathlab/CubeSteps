@@ -152,6 +152,68 @@
     outline: 2px solid var(--step-blue);
     outline-offset: 2px;
 }
+/* 部分入力は固定文字と入力欄を一つの枠に収める。 */
+.prefixed-answer {
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: calc(100% - 8px);
+    min-height: 34px;
+    margin-inline: 4px;
+    padding: 3px 8px;
+    border: 1.5px solid var(--field-border);
+    border-radius: 5px;
+    background: white;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: text;
+}
+.proof-polygon-name {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 3px 8px;
+    margin-inline: 4px;
+    border: 1.5px solid var(--field-border);
+    border-radius: 5px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.answer-prefix,
+.proof-polygon-name,
+:is(.answer-prefix, .proof-polygon-name) .midpoint-reference,
+.answer-prefix .clickable-proof-point {
+    color: #595959;
+}
+:is(.answer-prefix, .proof-polygon-name) .midpoint-reference:not(.is-pending) {
+    min-width: 0;
+    padding: 0;
+    text-decoration: none;
+}
+.question-page .proof .answer-steps .proof-line .prefixed-answer input.answer-input {
+    min-width: 2em;
+    min-height: 0;
+    margin: 0 0 0 1px;
+    padding: 0 1px;
+    border: 0;
+    border-bottom: 1.5px solid var(--step-blue);
+    border-radius: 0;
+    background: transparent;
+    color: var(--step-ink);
+    outline: none;
+}
+.prefixed-answer:focus-within {
+    outline: 2px solid var(--step-blue);
+    outline-offset: 2px;
+}
+.prefixed-answer:has(.answer-correct) {
+    border: 2px solid #16a34a;
+    background: #f0fdf4;
+}
+.prefixed-answer:has(.answer-incorrect) {
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+}
 /* ボタンはスクロール領域の外に置き、長い証明でも使えるようにする。 */
 .proof .answer-actions {
     grid-area: 2 / 1;

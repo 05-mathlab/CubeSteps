@@ -312,6 +312,14 @@ function appendProofPart(lineElement, part) {
         return;
     }
 
+    if (part.type === "polygonName") {
+        const name = document.createElement("span");
+        name.className = "proof-polygon-name";
+        appendProofText(name, part.pointNames.join(""));
+        lineElement.appendChild(name);
+        return;
+    }
+
     if (part.type === "face") {
         const faceElement = document.createElement("span");
         const faceName = part.pointNames.join("");
@@ -345,7 +353,22 @@ function appendProofPart(lineElement, part) {
     }
 
     if (part.type === "input" || part.type === "select") {
-        lineElement.appendChild(createAnswerControl(part));
+        const control = createAnswerControl(part);
+        if (!part.prefix) {
+            lineElement.appendChild(control);
+            return;
+        }
+
+        // 固定部分もラベルに含め、点名の表示・選択には本文と同じ処理を使う。
+        const label = document.createElement("label");
+        label.className = "prefixed-answer";
+        const prefix = document.createElement("span");
+        prefix.className = "answer-prefix";
+        prefix.id = `${part.id}-prefix`;
+        appendProofPart(prefix, part.prefix);
+        control.setAttribute("aria-describedby", prefix.id);
+        label.append(prefix, control);
+        lineElement.appendChild(label);
         return;
     }
 

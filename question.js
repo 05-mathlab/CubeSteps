@@ -1,7 +1,12 @@
 // 各問は「形の予想」1欄と「理由」で構成する。
 // 正誤判定には、表示する欄の id と answers のキーが完全に一致する必要がある。
 const proofText = text => ({ type: "text", text });
-const proofInput = id => ({ type: "input", id });
+// 第2引数は枠内の固定表示。採点・保存の対象は入力値だけで、採点用の answerPrefixes とは別に扱う。
+const proofInput = (id, prefix = null) => ({
+    type: "input",
+    id,
+    prefix: typeof prefix === "string" ? proofText(prefix) : prefix
+});
 const proofSelect = (id, options) => ({
     type: "select",
     id,
@@ -26,6 +31,10 @@ const proofAnswerEdge = (sourceAnswerId, startName, endName) => ({
 });
 const proofFace = (...pointNames) => ({
     type: "face",
+    pointNames
+});
+const proofPolygonName = (...pointNames) => ({
+    type: "polygonName",
     pointNames
 });
 
@@ -82,8 +91,8 @@ window.questionAppData = {
                         proofAnswerReference("blank3"),
                         proofText("」の長さは等しいので、"),
                         proofEdge("A","C"),
-                        proofText("=C"),
-                        proofInput("blank4"),
+                        proofText("="),
+                        proofInput("blank4", "C"),
                         proofText("="),
                         proofInput("blank5"),
                         proofText("となる。")
@@ -125,8 +134,8 @@ window.questionAppData = {
                         proofFace("I","B","F"),
                         proofText("と"),
                         proofFace("J","B","F"),
-                        proofText("において、立方体の面は正方形だから、∠I "),
-                        proofInput("blank2"),
+                        proofText("において、立方体の面は正方形だから、"),
+                        proofInput("blank2", "∠I"),
                         proofText("="),
                         proofInput("blank3"),
                         proofText("=90°である。")
@@ -145,8 +154,8 @@ window.questionAppData = {
                         proofEdge("A","B"),
                         proofText("="),
                         proofEdge("B","C"),
-                        proofText("だからI "),
-                        proofInput("blank4"),
+                        proofText("だから"),
+                        proofInput("blank4", "I"),
                         proofText("="),
                         proofInput("blank5"),
                         proofText("。また、"),
@@ -214,8 +223,8 @@ window.questionAppData = {
                         proofPoint("J"),
                         proofText("、"),
                         proofPoint("S"),
-                        proofText("はそれぞれの中点だから、IB=J"),
-                        proofInput("blank2"),
+                        proofText("はそれぞれの中点だから、IB="),
+                        proofInput("blank2", "J"),
                         proofText("="),
                         proofInput("blank3"),
                         proofText("である。")
@@ -237,8 +246,7 @@ window.questionAppData = {
                         proofText("ので、"),
                         proofFace("S","B","I"),
                         proofText("≡"),
-                        proofText("△I"),
-                        proofInput("blank4"),
+                        proofInput("blank4", "△I"),
                         proofText("≡"),
                         proofInput("blank5"),
                         proofText("である。")
@@ -246,8 +254,8 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("合同な図形において対応する辺の長さは等しいから、IJ=J"),
-                        proofInput("blank6"),
+                        proofText("合同な図形において対応する辺の長さは等しいから、IJ="),
+                        proofInput("blank6", "J"),
                         proofText("="),
                         proofInput("blank7"),
                         proofText("。"),
@@ -302,8 +310,8 @@ window.questionAppData = {
                             "円周角の定理",
                             "三平方の定理"
                         ]),
-                        proofText("より、L"),
-                        proofInput("blank2"),
+                        proofText("より、"),
+                        proofInput("blank2", "L"),
                         proofText("∥"),
                         proofInput("blank3"),
                         proofText("…①")
@@ -336,8 +344,8 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("①②よりL"),
-                        proofInput("blank5"),
+                        proofText("①②より"),
+                        proofInput("blank5", "L"),
                         proofText("∥"),
                         proofInput("blank6"),
                         proofText("となる。したがって、切断面の四角形"),
@@ -577,8 +585,7 @@ window.questionAppData = {
                         proofText("はそれぞれ立方体の同じ面上にあるから線分で結び、切断面は線分"),
                         proofEdge("D","X"),
                         proofText("、"),
-                        proofPoint("X"),
-                        proofInput("blank3"),
+                        proofInput("blank3", proofPoint("X")),
                         proofText("、"),
                         proofInput("blank4"),
                         proofText("、"),
@@ -981,8 +988,8 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("①③よりS"),
-                        proofInput("blank13"),
+                        proofText("①③より"),
+                        proofInput("blank13", "S"),
                         proofText("∥"),
                         proofInput("blank14"),
                         proofText("となるから、"),
@@ -1020,8 +1027,8 @@ window.questionAppData = {
                         ]),
                         proofText("ことから4つの三角形は合同で、"),
                         proofEdge("E","S"),
-                        proofText("=S"),
-                        proofInput("blank17"),
+                        proofText("="),
+                        proofInput("blank17", "S"),
                         proofText("="),
                         proofEdge("C","U"),
                         proofText("="),
@@ -1139,8 +1146,8 @@ window.questionAppData = {
                         proofEdge("A","C"),
                         proofInput("blank5"),
                         proofEdge("E","G"),
-                        proofText("であるから、①よりL"),
-                        proofInput("blank6"),
+                        proofText("であるから、①より"),
+                        proofInput("blank6", "L"),
                         proofText("∥"),
                         proofInput("blank7"),
                         proofText("、かつL"),
@@ -1206,8 +1213,8 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("②,③,④より、NT∥L"),
-                        proofInput("blank8"),
+                        proofText("②,③,④より、NT∥"),
+                        proofInput("blank8", "L"),
                         proofText(" ∥ "),
                         proofInput("blank21"),
                     ]
@@ -1231,7 +1238,9 @@ window.questionAppData = {
                         proofPoint("T"),
                         proofText("、"),
                         proofPoint("R"),
-                        proofText("も切断面上にある。隣り合う点を各面上で結ぶと、切り口は六角形LKTNMRである。")
+                        proofText("も切断面上にある。隣り合う点を各面上で結ぶと、切り口は六角形"),
+                        proofPolygonName("L","K","T","N","M","R"),
+                        proofText("である。")
                     ]
                 },
                 {
@@ -1313,7 +1322,9 @@ window.questionAppData = {
                 },
                 {
                     parts: [
-                        proofText("六角形LKTNMRの6辺は、"),
+                        proofText("六角形"),
+                        proofPolygonName("L","K","T","N","M","R"),
+                        proofText("の6辺は、"),
                         proofSelect("theoremAnswer3",[
                             "中点連結定理",
                             "円周角の定理",
@@ -1336,16 +1347,16 @@ window.questionAppData = {
                         proofEdge("R","T"),
                         proofText("、"),
                         proofEdge("K","M"),
-                        proofText("はそれぞれの長方形の対辺の中点を結んだ線だから、 L"),
-                        proofInput("blank12"),
+                        proofText("はそれぞれの長方形の対辺の中点を結んだ線だから、"),
+                        proofInput("blank12", "L"),
                         proofText("="),
                         proofEdge("A","F"),
-                        proofText("、R"),
-                        proofInput("blank13"),
+                        proofText("、"),
+                        proofInput("blank13", "R"),
                         proofText("="),
                         proofEdge("A","C"),
-                        proofText("、K"),
-                        proofInput("blank14"),
+                        proofText("、"),
+                        proofInput("blank14", "K"),
                         proofText("="),
                         proofEdge("D","E"),
                         proofText("…⑧")
@@ -1366,8 +1377,8 @@ window.questionAppData = {
                     parts: [
                         proofText("⑧⑨より"),
                         proofEdge("L","N"),
-                        proofText("=R"),
-                        proofInput("blank15"),
+                        proofText("="),
+                        proofInput("blank15", "R"),
                         proofText("="),
                         proofInput("blank16"),
                         proofText("だから、⑥より、"),
@@ -1379,15 +1390,16 @@ window.questionAppData = {
                         proofText("="),
                         proofAnswerEdge("blank9", "O", "T"),
                         proofText("="),
-                        proofAnswerReference("blank9", "＿"),
-                        proofInput("blank19"),
+                        proofInput("blank19", proofAnswerReference("blank9", "＿")),
                         proofText("="),
                         proofAnswerEdge("blank9", "O", "M")
                     ]
                 },
                 {
                     parts: [
-                        proofText("また、これらは合同な正方形の対角線の半分であるから、⑦より、六角形LKTNMRの各辺とも長さが等しい。")
+                        proofText("また、これらは合同な正方形の対角線の半分であるから、⑦より、六角形"),
+                        proofPolygonName("L","K","T","N","M","R"),
+                        proofText("の各辺とも長さが等しい。")
                     ]
                 },
                 {
