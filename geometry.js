@@ -85,9 +85,9 @@ const cubeFacePointNames = [
     ["C", "D", "H", "G"]
 ];
 const cubeMaterials = cubeFacePointNames.map(() => new THREE.MeshBasicMaterial({
-    color: 0x0000dd,
+    color: 0x60a5fa,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.38,
     depthWrite: false
 }));
 const cubeFaceHighlightMaterial = new THREE.MeshBasicMaterial({
@@ -109,6 +109,24 @@ const cubeEdges = new THREE.LineSegments(
     edgeMaterial
 );
 scene.add(cubeEdges);
+
+// 切断面より手前の辺だけを黒く描き直す。奥の辺は先に描いた線が切断面越しに残る。
+const frontCubeEdges = new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({
+    color: 0x000000,
+    transparent: true,
+    depthTest: true,
+    depthWrite: false
+}));
+frontCubeEdges.renderOrder = 2.5; // 切断面の塗りの後、切断面の輪郭の前。
+frontCubeEdges.visible = false;
+scene.add(frontCubeEdges);
+
+const lineThroughSectionMaterial = new THREE.MeshBasicMaterial({
+    color: 0x000000,
+    transparent: true,
+    depthWrite: false,
+    visible: false
+});
 
 const s = HALF_SIZE;
 const vertexPositions = new Map([
@@ -536,7 +554,7 @@ function showQuestionPoint(name, withConstruction = true) {
         (state.definition.constructionSegments || []).forEach(([startName, endName]) => {
             const key = createEdgeKey(startName, endName);
             if (questionConstructionLines.has(key)) return;
-            const line = createAddedSegment(getPointPosition(startName), getPointPosition(endName));
+            const line = createConstructionSegment(getPointPosition(startName), getPointPosition(endName));
             if (line) questionConstructionLines.set(key, line);
         });
     }
@@ -768,6 +786,8 @@ function setCuttingVisible(visible) {
     const shouldShow = Boolean(visible && canShow);
 
     cutAnimation.root.visible = shouldShow;
+    frontCubeEdges.visible = shouldShow;
+    lineThroughSectionMaterial.visible = shouldShow;
     cuttingButton.setAttribute("aria-pressed", String(shouldShow));
     cuttingButton.textContent = shouldShow
         ? "切断面を非表示にする"
@@ -842,10 +862,21 @@ cuttingButton.addEventListener("click", () => {
     setCuttingVisible(!isVisible);
 });
 
-function createEdgeLine(startName, endName, color = 0x000000) {
+function createEdgeLine(startName, endName) {
     const startPosition = vertexPositions.get(startName);
     const endPosition = vertexPositions.get(endName);
-    return createAddedSegment(startPosition, endPosition, color);
+    return createConstructionSegment(startPosition, endPosition);
+}
+
+function createConstructionSegment(startPosition, endPosition) {
+    const line = createAddedSegment(startPosition, endPosition);
+    if (!line) return null;
+
+    // 先に描いた線に半透明の切断面を重ね、奥に隠れる部分も薄く残す。
+    const lineThroughSection = new THREE.Mesh(line.geometry, lineThroughSectionMaterial);
+    lineThroughSection.renderOrder = 1.5;
+    line.add(lineThroughSection);
+    return line;
 }
 
 function createAddedSegment(startPosition, endPosition, color = 0x000000, radius = 0.07) {
@@ -973,7 +1004,7 @@ function createAuxiliaryLine(firstPoint, secondPoint) {
         return;
     }
 
-    const line = createAddedSegment(startPosition, endPosition);
+    const line = createConstructionSegment(startPosition, endPosition);
     if (!line) {
         setMiddlePointMessage( "異なる2点を選んでください。"
         );
