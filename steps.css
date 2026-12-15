@@ -190,11 +190,16 @@
     padding: 0;
     text-decoration: none;
 }
+.answer-prefix .clickable-proof-point.selected {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
 .question-page .proof .answer-steps .proof-line .prefixed-answer input.answer-input {
     min-width: 2em;
     min-height: 0;
-    margin: 0 0 0 1px;
-    padding: 0 1px;
+    margin: 0;
+    padding: 0 1px 0 0;
     border: 0;
     border-radius: 0;
     background: transparent;
