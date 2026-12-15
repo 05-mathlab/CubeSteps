@@ -196,7 +196,6 @@
     margin: 0 0 0 1px;
     padding: 0 1px;
     border: 0;
-    border-bottom: 1.5px solid var(--step-blue);
     border-radius: 0;
     background: transparent;
     color: var(--step-ink);
